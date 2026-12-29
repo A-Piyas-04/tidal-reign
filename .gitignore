@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------
+# Tidal Reign
+# Keep tracked: *.import and *.uid files. Godot needs them so that
+# import settings and resource links survive a fresh clone.
+# ---------------------------------------------------------------
+
+# --- Godot ---
+# Editor and import cache, rebuilt on open (also holds export credentials)
+.godot/
+# Generated from translation CSV files
+*.translation
+# Crash and temporary files
+*.tmp
+*.TMP
+
+# --- Exported builds ---
+/builds/
+/build/
+/exports/
+/dist/
+*.pck
+*.apk
+*.aab
+
+# --- Signing keys and secrets ---
+export_credentials.cfg
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+.env
+.env.*
+!.env.example
+
+# --- Local tools (reinstall: npm ci --ignore-scripts in tools/mcp) ---
+node_modules/
+.npm-cache/
+/tools/downloads/
+
+# --- C# (only if it is ever used) ---
+.mono/
+mono_crash.*.json
+
+# --- Python helper scripts ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Art source backups ---
+*.blend1
+*.blend2
+*.psd~
+*.kra~
+*.autosave
+
+# --- Logs, captures and test output ---
+*.log
+/temp/
+/screenshots/
+
+# --- Editors and local settings ---
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+*.code-workspace
+*.swp
+*~
+.claude/settings.local.json
+.claude/worktrees/
+
+# --- Operating system ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

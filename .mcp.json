@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "godot": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "F:/my-own-games/Tidebreak/tools/mcp/node_modules/@coding-solo/godot-mcp/build/index.js"
+      ],
+      "env": {
+        "GODOT_PATH": "F:/App Installers/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"
+      }
+    }
+  }
+}

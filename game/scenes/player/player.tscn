@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/tuning/player_movement.tres" id="2"]
+[ext_resource type="Resource" path="res://resources/characters/protagonist_female.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/player/player_input_controller.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/player/stamina.gd" id="5"]
+[ext_resource type="Resource" path="res://resources/tuning/player_stamina.tres" id="6"]
+[ext_resource type="Script" path="res://scripts/player/character_presentation.gd" id="7"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.35
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1")
+tuning = ExtResource("2")
+character = ExtResource("3")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("body")
+
+[node name="InputController" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="Stamina" type="Node" parent="."]
+script = ExtResource("5")
+tuning = ExtResource("6")
+
+[node name="Presentation" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+position = Vector3(0, 0.9, 0)
+script = ExtResource("7")
+player = NodePath("..")

@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="suit"]
+albedo_color = Color(0.1, 0.3, 0.38, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.8, 0.62, 0.5, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="accent"]
+albedo_color = Color(0.95, 0.62, 0.25, 1)
+roughness = 0.5
+
+[sub_resource type="CapsuleMesh" id="torso"]
+material = SubResource("suit")
+radius = 0.23
+height = 0.78
+
+[sub_resource type="SphereMesh" id="head"]
+material = SubResource("skin")
+radius = 0.16
+height = 0.34
+
+[sub_resource type="CapsuleMesh" id="limb"]
+material = SubResource("suit")
+radius = 0.085
+height = 0.8
+
+[sub_resource type="BoxMesh" id="visor"]
+material = SubResource("accent")
+size = Vector3(0.24, 0.08, 0.1)
+
+[sub_resource type="BoxMesh" id="pack"]
+material = SubResource("accent")
+size = Vector3(0.2, 0.4, 0.08)
+
+[node name="PrototypeVisual" type="Node3D"]
+
+[node name="Torso" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.18, 0)
+mesh = SubResource("torso")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.71, 0)
+mesh = SubResource("head")
+
+[node name="Visor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.73, -0.12)
+mesh = SubResource("visor")
+
+[node name="BackMarker" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.22, 0.22)
+mesh = SubResource("pack")
+
+[node name="LeftArm" type="MeshInstance3D" parent="."]
+position = Vector3(-0.31, 0.12, 0)
+rotation = Vector3(0, 0, -0.14)
+mesh = SubResource("limb")
+
+[node name="RightArm" type="MeshInstance3D" parent="."]
+position = Vector3(0.31, 0.12, 0)
+rotation = Vector3(0, 0, 0.14)
+mesh = SubResource("limb")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.11, -0.5, 0)
+mesh = SubResource("limb")
+
+[node name="RightLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.11, -0.5, 0)
+mesh = SubResource("limb")

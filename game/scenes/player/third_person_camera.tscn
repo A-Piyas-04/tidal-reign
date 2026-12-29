@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/third_person_camera.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/tuning/third_person_camera.tres" id="2"]
+[ext_resource type="Environment" path="res://resources/environments/underwater.tres" id="3"]
+
+[node name="ThirdPersonCamera" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("1")
+tuning = ExtResource("2")
+underwater_environment = ExtResource("3")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 70.0
+near = 0.08
+far = 600.0

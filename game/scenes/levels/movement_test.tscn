@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/test_level.gd" id="1"]
+[ext_resource type="Environment" path="res://resources/environments/surface.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/levels/greybox_block.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/player/third_person_camera.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7"]
+
+[node name="MovementTest" type="Node3D" node_paths=PackedStringArray("player", "spawn_point")]
+script = ExtResource("1")
+player = NodePath("Player")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.85, 0.75, 0)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.3
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Water" parent="." instance=ExtResource("3")]
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+position = Vector3(0, 2.1, 30)
+
+[node name="Island" type="Node3D" parent="."]
+
+[node name="Seabed" parent="Island" instance=ExtResource("4")]
+position = Vector3(0, -17, 0)
+size = Vector3(180, 2, 180)
+color = Color(0.52, 0.55, 0.47, 1)
+
+[node name="Plateau" parent="Island" instance=ExtResource("4")]
+position = Vector3(0, -7.5, 40)
+size = Vector3(60, 19, 40)
+color = Color(0.8, 0.72, 0.55, 1)
+
+[node name="Beach" parent="Island" instance=ExtResource("4")]
+position = Vector3(0, -6.71, 6.8)
+rotation = Vector3(-0.2618, 0.0, 0.0)
+size = Vector3(28, 10, 30)
+color = Color(0.8, 0.72, 0.55, 1)
+
+[node name="CliffTower" parent="Island" instance=ExtResource("4")]
+position = Vector3(-24, -3.5, 14)
+size = Vector3(12, 25, 16)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="CliffRamp" parent="Island" instance=ExtResource("4")]
+position = Vector3(-24, 5.017, 34.87)
+rotation = Vector3(0.26302, 0.0, 0.0)
+size = Vector3(8, 1, 26.93)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="Dock" type="Node3D" parent="."]
+
+[node name="Deck" parent="Dock" instance=ExtResource("4")]
+position = Vector3(22, 0.15, 5)
+size = Vector3(5, 0.5, 30)
+color = Color(0.58, 0.44, 0.31, 1)
+
+[node name="Step" parent="Dock" instance=ExtResource("4")]
+position = Vector3(22, 0.7, 18.5)
+size = Vector3(5, 1, 3)
+color = Color(0.58, 0.44, 0.31, 1)
+
+[node name="Post1" parent="Dock" instance=ExtResource("4")]
+position = Vector3(22, -8.1, -9)
+size = Vector3(0.8, 16, 0.8)
+color = Color(0.58, 0.44, 0.31, 1)
+
+[node name="Post2" parent="Dock" instance=ExtResource("4")]
+position = Vector3(22, -8.1, 1)
+size = Vector3(0.8, 16, 0.8)
+color = Color(0.58, 0.44, 0.31, 1)
+
+[node name="Post3" parent="Dock" instance=ExtResource("4")]
+position = Vector3(22, -8.1, 11)
+size = Vector3(0.8, 16, 0.8)
+color = Color(0.58, 0.44, 0.31, 1)
+
+[node name="GroundTests" type="Node3D" parent="."]
+
+[node name="Slope30" parent="GroundTests" instance=ExtResource("4")]
+position = Vector3(14, 3.567, 46.28)
+rotation = Vector3(0.5236, 0.0, 0.0)
+size = Vector3(4, 1, 8)
+color = Color(0.72, 0.5, 0.36, 1)
+
+[node name="SlopeTop" parent="GroundTests" instance=ExtResource("4")]
+position = Vector3(14, 4, 41.07)
+size = Vector3(4, 4, 4)
+color = Color(0.72, 0.5, 0.36, 1)
+
+[node name="Slope55" parent="GroundTests" instance=ExtResource("4")]
+position = Vector3(20, 4.17, 47.87)
+rotation = Vector3(0.95993, 0.0, 0.0)
+size = Vector3(4, 1, 6)
+color = Color(0.75, 0.36, 0.32, 1)
+
+[node name="JumpBox1" parent="GroundTests" instance=ExtResource("4")]
+position = Vector3(-8.0, 2.25, 34)
+size = Vector3(2.5, 0.5, 2.5)
+color = Color(0.72, 0.5, 0.36, 1)
+
+[node name="JumpBox2" parent="GroundTests" instance=ExtResource("4")]
+position = Vector3(-11.5, 2.5, 34)
+size = Vector3(2.5, 1.0, 2.5)
+color = Color(0.72, 0.5, 0.36, 1)
+
+[node name="JumpBox3" parent="GroundTests" instance=ExtResource("4")]
+position = Vector3(-15.0, 2.75, 34)
+size = Vector3(2.5, 1.5, 2.5)
+color = Color(0.72, 0.5, 0.36, 1)
+
+[node name="Underwater" type="Node3D" parent="."]
+
+[node name="Reef" parent="Underwater" instance=ExtResource("4")]
+position = Vector3(-24, -11, -28)
+rotation = Vector3(0.0, 0.20944, 0.0)
+size = Vector3(18, 10, 16)
+color = Color(0.4, 0.56, 0.52, 1)
+
+[node name="ArchLeft" parent="Underwater" instance=ExtResource("4")]
+position = Vector3(-3, -11, -36)
+size = Vector3(3, 10, 3)
+color = Color(0.4, 0.56, 0.52, 1)
+
+[node name="ArchRight" parent="Underwater" instance=ExtResource("4")]
+position = Vector3(7, -11, -36)
+size = Vector3(3, 10, 3)
+color = Color(0.4, 0.56, 0.52, 1)
+
+[node name="ArchTop" parent="Underwater" instance=ExtResource("4")]
+position = Vector3(2, -5, -36)
+size = Vector3(13, 2, 3)
+color = Color(0.4, 0.56, 0.52, 1)
+
+[node name="Pillar1" parent="Underwater" instance=ExtResource("4")]
+position = Vector3(20, -11, -24)
+rotation = Vector3(0.0, 0.43633, 0.0)
+size = Vector3(4, 10, 4)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="Pillar2" parent="Underwater" instance=ExtResource("4")]
+position = Vector3(28, -9, -38)
+rotation = Vector3(0.0, 0.69813, 0.0)
+size = Vector3(5, 14, 5)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="SeaStack" parent="Underwater" instance=ExtResource("4")]
+position = Vector3(44, -4, -20)
+rotation = Vector3(0.0, 0.34907, 0.0)
+size = Vector3(9, 26, 9)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="Bounds" type="Node3D" parent="."]
+
+[node name="West" parent="Bounds" instance=ExtResource("4")]
+visible = false
+position = Vector3(-89, 12, 0)
+size = Vector3(2, 60, 180)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="East" parent="Bounds" instance=ExtResource("4")]
+visible = false
+position = Vector3(89, 12, 0)
+size = Vector3(2, 60, 180)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="North" parent="Bounds" instance=ExtResource("4")]
+visible = false
+position = Vector3(0, 12, -89)
+size = Vector3(180, 60, 2)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="South" parent="Bounds" instance=ExtResource("4")]
+visible = false
+position = Vector3(0, 12, 89)
+size = Vector3(180, 60, 2)
+color = Color(0.5, 0.54, 0.56, 1)
+
+[node name="Player" parent="." instance=ExtResource("5")]
+position = Vector3(0, 2.1, 30)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("6")]
+target = NodePath("../Player")
+
+[node name="Hud" parent="." node_paths=PackedStringArray("player") instance=ExtResource("7")]
+player = NodePath("../Player")
