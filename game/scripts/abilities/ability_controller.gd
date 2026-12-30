@@ -67,12 +67,18 @@ func cancel_all() -> void:
 	current = null
 
 
+func is_shielding() -> bool:
+	var shield := get_ability(HYDRO_SHIELD)
+	return shield != null and shield.is_active
+
+
 ## Lets the shield absorb a hit. Returns true if it did.
 func try_block(hit: HitInfo) -> bool:
 	var shield := get_ability(HYDRO_SHIELD) as HydroShield
 	if shield == null or not shield.is_active or hit.category == &"shock_unblockable":
 		return false
 	var perfect := shield.absorb(hit)
+	hit.answer = &"perfect" if perfect else &"blocked"
 	blocked.emit(hit, perfect)
 	return true
 

@@ -97,6 +97,11 @@ func set_underwater(on: bool) -> void:
 	_update_deep_bed()
 
 
+## Music and surroundings step back for a moment, so that a blow stands alone.
+func hush(seconds: float, depth: float = 1.0) -> void:
+	_mixer.hush(seconds, depth)
+
+
 func say(line_id: StringName) -> void:
 	_dialogue.say(line_id)
 

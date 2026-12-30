@@ -131,7 +131,7 @@ func _pillar() -> void:
 		stunned = stunned or boss.state == Sovereign.State.STUNNED
 	_check("stuns the boss", stunned)
 	var before := boss.health.current
-	(boss.crown as SovereignHurtbox).receive_hit(HitInfo.create(10.0, &"projectile", Vector3.ZERO, Vector3.ZERO, player))
+	(boss.crown as BossHurtbox).receive_hit(HitInfo.create(10.0, &"projectile", Vector3.ZERO, Vector3.ZERO, player))
 	_check("which then takes extra damage", is_equal_approx(before - boss.health.current, 10.0 * 1.4 * 1.6), "%.1f" % (before - boss.health.current))
 	await _ticks(320)
 	_check("and it recovers", boss.state != Sovereign.State.STUNNED)
@@ -161,7 +161,7 @@ func _finish() -> void:
 	boss.freed.connect(func() -> void: ended[0] = true)
 	await _ticks(200)
 	for phase in 3:
-		var crown := boss.crown as SovereignHurtbox
+		var crown := boss.crown as BossHurtbox
 		crown.receive_hit(HitInfo.create(99999.0, &"projectile", Vector3.ZERO, Vector3.ZERO, player))
 		_check("pylon %d breaks and shields it for a moment" % (phase + 1), boss.state == Sovereign.State.PYLON_BREAK and not crown.receive_hit(HitInfo.create(5.0, &"projectile", Vector3.ZERO, Vector3.ZERO, player)))
 		await _ticks(260)

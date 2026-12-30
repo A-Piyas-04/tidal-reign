@@ -25,6 +25,8 @@ var _speed_blend: float = 0.0
 var _leap_blend: float = 0.0
 var _shake: float = 0.0
 var _shake_time: float = 0.0
+var _quake: float = 0.0
+var _quake_time: float = 0.0
 var _noise: FastNoiseLite = FastNoiseLite.new()
 
 
@@ -32,6 +34,7 @@ func _ready() -> void:
 	_probe.radius = tuning.collision_radius
 	target.teleported.connect(snap_to_target)
 	Fx.shake_requested.connect(func(strength: float) -> void: _shake = clampf(_shake + strength, 0.0, 1.0))
+	Fx.quake_requested.connect(func(strength: float) -> void: _quake = maxf(_quake, minf(strength, 1.0)))
 	pitch = deg_to_rad(tuning.starting_pitch)
 	snap_to_target()
 
@@ -70,6 +73,7 @@ func _process(delta: float) -> void:
 	_follow(delta)
 	_place_camera(delta)
 	_apply_shake(delta)
+	_apply_quake(delta)
 	_update_environment()
 
 
@@ -128,6 +132,18 @@ func _apply_shake(delta: float) -> void:
 	var amount := deg_to_rad(tuning.shake_degrees) * _shake * _shake
 	camera.rotate_object_local(Vector3.RIGHT, _noise.get_noise_1d(_shake_time * 4.0) * amount * 2.0)
 	camera.rotate_object_local(Vector3.UP, _noise.get_noise_1d(_shake_time * 4.0 + 500.0) * amount * 2.0)
+
+
+## The whole view sways like a boat and opens a little, then settles.
+func _apply_quake(delta: float) -> void:
+	if _quake <= 0.0:
+		return
+	_quake = maxf(_quake - delta / tuning.quake_seconds, 0.0)
+	_quake_time += delta
+	var amount := deg_to_rad(tuning.quake_degrees) * smoothstep(0.0, 1.0, _quake)
+	camera.rotate_object_local(Vector3.FORWARD, _noise.get_noise_1d(_quake_time * 190.0) * amount * 2.0)
+	camera.rotate_object_local(Vector3.RIGHT, _noise.get_noise_1d(_quake_time * 230.0 + 900.0) * amount * 1.4)
+	camera.fov += tuning.quake_field_of_view * _quake * _quake * _quake
 
 
 ## Vertical shift that keeps the camera on the same side of the surface as the player.

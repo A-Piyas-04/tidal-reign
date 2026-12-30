@@ -1,8 +1,8 @@
 class_name BossEncounter
 extends Encounter
-## The Sovereign fight as a DEFEAT mission target.
+## A boss fight as a DEFEAT mission target.
 
-@export var boss: Sovereign
+@export var boss: Boss
 
 
 func begin() -> void:

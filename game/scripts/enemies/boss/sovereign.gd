@@ -1,12 +1,8 @@
 class_name Sovereign
-extends Node3D
+extends Boss
 ## The final boss: a captive leviathan in three phases. Each phase ends when a
 ## Crown pylon breaks. It moves by script rather than physics, so it can never
 ## get stuck; the player is hit by explicit reach tests.
-
-signal phase_changed(number: int)
-signal opened
-signal freed
 
 enum State {
 	SLEEP, INTRO, CIRCLE, LUNGE_WARN, LUNGE, TAIL_WARN, TAIL, ORBS_WARN, ORBS,
@@ -22,7 +18,6 @@ const LOOK_AHEAD := 0.6
 const BEAM_SWEEP := 0.42
 
 @export var visual: SovereignVisual
-@export var health: HealthComponent
 @export var beam: ResonanceBeam
 @export var cable: LooseCable
 @export var crown: Node3D
@@ -49,15 +44,11 @@ const BEAM_SWEEP := 0.42
 @export var whirl_damage: float = 7.0
 @export var bite_reach: float = 3.4
 @export var tail_reach: float = 11.0
-## Extra damage taken while stunned.
-@export var stunned_multiplier: float = 1.6
-@export var stun_time: float = 5.0
 @export var overheat_time: float = 6.0
 
 var _orb_scene: PackedScene
 var _debris_scene: PackedScene
 var state: State = State.SLEEP
-var phase: int = 1
 var velocity: Vector3 = Vector3.ZERO
 var steering: SovereignSteering
 
@@ -76,6 +67,8 @@ var _before: Vector3 = Vector3.INF
 ## Set once the player has been told about the present attack.
 var _is_announced: bool = false
 var _count: int = 0
+## The water it draws in before it spits, while that can be seen.
+var _gather: Node3D
 var _next: float = 0.0
 var _beam_loop: int = 0
 var _said_low: bool = false
@@ -100,6 +93,7 @@ func _ready() -> void:
 	health.died.connect(func(_hit: HitInfo) -> void: _break_pylon())
 	cable.pulled.connect(_on_cable_pulled)
 	beam.source = self
+	beam.countered.connect(_on_beam_countered)
 	beam.stop()
 	visual.set_pylons(3)
 
@@ -112,13 +106,11 @@ func begin(start_phase: int = 1) -> void:
 	_last_yaw = global_rotation.y
 	health.reset()
 	if phase > 1:
-		health.current = _phase_floor(phase - 1)
+		health.current = phase_floor(phase - 1)
 	visual.set_pylons(4 - phase)
 	Game.boss_started.emit(&"sovereign", health)
 	Audio.music(StringName("mus_boss_%d" % phase), 1.0)
-	Audio.play(&"boss_roar", self)
-	Fx.shake(0.8)
-	visual.play_action(&"roar")
+	_roar()
 	_enter(State.INTRO, 2.6)
 	Audio.say(StringName("boss_%d" % phase))
 
@@ -131,29 +123,33 @@ func is_open() -> bool:
 	return state == State.STUNNED
 
 
-func take_hit(hit: HitInfo, multiplier: float, on_crown: bool) -> bool:
-	if not is_vulnerable():
-		return false
-	if hit.category == &"burst" and cable.is_loose:
+func get_counter_point() -> Vector3:
+	return visual.get_mouth()
+
+
+func stagger(seconds: float) -> void:
+	_stop_beam()
+	_stun(seconds)
+
+
+func take_hit(hit: HitInfo, multiplier: float, on_weak_point: bool) -> bool:
+	if is_vulnerable() and hit.category == &"burst" and cable.is_loose:
 		cable.pull()
-	var amount := hit.damage * multiplier * (stunned_multiplier if is_open() else 1.0)
-	# A phase always ends exactly at its own limit.
-	amount = minf(amount, health.current - _phase_floor(phase))
-	health.apply(HitInfo.create(amount, hit.category, hit.position, Vector3.ZERO, hit.source))
+	return super(hit, multiplier, on_weak_point)
+
+
+func _on_struck(on_weak_point: bool) -> void:
 	visual.flash()
-	if on_crown:
+	if on_weak_point:
 		Audio.play(&"boss_hurt", self)
 		visual.play_action(&"hurt")
 	if not _said_low and phase == 3 and health.fraction() < 0.12:
 		_said_low = true
 		Audio.say(&"boss_low")
-	if phase < 3 and health.current <= _phase_floor(phase) + 0.01:
-		_break_pylon()
-	return true
 
 
-func _phase_floor(number: int) -> float:
-	return health.maximum * [0.66, 0.33, 0.0][number - 1]
+func _end_phase() -> void:
+	_break_pylon()
 
 
 func _physics_process(delta: float) -> void:
@@ -185,12 +181,16 @@ func _physics_process(delta: float) -> void:
 			if _time >= _length:
 				Audio.play(&"boss_tail", self)
 				visual.play_action(&"tail")
+				Fx.spawn(&"tail_wave", global_position)
+				Impact.quake(global_position, 0.55, 30.0)
 				_has_hit = false
 				_enter(State.TAIL, 0.7)
 		State.TAIL:
 			_tail()
 		State.ORBS_WARN:
 			_warn(delta)
+			if is_instance_valid(_gather):
+				_gather.global_position = visual.get_mouth()
 			_face(_to_player(), delta)
 			_drive(Vector3.ZERO, delta, 2.0)
 			if _time >= _length:
@@ -326,7 +326,8 @@ func _begin_attack(next: State) -> void:
 		State.TAIL_WARN:
 			_start_warning(next, 0.95 / _pace(), &"boss_tail_warn", &"tail_warn")
 		State.ORBS_WARN:
-			_start_warning(next, 0.8, &"boss_lunge_warn", &"orbs")
+			_start_warning(next, 0.8, &"boss_orb_charge", &"orbs")
+			_gather = Fx.spawn(&"orb_gather", visual.get_mouth())
 		State.WHIRL_WARN:
 			_start_warning(next, 2.0, &"boss_roar", &"whirl")
 		State.BEAM_WARN:
@@ -421,6 +422,7 @@ func _seconds_to_beam() -> float:
 func _start_lunge() -> void:
 	_has_hit = false
 	Audio.play(&"boss_lunge", self)
+	Fx.spawn(&"lunge_wave", global_position, -_aim)
 	visual.play_action(&"lunge")
 	_enter(State.LUNGE, SovereignSteering.LUNGE_LENGTH / lunge_speed)
 
@@ -438,13 +440,15 @@ func _lunge(delta: float) -> void:
 			_has_hit = true
 			Audio.play(&"boss_bite", self)
 			visual.play_action(&"bite")
-			Fx.shake(0.6)
-			_hurt_player(bite_damage, _aim * 11.0, 0.5)
+			Fx.spawn(&"pressure_wave", mouth, -_aim, 0.7)
+			Impact.quake(mouth, 0.7)
+			hurt_player(bite_damage, _aim * 11.0, 0.5)
 	var hit := _cast(mouth, velocity * delta * 1.5, 1.6)
 	if hit:
 		velocity = -_aim * 5.0
-		Fx.shake(1.0)
+		Impact.quake(mouth, 1.0, 60.0)
 		Fx.spawn(&"bubbles_burst", mouth, -_aim, 3.0)
+		Fx.spawn(&"rock_crash", mouth, -_aim)
 		if (hit as Node).is_in_group(PILLAR_GROUP):
 			_stun(stun_time)
 		else:
@@ -461,7 +465,7 @@ func _tail() -> void:
 		# The sweep is flat: rising or diving clears it.
 		if absf(offset.y) < 3.2:
 			_has_hit = true
-			_hurt_player(tail_damage, offset.normalized() * 13.0, 0.45)
+			hurt_player(tail_damage, offset.normalized() * 13.0, 0.45)
 	if _time >= _length:
 		_enter(State.RECOVER, 0.9)
 
@@ -481,6 +485,8 @@ func _fire_orbs(delta: float) -> void:
 	get_parent().add_child(orb)
 	var spread := Vector3(randf_range(-0.8, 0.8), randf_range(0.0, 0.7), randf_range(-0.8, 0.8))
 	orb.launch(visual.get_mouth(), _to_player() + spread, self)
+	velocity -= _to_player() * 2.5
+	Fx.shake(0.16)
 	Audio.play(&"boss_orb_fire", visual.get_mouth())
 
 
@@ -496,7 +502,7 @@ func _whirl(delta: float) -> void:
 		if _next <= 0.0:
 			_drop_debris(player.global_position + player.velocity * 0.7)
 			if offset.length() < 5.5:
-				_hurt_player(whirl_damage, -offset.normalized() * 9.0, 0.2)
+				hurt_player(whirl_damage, -offset.normalized() * 9.0, 0.2)
 	if _next <= 0.0:
 		_next = 0.75
 		for i in 2 if arena_radius > 45.0 else 1:
@@ -531,6 +537,21 @@ func _stop_beam() -> void:
 	_beam_loop = 0
 
 
+## Water is thrown back at its mouth when the beam meets a well-timed shield.
+func _on_beam_countered(at: Vector3) -> void:
+	var pulse: ResonanceOrb = _orb_scene.instantiate()
+	get_parent().add_child(pulse)
+	pulse.launch(at, visual.get_mouth() - at, self)
+	pulse.send_back(counters_needed)
+
+
+func _roar() -> void:
+	Audio.play(&"boss_roar", self)
+	visual.play_action(&"roar")
+	Fx.spawn(&"pressure_wave", visual.get_mouth(), Vector3.UP, 2.0)
+	Impact.quake(visual.get_mouth(), 0.8, 80.0)
+
+
 # --- Openings, phases and the end ---
 
 func _stun(seconds: float) -> void:
@@ -563,7 +584,8 @@ func _break_pylon() -> void:
 	visual.play_action(&"pylon_break")
 	Audio.play(&"boss_pylon_break", self)
 	Fx.spawn(&"pylon_break", crown.global_position)
-	Fx.shake(1.0)
+	Fx.spawn(&"pressure_wave", crown.global_position, Vector3.UP, 1.6)
+	Impact.quake(crown.global_position, 1.0, 70.0)
 	Fx.hit_stop(0.1)
 	for orb in get_tree().get_nodes_in_group(&"targets"):
 		if orb is ResonanceOrb:
@@ -581,8 +603,7 @@ func _next_phase() -> void:
 		return
 	phase += 1
 	Audio.play(&"boss_phase", self)
-	Audio.play(&"boss_roar", self)
-	visual.play_action(&"roar")
+	_roar()
 	Audio.music(StringName("mus_boss_%d" % phase), 1.5)
 	Audio.say(StringName("boss_%d" % phase))
 	_last_attack = State.CIRCLE
@@ -718,10 +739,6 @@ func _cast(from: Vector3, motion: Vector3, radius: float) -> Object:
 			return result["collider"]
 	var others := get_world_3d().direct_space_state.intersect_shape(query, 1)
 	return others[0]["collider"] if others else null
-
-
-func _hurt_player(damage: float, push: Vector3, stagger: float) -> void:
-	Game.player.receive_hit(HitInfo.create(damage, &"boss", Game.player.get_aim_point(), push, self, stagger))
 
 
 func _exit_tree() -> void:

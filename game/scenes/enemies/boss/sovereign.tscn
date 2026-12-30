@@ -1,16 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/enemies/boss/sovereign.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/enemies/boss/sovereign_hurtbox.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/enemies/boss/boss_hurtbox.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss/sovereign_visual.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/enemies/boss/loose_cable.gd" id="4"]
-[ext_resource type="Script" path="res://scripts/enemies/boss/resonance_beam.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/resonance_beam.tscn" id="5"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/cable_look.tscn" id="7"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_warning.tscn" id="8"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_ray.tscn" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_mouth.tscn" id="10"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_end.tscn" id="11"]
 
 [sub_resource type="SphereShape3D" id="crown"]
 radius = 2.0
@@ -41,46 +37,46 @@ maximum = 2700.0
 
 [node name="Visual" parent="." instance=ExtResource("3")]
 
-[node name="Crown" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("sovereign")]
+[node name="Crown" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("boss")]
 position = Vector3(0, 3.6, -5.2)
 
 script = ExtResource("2")
-sovereign = NodePath("..")
+boss = NodePath("..")
 multiplier = 1.4
-is_crown = true
+is_weak_point = true
 
 [node name="Collision" type="CollisionShape3D" parent="Crown"]
 shape = SubResource("crown")
 
-[node name="Head" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("sovereign")]
+[node name="Head" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("boss")]
 position = Vector3(0, 0.2, -6.4)
 
 script = ExtResource("2")
-sovereign = NodePath("..")
+boss = NodePath("..")
 multiplier = 0.8
-is_crown = false
+is_weak_point = false
 
 [node name="Collision" type="CollisionShape3D" parent="Head"]
 shape = SubResource("head")
 
-[node name="Body" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("sovereign")]
+[node name="Body" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("boss")]
 position = Vector3(0, 0, 0)
 rotation = Vector3(1.5708, 0, 0)
 script = ExtResource("2")
-sovereign = NodePath("..")
+boss = NodePath("..")
 multiplier = 0.6
-is_crown = false
+is_weak_point = false
 
 [node name="Collision" type="CollisionShape3D" parent="Body"]
 shape = SubResource("body")
 
-[node name="Tail" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("sovereign")]
+[node name="Tail" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("boss")]
 position = Vector3(0, 0, 9)
 rotation = Vector3(1.5708, 0, 0)
 script = ExtResource("2")
-sovereign = NodePath("..")
+boss = NodePath("..")
 multiplier = 0.5
-is_crown = false
+is_weak_point = false
 
 [node name="Collision" type="CollisionShape3D" parent="Tail"]
 shape = SubResource("tail")
@@ -92,20 +88,4 @@ glow = NodePath("Glow")
 
 [node name="Glow" parent="Cable" instance=ExtResource("7")]
 
-[node name="Beam" type="Node3D" parent="." node_paths=PackedStringArray("warning_line", "beam", "mouth_glow", "end_glow")]
-top_level = true
-script = ExtResource("5")
-warning_line = NodePath("Warning")
-beam = NodePath("Ray")
-mouth_glow = NodePath("MouthGlow")
-end_glow = NodePath("End")
-
-[node name="Warning" parent="Beam" instance=ExtResource("8")]
-
-[node name="Ray" parent="Beam" instance=ExtResource("9")]
-
-[node name="MouthGlow" parent="Beam" instance=ExtResource("10")]
-top_level = true
-
-[node name="End" parent="Beam" instance=ExtResource("11")]
-top_level = true
+[node name="Beam" parent="." instance=ExtResource("5")]

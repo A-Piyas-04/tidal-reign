@@ -30,6 +30,11 @@ extends Resource
 @export var shake_decay: float = 1.7
 @export var shake_frequency: float = 22.0
 
+## The slow sway after an enormous blow: degrees, seconds to settle, and how far the view opens.
+@export var quake_degrees: float = 2.4
+@export var quake_seconds: float = 1.3
+@export var quake_field_of_view: float = 5.0
+
 @export_group("Follow")
 ## Higher values follow more tightly.
 @export var horizontal_response: float = 14.0

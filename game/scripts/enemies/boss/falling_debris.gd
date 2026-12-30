@@ -57,4 +57,5 @@ func _physics_process(delta: float) -> void:
 	if body.global_position.y <= floor_height + 0.6:
 		Fx.spawn(&"debris_impact", body.global_position)
 		Audio.play(&"metal_groan", body.global_position)
+		Impact.quake(body.global_position, 0.6, 24.0)
 		queue_free()

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss/resonance_beam.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/effects/scar_trail.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/soft_dot.png" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_warning.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_ray.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_mouth.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_end.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_wake.tscn" id="8"]
+
+[node name="Beam" type="Node3D" node_paths=PackedStringArray("warning_line", "beam", "mouth_glow", "end_glow", "wake", "scars")]
+top_level = true
+script = ExtResource("1")
+warning_line = NodePath("Warning")
+beam = NodePath("Ray")
+mouth_glow = NodePath("MouthGlow")
+end_glow = NodePath("End")
+wake = NodePath("Wake")
+scars = NodePath("Scars")
+
+[node name="Warning" parent="." instance=ExtResource("4")]
+
+[node name="Ray" parent="." instance=ExtResource("5")]
+
+[node name="MouthGlow" parent="." instance=ExtResource("6")]
+top_level = true
+
+[node name="End" parent="." instance=ExtResource("7")]
+top_level = true
+
+[node name="Wake" parent="." instance=ExtResource("8")]
+top_level = true
+
+[node name="Scars" type="Node3D" parent="."]
+top_level = true
+script = ExtResource("2")
+glow = ExtResource("3")

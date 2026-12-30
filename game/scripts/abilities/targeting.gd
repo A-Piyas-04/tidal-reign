@@ -33,7 +33,7 @@ static func find(from: Node3D, origin: Vector3, direction: Vector3, reach: float
 ## What is really hurt when [param body] is hit. Large enemies have several
 ## parts, and one strike or blast must not count once for each of them.
 static func victim_of(body: Node3D) -> Node3D:
-	return (body as SovereignHurtbox).sovereign if body is SovereignHurtbox else body
+	return (body as BossHurtbox).boss if body is BossHurtbox else body
 
 
 ## One body for each thing that can be hurt. Weak points come first, or last.
@@ -50,7 +50,7 @@ static func one_each(bodies: Array[Node3D], weak_first: bool = true) -> Array[No
 
 
 static func _weakness(body: Node3D) -> float:
-	return (body as SovereignHurtbox).multiplier if body is SovereignHurtbox else 0.0
+	return (body as BossHurtbox).multiplier if body is BossHurtbox else 0.0
 
 
 static func aim_point(target: Node3D) -> Vector3:

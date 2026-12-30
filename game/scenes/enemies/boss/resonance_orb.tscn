@@ -6,8 +6,9 @@
 [sub_resource type="SphereShape3D" id="s"]
 radius = 0.75
 
-[node name="ResonanceOrb" type="AnimatableBody3D"]
+[node name="ResonanceOrb" type="AnimatableBody3D" node_paths=PackedStringArray("look")]
 script = ExtResource("1")
+look = NodePath("Look")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 shape = SubResource("s")

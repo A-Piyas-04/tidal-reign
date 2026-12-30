@@ -6,10 +6,12 @@ var damage: float = 0.0
 var impulse: Vector3 = Vector3.ZERO
 var position: Vector3 = Vector3.ZERO
 var normal: Vector3 = Vector3.UP
-## projectile, blade, burst, grasp, bullet, bite, shock or boss.
+## projectile, blade, spear, burst, grasp, counter, bullet, bite, shock or boss.
 var category: StringName = &"projectile"
 ## Seconds of stagger against a target with no resistance.
 var stagger: float = 0.0
+## What the shield did with it: "blocked", "perfect", or empty when it was not stopped.
+var answer: StringName = &""
 ## Who did it, or null when they are gone: a bullet can outlive its shooter.
 var source: Node3D:
 	get:

@@ -5,6 +5,8 @@ extends Node
 ## restart() method and a "finished" signal.
 
 signal shake_requested(strength: float)
+## A deep, slow swaying of the view, for blows of enormous weight.
+signal quake_requested(strength: float)
 
 const FOLDER := "res://scenes/effects/"
 const PERSISTENT := FOLDER + "persistent/"
@@ -106,6 +108,10 @@ func vibrate(weak: float, strong: float, seconds: float) -> void:
 
 func shake(strength: float) -> void:
 	shake_requested.emit(strength * float(Settings.get_value(&"camera_shake")))
+
+
+func quake(strength: float) -> void:
+	quake_requested.emit(strength * float(Settings.get_value(&"camera_shake")))
 
 
 func _process(delta: float) -> void:

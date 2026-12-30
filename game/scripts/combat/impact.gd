@@ -28,7 +28,7 @@ static func weigh(hit: HitInfo) -> Weight:
 
 ## The hero struck something that can suffer.
 static func dealt(target: Object, hit: HitInfo) -> void:
-	if not (target is Enemy or target is SovereignHurtbox):
+	if not (target is Enemy or target is BossHurtbox):
 		return
 	var weight := weigh(hit)
 	var feel := FEEL[weight]
@@ -49,6 +49,22 @@ static func taken(player: Player, hit: HitInfo) -> void:
 	Fx.hit_stop(0.035 + 0.045 * strength)
 	Fx.shake(clampf(hit.damage / 45.0, 0.2, 0.65))
 	Fx.vibrate(0.4 + 0.5 * strength, strength, 0.14 + 0.16 * strength)
+
+
+## Something huge landed, broke or roared at [param at]. The nearer the hero, the more
+## the ground, the view, the controller and the music feel it. [param power] is 0 to 1.
+static func quake(at: Vector3, power: float, reach: float = 45.0) -> void:
+	if not is_instance_valid(Game.player):
+		return
+	var near := 1.0 - smoothstep(reach * 0.2, reach, at.distance_to(Game.player.global_position))
+	var felt := power * near
+	if felt < 0.03:
+		return
+	Audio.play(&"quake_boom" if power > 0.6 else &"quake_thud", at)
+	Audio.hush(0.25 + 0.5 * felt, felt)
+	Fx.quake(felt)
+	Fx.shake(felt * 0.55)
+	Fx.vibrate(0.35 * felt, felt, 0.2 + 0.45 * felt)
 
 
 static func _way(hit: HitInfo) -> Vector3:

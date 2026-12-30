@@ -7,12 +7,17 @@ const OPEN_CUTOFF := 20500.0
 ## How far each bus closes when the camera is under water.
 const UNDERWATER_CUTOFF: Dictionary[StringName, float] = {&"World": 1700.0, &"Environment": 480.0, &"Music": 4200.0}
 const PAUSE_DB := -7.0
+## How far music and surroundings step back for an enormous blow.
+const HUSH_DB: Dictionary[StringName, float] = {&"Music": -13.0, &"Environment": -9.0, &"Underwater": -9.0}
 
 var _underwater: float = 0.0
 var _underwater_target: float = 0.0
 var _duck: float = 0.0
 var _duck_target: float = 0.0
 var _pause: float = 0.0
+var _hush: float = 0.0
+var _hush_depth: float = 0.0
+var _hush_left: float = 0.0
 var _echo: float = 0.0
 var _echo_target: float = 0.0
 var _room: float = 0.5
@@ -43,6 +48,12 @@ func set_speaking(on: bool) -> void:
 	_duck_target = 1.0 if on else 0.0
 
 
+## Lets a blow stand alone for a moment. [param depth] is 0 to 1.
+func hush(seconds: float, depth: float) -> void:
+	_hush_left = maxf(_hush_left, seconds)
+	_hush_depth = maxf(_hush_depth, clampf(depth, 0.0, 1.0))
+
+
 func set_room(echo: float, size: float) -> void:
 	_echo_target = echo
 	if echo > 0.0:
@@ -53,6 +64,10 @@ func advance(seconds: float, paused: bool) -> void:
 	_underwater = move_toward(_underwater, _underwater_target, seconds / 0.3)
 	_duck = move_toward(_duck, _duck_target, seconds / (0.25 if _duck_target > _duck else 0.9))
 	_pause = move_toward(_pause, 1.0 if paused else 0.0, seconds / 0.3)
+	_hush_left -= seconds
+	if _hush_left <= 0.0:
+		_hush_depth = 0.0
+	_hush = move_toward(_hush, _hush_depth, seconds / (0.05 if _hush_depth > _hush else 1.1))
 	_echo = move_toward(_echo, _echo_target, seconds / 1.5)
 	_apply()
 
@@ -61,7 +76,7 @@ func _apply() -> void:
 	var smooth := smoothstep(0.0, 1.0, _underwater)
 	var ducking := smoothstep(0.0, 1.0, _duck)
 	for bus in _user:
-		var volume: float = linear_to_db(maxf(_user[bus], 0.00001)) + DUCK_DB.get(bus, 0.0) * ducking
+		var volume: float = linear_to_db(maxf(_user[bus], 0.00001)) + DUCK_DB.get(bus, 0.0) * ducking + HUSH_DB.get(bus, 0.0) * _hush
 		match bus:
 			&"Music":
 				volume += PAUSE_DB * _pause
