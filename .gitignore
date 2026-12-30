@@ -81,3 +81,6 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
+
+# --- Trailer: capture scripts, voice tool, music, clips and finished videos ---
+/trailer/
