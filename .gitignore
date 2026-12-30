@@ -18,6 +18,8 @@
 /build/
 /exports/
 /dist/
+# The first version, kept as a demo to play and share
+/demo/
 *.pck
 *.apk
 *.aab
