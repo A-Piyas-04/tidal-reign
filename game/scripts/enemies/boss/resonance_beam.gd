@@ -2,7 +2,7 @@ class_name ResonanceBeam
 extends Node3D
 ## Sweeping beam that pulses. The gaps between pulses, and the pillars, are safe.
 
-const LENGTH := 90.0
+const LENGTH := 130.0
 
 @export var warning_line: MeshInstance3D
 @export var beam: MeshInstance3D
@@ -40,6 +40,12 @@ func start_firing() -> void:
 func stop() -> void:
 	is_firing = false
 	hide()
+
+
+## The first moment at or after [param seconds] from now when the beam is on.
+func next_pulse(seconds: float) -> float:
+	var into := fmod(_time + seconds, pulse_on + pulse_off)
+	return seconds if into < pulse_on else seconds + pulse_on + pulse_off - into
 
 
 ## Aims the beam. Call every physics tick while it is visible.

@@ -469,6 +469,10 @@ func _on_telegraph_started() -> void:
 	_off_target = 0.0
 
 
+func _strike_delay() -> float:
+	return 0.0 if distance_to_target() < melee_range else super()
+
+
 func _telegraph(delta: float) -> void:
 	_walk(Vector3.ZERO, delta)
 	# The aim lags behind and settles, so moving sideways beats it.

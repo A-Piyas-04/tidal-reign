@@ -4,6 +4,7 @@ extends Node
 ## A fight of a real level, with the player standing still, and a line of text every second:
 ##   --level=island --fight=Reef/Razorfins --hero=-26,-13,-160
 ##   [--quiet=1 takes no pictures, --kill=1 skips to the second wave, --wander=x,y,z;x,y,z moves the player every 5 s]
+##   [--hud=1 keeps the interface, --strike=1 lets the player hit back with the blade]
 ##   --stage=shark|guard|idle|drone|caught --view=player|side|top|close|front|flank --out=F:/.../name --from=0 --every=10 --count=16
 
 const YARD := Vector3(0.0, 2.1, 50.0)
@@ -32,8 +33,9 @@ func _ready() -> void:
 		return
 	level = (load("res://scenes/levels/movement_test.tscn") as PackedScene).instantiate()
 	add_child(level)
-	for child in level.get_node("GameUi").find_children("*", "Control", true, false):
-		(child as Control).hide()
+	if not options.has("hud"):
+		for child in level.get_node("GameUi").find_children("*", "Control", true, false):
+			(child as Control).hide()
 	player = level.get_node("Player")
 	player.input.enabled = false
 	player.hurt.connect(func(_hit: HitInfo) -> void: player.health.heal.call_deferred(200.0))
@@ -123,6 +125,18 @@ func _film() -> void:
 	var frame := 0
 	while taken < int(options.count):
 		await _ticks(1)
+		if options.has("strike") and frame % 34 == 6:
+			player.input.enabled = true
+			Game.unlock(&"tidal_blade")
+			if foe.global_position.distance_to(player.global_position) > 2.5:
+				player.teleport(foe.global_position + (player.global_position - foe.global_position).slide(Vector3.UP).normalized() * 1.8)
+			for pressed: bool in [true, false]:
+				var click := InputEventMouseButton.new()
+				click.device = 7
+				click.button_index = MOUSE_BUTTON_LEFT
+				click.pressed = pressed
+				Input.parse_input_event(click)
+				await _ticks(2)
 		if options.stage == "caught":
 			if frame == 60:
 				foe.begin_caught(field)

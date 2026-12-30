@@ -27,6 +27,10 @@ var _prints: Node3D
 var _carve_wait: float = 0.0
 var _last_heading: float = 0.0
 var _trick: bool = false
+var _charge_sound: int = 0
+var _coil: Node3D
+var _shed_wait: float = 0.0
+var _soared: bool = false
 
 
 func _ready() -> void:
@@ -35,6 +39,13 @@ func _ready() -> void:
 	player.launched.connect(_on_launched)
 	player.crested.connect(_on_crested)
 	player.dashed.connect(_on_dashed)
+	player.super_charging.connect(_on_super_charging)
+	player.super_jumped.connect(_on_super_jumped)
+	player.super_breached.connect(_on_super_breached)
+	player.threatened.connect(func(_attacker: Node3D, _seconds: float) -> void: Audio.play(&"dodge_warning"))
+	player.dodged_well.connect(func() -> void:
+		Audio.play(&"dodge_perfect", player)
+		Fx.vibrate(0.5, 0.0, 0.12))
 	player.landed.connect(_on_landed)
 	player.water_entered.connect(_on_water_entered)
 	player.water_exited.connect(_on_water_exited)
@@ -65,6 +76,12 @@ func _physics_process(delta: float) -> void:
 		MovementState.Id.SURFACE, MovementState.Id.UNDERWATER:
 			_wetness = 1.0
 			_swim_sounds(delta)
+		MovementState.Id.SUPER_JUMP:
+			if _coil and not player.is_rocketing():
+				_coil.global_position = player.get_aim_point()
+		MovementState.Id.AIR:
+			if player.is_soaring():
+				_shed_water(delta)
 
 
 func _warn_when_weak(delta: float) -> void:
@@ -104,8 +121,45 @@ func _on_state_changed(previous: MovementState.Id, current: MovementState.Id) ->
 		if _wake:
 			_wake.queue_free()
 			_wake = null
+	if previous == MovementState.Id.SUPER_JUMP:
+		_coil = null
+		Audio.stop_loop(_charge_sound, 0.25)
+		_charge_sound = 0
 	if current != MovementState.Id.UNDERWATER and current != MovementState.Id.DASH:
 		_stop_swim_loop()
+
+
+## The sea winds itself in around the hero.
+func _on_super_charging() -> void:
+	# Kept as a loop only so that letting go early can fade it out.
+	_charge_sound = Audio.start_loop(&"super_charge", player)
+	_coil = Fx.spawn(&"super_charge", player.get_aim_point())
+	Fx.vibrate(0.3, 0.0, player.tuning.super_jump_charge)
+
+
+func _on_super_jumped() -> void:
+	Audio.play(&"super_launch", player)
+	Fx.spawn(&"super_launch", player.global_position)
+	Fx.shake(0.45)
+	Fx.vibrate(0.8, 0.9, 0.35)
+	if _trail == null:
+		_trail = _attach(&"swim_trail")
+
+
+func _on_super_breached() -> void:
+	_act(&"super_breach", &"super_breach")
+	Fx.spawn(&"super_breach", _surface_point())
+	Fx.shake(0.55)
+	Fx.vibrate(1.0, 0.7, 0.3)
+	_shed_wait = 0.0
+	_soared = true
+
+
+func _shed_water(delta: float) -> void:
+	_shed_wait -= delta
+	if _shed_wait <= 0.0 and player.velocity.y > -4.0:
+		_shed_wait = 0.16
+		Fx.spawn(&"super_shed", player.get_aim_point())
 
 
 ## Leaping from the water is never plain: flips and spins take turns.
@@ -124,11 +178,10 @@ func _on_crested() -> void:
 
 
 func _on_dashed(way: StringName, medium: StringName) -> void:
-	var behind := player.velocity * Vector3(-1.0, 0.0, -1.0)
 	match medium:
 		&"underwater":
 			_act(&"dodge_swim_" + way, &"dash")
-			Fx.spawn(&"dash_burst", player.get_aim_point(), behind)
+			Fx.spawn(&"dodge_streaks", player.get_aim_point(), -player.velocity)
 		&"surf":
 			_act(&"surf_cut_" + way, &"dash")
 			_carve(way == DashState.RIGHT, 1.0)
@@ -138,7 +191,8 @@ func _on_dashed(way: StringName, medium: StringName) -> void:
 				Audio.play(&"water_exit", player)
 				Fx.spawn(&"splash_exit", _surface_point())
 			else:
-				Fx.spawn(&"dodge_water", player.global_position + Vector3.UP * 0.3, behind)
+				Fx.spawn(&"dodge_water", player.global_position + Vector3.UP * 0.04)
+				Fx.spawn(&"dodge_streaks", player.get_aim_point(), -player.velocity)
 
 
 ## The board of water under the feet: its wake, and spray thrown out in turns.
@@ -173,6 +227,7 @@ func _land_on_water() -> void:
 
 
 func _on_landed(impact_speed: float) -> void:
+	_soared = false
 	_act(&"land", &"land_hard" if impact_speed > 14.0 else &"land_soft")
 	if impact_speed > 14.0:
 		Fx.shake(0.2)
@@ -182,7 +237,11 @@ func _on_water_entered(speed: float) -> void:
 	var heavy := speed > 9.0
 	var surface := _surface_point()
 	var plunged := speed > 11.0 and player.get_state_id() == MovementState.Id.UNDERWATER
-	Fx.spawn(&"plunge" if plunged else (&"splash_large" if heavy else &"splash_small"), surface)
+	Fx.spawn(&"plunge" if plunged else (&"splash_large" if heavy else &"splash_small"), surface, Vector3.UP, 1.6 if _soared else 1.0)
+	if _soared:
+		_soared = false
+		Fx.shake(0.35)
+		Fx.vibrate(0.6, 0.6, 0.2)
 	Audio.play(&"water_enter_heavy" if heavy else &"water_enter_light", surface)
 	if heavy:
 		Fx.spawn(&"bubbles_burst", player.get_aim_point())
@@ -197,7 +256,7 @@ func _on_water_exited(speed: float) -> void:
 
 func _on_hurt(hit: HitInfo) -> void:
 	_act(&"hit", &"player_hurt_heavy" if hit.damage >= 20.0 else &"player_hurt")
-	Fx.shake(clampf(hit.damage / 50.0, 0.15, 0.6))
+	Impact.taken(player, hit)
 	if player.health.fraction() < 0.3 and not player.health.is_dead and Time.get_ticks_msec() > _next_warning:
 		_next_warning = Time.get_ticks_msec() + 60_000
 		Audio.say(&"low_health")
@@ -281,4 +340,5 @@ func _stop_swim_loop() -> void:
 
 func _stop_loops() -> void:
 	Audio.stop_loop(_surf_loop)
+	Audio.stop_loop(_charge_sound)
 	_stop_swim_loop()

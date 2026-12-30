@@ -12,8 +12,8 @@ func _ready() -> void:
 	camera.position = Vector3(0, 0, 9)
 	add_child(camera)
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
-	for path: String in ["hero_male_visual", "hero_female_visual", "hero_female_tide_visual"]:
-		for soft: bool in ([true, false] if path != "hero_male_visual" else [true]):
+	for path: String in ["hero_male_visual", "hero_female_visual", "hero_female_tide_visual", "hero_male_storm_visual"]:
+		for soft: bool in ([true, false] if path.contains("female") or path.contains("storm") else [true]):
 			var bodies: Array[CharacterVisual] = []
 			for i in COUNT:
 				var body := (load("res://scenes/player/%s.tscn" % path) as PackedScene).instantiate() as CharacterVisual

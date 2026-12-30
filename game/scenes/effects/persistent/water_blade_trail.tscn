@@ -74,108 +74,109 @@ anim_offset_max = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_d6ret"]
 
-[node name="WaterBladeTrail" type="Node3D" unique_id=611471482 node_paths=PackedStringArray("cuts", "drops", "spray", "light")]
+[node name="WaterBladeTrail" type="Node3D" unique_id=1761811090 node_paths=PackedStringArray("cuts", "drops", "spray", "light")]
 script = ExtResource("1_ypy43")
+linger = 0.34
 cuts = [NodePath("Cut0"), NodePath("Cut1"), NodePath("Cut2"), NodePath("Cut3"), NodePath("Cut4")]
 drops = NodePath("Drops")
 spray = NodePath("Spray")
 light = NodePath("Light")
 
-[node name="Cut0" type="Node3D" parent="." unique_id=626601777]
+[node name="Cut0" type="Node3D" parent="." unique_id=836125151]
 
-[node name="Blade0" type="MeshInstance3D" parent="Cut0" unique_id=1687704097]
+[node name="Blade0" type="MeshInstance3D" parent="Cut0" unique_id=1750555783]
 material_override = ExtResource("2_x53rk")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("3_xn321")
 metadata/lag = 0.0
 
-[node name="Sheet0" type="MeshInstance3D" parent="Cut0" unique_id=1994023002]
+[node name="Sheet0" type="MeshInstance3D" parent="Cut0" unique_id=953915302]
 material_override = ExtResource("4_p1fkt")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("5_chhw4")
 metadata/lag = 0.1
 
-[node name="Cut1" type="Node3D" parent="." unique_id=1375340113]
+[node name="Cut1" type="Node3D" parent="." unique_id=1391129340]
 
-[node name="Blade0" type="MeshInstance3D" parent="Cut1" unique_id=862822782]
+[node name="Blade0" type="MeshInstance3D" parent="Cut1" unique_id=1137355962]
 material_override = ExtResource("2_x53rk")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("6_4irvl")
 metadata/lag = 0.0
 
-[node name="Sheet0" type="MeshInstance3D" parent="Cut1" unique_id=427538077]
+[node name="Sheet0" type="MeshInstance3D" parent="Cut1" unique_id=1638877713]
 material_override = ExtResource("4_p1fkt")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("7_3rjaq")
 metadata/lag = 0.1
 
-[node name="Cut2" type="Node3D" parent="." unique_id=2107767501]
+[node name="Cut2" type="Node3D" parent="." unique_id=907887246]
 
-[node name="Blade0" type="MeshInstance3D" parent="Cut2" unique_id=988971944]
+[node name="Blade0" type="MeshInstance3D" parent="Cut2" unique_id=1211414473]
 material_override = ExtResource("2_x53rk")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("8_bjpui")
 metadata/lag = 0.0
 
-[node name="Sheet0" type="MeshInstance3D" parent="Cut2" unique_id=1822602568]
+[node name="Sheet0" type="MeshInstance3D" parent="Cut2" unique_id=243373239]
 material_override = ExtResource("4_p1fkt")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("9_70heo")
 metadata/lag = 0.1
 
-[node name="Cut3" type="Node3D" parent="." unique_id=68088538]
+[node name="Cut3" type="Node3D" parent="." unique_id=2066486980]
 
-[node name="Blade0" type="MeshInstance3D" parent="Cut3" unique_id=1266772015]
+[node name="Blade0" type="MeshInstance3D" parent="Cut3" unique_id=844967331]
 material_override = ExtResource("2_x53rk")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("10_lpmu5")
 metadata/lag = 0.0
 
-[node name="Sheet0" type="MeshInstance3D" parent="Cut3" unique_id=1796823468]
+[node name="Sheet0" type="MeshInstance3D" parent="Cut3" unique_id=1086661634]
 material_override = ExtResource("4_p1fkt")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("11_o3f27")
 metadata/lag = 0.1
 
-[node name="Blade1" type="MeshInstance3D" parent="Cut3" unique_id=910165072]
+[node name="Blade1" type="MeshInstance3D" parent="Cut3" unique_id=487485038]
 material_override = ExtResource("2_x53rk")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("12_fe1xg")
 metadata/lag = 0.05
 
-[node name="Sheet1" type="MeshInstance3D" parent="Cut3" unique_id=1429351317]
+[node name="Sheet1" type="MeshInstance3D" parent="Cut3" unique_id=1989611330]
 material_override = ExtResource("4_p1fkt")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("13_q55oq")
 metadata/lag = 0.15000000000000002
 
-[node name="Cut4" type="Node3D" parent="." unique_id=458719354]
+[node name="Cut4" type="Node3D" parent="." unique_id=1611908242]
 
-[node name="Blade0" type="MeshInstance3D" parent="Cut4" unique_id=318271409]
+[node name="Blade0" type="MeshInstance3D" parent="Cut4" unique_id=2118580473]
 material_override = ExtResource("2_x53rk")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("14_gb3ym")
 metadata/lag = 0.0
 
-[node name="Sheet0" type="MeshInstance3D" parent="Cut4" unique_id=705686430]
+[node name="Sheet0" type="MeshInstance3D" parent="Cut4" unique_id=1022599124]
 material_override = ExtResource("4_p1fkt")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
 mesh = ExtResource("15_tmti6")
 metadata/lag = 0.1
 
-[node name="Blade1" type="MeshInstance3D" parent="Cut4" unique_id=1247444248]
+[node name="Blade1" type="MeshInstance3D" parent="Cut4" unique_id=646804649]
 material_override = ExtResource("2_x53rk")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
@@ -183,7 +184,7 @@ mesh = ExtResource("16_54arn")
 metadata/lag = 0.05
 metadata/splash = true
 
-[node name="Blade2" type="MeshInstance3D" parent="Cut4" unique_id=352979019]
+[node name="Blade2" type="MeshInstance3D" parent="Cut4" unique_id=1125464808]
 material_override = ExtResource("2_x53rk")
 cast_shadow = 0
 instance_shader_parameters/head = 0.0
@@ -191,7 +192,7 @@ mesh = ExtResource("17_sasnl")
 metadata/lag = 0.1
 metadata/splash = true
 
-[node name="Drops" type="GPUParticles3D" parent="." unique_id=46369427]
+[node name="Drops" type="GPUParticles3D" parent="." unique_id=369598931]
 material_override = ExtResource("18_g8c5h")
 cast_shadow = 0
 emitting = false
@@ -204,7 +205,7 @@ transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_nowkt")
 draw_pass_1 = SubResource("QuadMesh_6qslo")
 
-[node name="Spray" type="GPUParticles3D" parent="." unique_id=166994281]
+[node name="Spray" type="GPUParticles3D" parent="." unique_id=1870385259]
 material_override = ExtResource("19_7ma8q")
 cast_shadow = 0
 emitting = false
@@ -216,7 +217,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_3gntl")
 draw_pass_1 = SubResource("QuadMesh_d6ret")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=1134245835]
+[node name="Light" type="OmniLight3D" parent="." unique_id=339914721]
 light_color = Color(0.25, 0.85, 1, 1)
 light_energy = 0.0
 light_specular = 0.4

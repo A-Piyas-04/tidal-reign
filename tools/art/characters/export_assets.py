@@ -11,7 +11,7 @@ import sys, os, json, shutil, glob
 WORK, STAGE = sys.argv[1], sys.argv[2]
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 OUT = os.path.join(ROOT, "game/assets/characters"); RES = "res://assets/characters"
-IDS = ("hero_female_tide", "hero_female", "hero_male", "operative")  # longer names first
+IDS = ("hero_female_tide", "hero_female", "hero_male_storm", "hero_male", "operative")  # longer names first
 ONLY = sys.argv[3:] or list(IDS) + ["shared", "clips"]  # further words limit the work to these owners
 
 

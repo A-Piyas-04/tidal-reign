@@ -508,5 +508,69 @@
   "thunder_2.ogg": -16.0,
   "thunder_3.ogg": -16.0,
   "thunder_4.ogg": -16.0
+ },
+ "hit_light": {
+  "hit_light_1.wav": -22.2,
+  "hit_light_2.wav": -23.7,
+  "hit_light_3.wav": -22.2,
+  "hit_light_4.wav": -22.2
+ },
+ "hit_heavy": {
+  "hit_heavy_1.wav": -21.5,
+  "hit_heavy_2.wav": -22.1,
+  "hit_heavy_3.wav": -23.0
+ },
+ "hit_finisher": {
+  "hit_finisher_1.ogg": -18.8,
+  "hit_finisher_2.ogg": -19.4,
+  "hit_finisher_3.ogg": -18.4
+ },
+ "player_hit": {
+  "player_hit_1.wav": -21.8,
+  "player_hit_2.wav": -23.3,
+  "player_hit_3.wav": -21.8
+ },
+ "dodge_warning": {
+  "dodge_warning_1.ogg": -16.2
+ },
+ "dodge_perfect": {
+  "dodge_perfect_1.ogg": -16.0
+ },
+ "super_charge": {
+  "super_charge_1.wav": -17.6
+ },
+ "super_launch": {
+  "super_launch_1.ogg": -16.0,
+  "super_launch_2.ogg": -16.0
+ },
+ "super_breach": {
+  "super_breach_1.ogg": -16.0,
+  "super_breach_2.ogg": -16.0
+ },
+ "surge_cast": {
+  "surge_cast_1.wav": -16.1
+ },
+ "surge_roar": {
+  "surge_roar_1.ogg": -16.0,
+  "surge_roar_2.ogg": -16.0
+ },
+ "surge_hit": {
+  "surge_hit_1.ogg": -17.4,
+  "surge_hit_2.ogg": -17.0,
+  "surge_hit_3.ogg": -18.0
+ },
+ "razorfin_swim_loop": {
+  "razorfin_swim_loop_1.ogg": -23.1
+ },
+ "razorfin_swish": {
+  "razorfin_swish_1.ogg": -16.1,
+  "razorfin_swish_2.ogg": -16.6,
+  "razorfin_swish_3.wav": -16.0,
+  "razorfin_swish_4.ogg": -16.1
+ },
+ "razorfin_lunge": {
+  "razorfin_lunge_1.wav": -16.0,
+  "razorfin_lunge_2.wav": -16.0,
+  "razorfin_lunge_3.wav": -16.5
  }
 }

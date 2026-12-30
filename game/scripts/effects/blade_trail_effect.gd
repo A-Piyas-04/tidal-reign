@@ -3,9 +3,9 @@ extends Node3D
 ## The five cuts of the Tidal Blade. Parent it to the hero's presentation node or to
 ## anything with its origin at the feet; the front is -Z.
 ##
-## swing(index, seconds) plays cut 0 (a full spin at the waist), 1 (rising, from low left
-## to high right), 2 (a wide kick at chest height), 3 (two blades winding up round the
-## body) or 4 (overhead, down onto the ground in front). seconds is how long the arm
+## swing(index, seconds) plays cut 0 (across at the waist, from the right), 1 (rising, from
+## low left to high right), 2 (a wide kick at chest height), 3 (two blades side by side,
+## rising from the left) or 4 (overhead, down onto the ground in front). seconds is how long the arm
 ## travels. The water then falls apart for linger seconds.
 ##
 ## let_go() leaves the water behind in the world to finish by itself, which looks better
@@ -32,22 +32,22 @@ var _leaving: bool = false
 static func path(kind: int, strand: int, along: float, reach: float) -> Vector3:
 	match kind:
 		0:
-			var turn := deg_to_rad(105.0 - 410.0 * along)
+			var turn := deg_to_rad(120.0 - 235.0 * along)
 			var out := lerpf(0.75, 2.45 + 0.35 * along, reach)
-			return Vector3(sin(turn) * out, 0.95 + 0.22 * sin(turn) * reach + 0.18 * along, -cos(turn) * out)
+			return Vector3(sin(turn) * out, 1.0 + 0.3 * sin(turn) * reach, -cos(turn) * out)
 		1:
 			var turn := deg_to_rad(-125.0 + 235.0 * along)
 			var out := lerpf(0.7, 2.65, reach)
 			return Vector3(sin(turn) * out, lerpf(1.0, lerpf(0.15, 2.35, smoothstep(0.05, 0.95, along)), 0.35 + 0.65 * reach), -cos(turn) * out)
 		2:
-			var turn := deg_to_rad(150.0 - 290.0 * along)
+			var turn := deg_to_rad(130.0 - 235.0 * along)
 			var out := lerpf(0.95, 2.6 + 0.15 * sin(along * PI), reach)
 			return Vector3(sin(turn) * out, lerpf(1.0, 0.85 + 0.65 * sin(along * PI), reach), -cos(turn) * out)
 		3:
-			var turn := deg_to_rad(120.0 - 520.0 * along + 180.0 * strand)
-			var out := lerpf(0.65, 1.5 + 1.2 * sin(along * PI * 0.85), reach)
-			var at := Vector3(sin(turn) * out, 0.25 + 1.85 * along + 0.15 * reach, -cos(turn) * out)
-			return Basis(Vector3.BACK, deg_to_rad(16.0)) * (at - Vector3.UP) + Vector3.UP
+			var turn := deg_to_rad(-130.0 + 245.0 * along - 14.0 * strand)
+			var out := lerpf(0.75, 2.75 - 0.3 * strand, reach)
+			var height := lerpf(0.55, 1.75, along) + (0.42 * strand - 0.1) * (0.4 + 0.6 * reach)
+			return Vector3(sin(turn) * out, height, -cos(turn) * out)
 		_:
 			if strand == 0:
 				var turn := deg_to_rad(165.0 - 192.0 * along)

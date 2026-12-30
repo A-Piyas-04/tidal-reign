@@ -374,7 +374,7 @@ func _containment() -> void:
 		tiles.put(KIT % "steel_deck_4x4", _around(CELL, 13.0, degrees, 3.0), degrees)
 		tiles.put(KIT % "railing_4m", _around(CELL, 11.1, degrees, 3.0), degrees, Vector3(0.75, 1, 1))
 		tiles.put(KIT % "steel_post_4m", _around(CELL, 11.4, degrees, -1.15), degrees)
-	tiles.put(KIT % "steel_stairs_3m", _around(CELL, 12.9, 287.5), 197.5, Vector3(1.5, 1, 1))
+	tiles.put(KIT % "steel_stairs_3m", _around(CELL, 12.9, 287.5), 17.5, Vector3(1.5, 1, 1))
 	tiles.finish()
 	level.ring(room, CELL, 0.0, 16.0, false, _material("floor_concrete"), FOLDER + "/cell_floor.res")
 	level.ring(room, CELL + Vector3.UP * 16.0, 0.0, 16.0, true, _material("panel_dark"), FOLDER + "/cell_ceiling.res")

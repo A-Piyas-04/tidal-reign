@@ -102,7 +102,9 @@ ABYSS = [
     # Chapter 7: The Sovereign
     step("descend", "REACH", "Descend past the wreck", ["Zones/ArenaEdge"], checkpoint="descent", music="mus_underwater",
          ambience="amb_abyss", end_lines=["abyss_1", "abyss_2"]),
-    step("arrival", "TALK", "Approach the Sovereign", checkpoint="arena", marker="Boss"),
+    step("surge", "INTERACT", "Touch the oldest shrine", ["Arena/Shrine"], checkpoint="arena"),
+    step("arrival", "WAIT", "Approach the Sovereign", seconds=3.0, marker="Boss", hint_seconds=9.0,
+         hint="Press {ability_surge} to send the Leviathan Surge where you aim. It passes through everything"),
     step("boss", "DEFEAT", "Break the Crown", ["Fight"], checkpoint="boss", end_lines=["freed"]),
     step("calm", "TALK", "", show_marker=False),
     step("rest", "WAIT", "", seconds=3.0, show_marker=False, next_level="ending"),

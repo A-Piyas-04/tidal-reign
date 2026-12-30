@@ -80,12 +80,22 @@ Numbers live in `movement_tuning.gd` and `resources/abilities/`.
   in front, otherwise forward. Hits miss for the first 0.28 s. Once per jump in the air; a barrel roll underwater; a
   quick side-cut that keeps the speed while surfing.
 - **Surfing:** waves lift, tilt, speed up and slow the rider. Riding fast over a crest throws the rider into the air.
-  A jump on the crest, or up to 0.5 s after it, leaps much higher.
+  A jump on the crest, or up to 0.5 s after it, leaps much higher. Surfing, launching and crest leaps cost no stamina.
 - **Diving:** holding Dive in the air plunges head first. Swimming up fast leads back to surfing.
-- **Combo:** five full-body strikes with a step towards the target and a finisher that hits all around. A dodge breaks
-  off any strike.
+- **Super jump:** from 3 m of water. Sprint held without a direction gathers for 0.8 s and throws straight up; letting go
+  early cancels it for free. While swimming fast, Jump, or heading at least 30 degrees up for 0.3 s, leaps from full speed
+  in one curve, about 45 m far and 24 m high. On the way down, letting go of the direction brakes. It costs 35 stamina at
+  launch and is refused under a roof or a downward current, so there is none in the facility or the Abyss.
+- **Combo:** five full-body strikes with a step towards the target and a finisher that hits all around, about 0.55 s
+  each. Every strike ends where the next begins. A dodge breaks off any strike.
+- **Impact:** every blow, given or taken, goes through `combat/impact.gd` in three weights: spray in its direction, a body
+  flash and shudder, a short stop, camera kick, controller vibration and layered sound. Stop, shake and vibration are settings.
+- **Dodge signal:** each attack announces itself about 0.45 s before it lands, with a closing ring, an arrow beside the
+  hero and a sound. A dodge at the last moment slows time briefly and gives stamina back.
+- **Leviathan Surge:** a serpent of water rushes 70 m along the aim, through everything, for 150 damage. 28 s cooldown.
+  Learned at the shrine in front of the Sovereign.
 - **Hydro Shot:** alternating hands; every third shot is heavier. **Shield:** a perfect block throws attackers off.
-- **Vortex:** forms around the hero and follows them for 9 s, with a radius of 11 m. It drags enemies in, holds them
+- **Vortex:** forms around the hero and follows them for 9 s, with a radius of 11 m and a cooldown of 32 s. It drags enemies in, holds them
   helpless, hurts them in pulses and ends in a burst; pressing the key again ends it early. It needs water beneath the
   hero, at any distance. Terrain above the sea does not count, so level builders mark ground with `land` metadata. The
   boss is hurt but not moved, and any blast counts once for each enemy, however many bodies it has.
@@ -96,11 +106,10 @@ Stamina is primarily a pacing and ability resource.
 
 Potential costs:
 - Underwater sprint: continuous.
-- Surface sprint: continuous.
 - Dodge: discrete.
 - Shield: continuous while active or per block.
 - Vortex: high discrete cost.
-- Water launch: moderate discrete cost.
+- Super jump: high discrete cost.
 
 Normal movement should not consume stamina. Regeneration should be predictable and visible. Avoid making the player helpless for long periods after depletion.
 

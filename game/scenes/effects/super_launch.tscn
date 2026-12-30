@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/one_shot_effect.gd" id="1_3dv77"]
+[ext_resource type="Material" path="res://resources/materials/effects/burst_vortex.tres" id="2_q06gu"]
+[ext_resource type="Script" path="res://scripts/effects/effect_shape.gd" id="3_2q57c"]
+[ext_resource type="Material" path="res://resources/materials/effects/shock_strong.tres" id="4_qfmu5"]
+[ext_resource type="Material" path="res://resources/materials/effects/bubble.tres" id="5_mhufx"]
+[ext_resource type="Material" path="res://resources/materials/effects/glow_streak.tres" id="6_wp28k"]
+[ext_resource type="Material" path="res://resources/materials/effects/mist.tres" id="7_m0cyw"]
+[ext_resource type="Script" path="res://scripts/effects/effect_flash.gd" id="8_3b4ia"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_v21br"]
+radius = 1.0
+height = 2.0
+radial_segments = 88
+rings = 44
+
+[sub_resource type="QuadMesh" id="QuadMesh_ovnt0"]
+size = Vector2(10, 10)
+
+[sub_resource type="Gradient" id="Gradient_b7115"]
+offsets = PackedFloat32Array(0, 0.001, 0.6, 1)
+colors = PackedColorArray(0.88, 0.98, 1, 0.85, 0.88, 0.98, 1, 0.85, 0.88, 0.98, 1, 0.85, 0.88, 0.98, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ang6y"]
+gradient = SubResource("Gradient_b7115")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aa8ey"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.6
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 62.0
+initial_velocity_min = 2.0
+initial_velocity_max = 11.0
+gravity = Vector3(0, 2.4, 0)
+damping_min = 6.0
+damping_max = 7.8
+scale_min = 0.03
+scale_max = 0.17
+color_ramp = SubResource("GradientTexture1D_ang6y")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.7
+turbulence_noise_scale = 2.2
+turbulence_influence_max = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_0a203"]
+
+[sub_resource type="Gradient" id="Gradient_emt31"]
+offsets = PackedFloat32Array(0, 0.001, 0.4, 1)
+colors = PackedColorArray(0.25, 0.85, 1, 1, 0.25, 0.85, 1, 1, 0.25, 0.85, 1, 1, 0.25, 0.85, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q2lg1"]
+gradient = SubResource("Gradient_emt31")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1h8n1"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.7
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 14.0
+initial_velocity_min = 9.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+damping_min = 10.0
+damping_max = 13.0
+color_ramp = SubResource("GradientTexture1D_q2lg1")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_kvx2g"]
+size = Vector2(0.05, 1.5)
+
+[sub_resource type="Gradient" id="Gradient_oppnu"]
+offsets = PackedFloat32Array(0, 0.08, 0.3, 1)
+colors = PackedColorArray(0.9, 0.96, 1, 0, 0.9, 0.96, 1, 0.26, 0.9, 0.96, 1, 0.26, 0.9, 0.96, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_umxeb"]
+gradient = SubResource("Gradient_oppnu")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_pdkru"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_v7n4c"]
+curve = SubResource("Curve_pdkru")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_epd8a"]
+lifetime_randomness = 0.35
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0.8, 0)
+damping_min = 2.0
+damping_max = 2.6
+scale_min = 1.2
+scale_max = 2.2
+scale_curve = SubResource("CurveTexture_v7n4c")
+color_ramp = SubResource("GradientTexture1D_umxeb")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_luu75"]
+
+[node name="SuperLaunch" type="Node3D" unique_id=390360300]
+script = ExtResource("1_3dv77")
+duration = 2.2
+
+[node name="Burst" type="MeshInstance3D" parent="." unique_id=737990173]
+visible = false
+material_override = ExtResource("2_q06gu")
+cast_shadow = 0
+custom_aabb = AABB(-5, -5, -5, 10, 10, 10)
+instance_shader_parameters/seed = 0.8500000000000001
+mesh = SubResource("SphereMesh_v21br")
+script = ExtResource("3_2q57c")
+life = 0.55
+
+[node name="Shock" type="MeshInstance3D" parent="." unique_id=321650320]
+visible = false
+material_override = ExtResource("4_qfmu5")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ovnt0")
+script = ExtResource("3_2q57c")
+life = 0.5
+
+[node name="Bubbles" type="GPUParticles3D" parent="." unique_id=90486699]
+material_override = ExtResource("5_mhufx")
+cast_shadow = 0
+emitting = false
+amount = 260
+lifetime = 1.7
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_aa8ey")
+draw_pass_1 = SubResource("QuadMesh_0a203")
+
+[node name="Rush" type="GPUParticles3D" parent="." unique_id=1453097377]
+material_override = ExtResource("6_wp28k")
+cast_shadow = 0
+emitting = false
+amount = 50
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_1h8n1")
+draw_pass_1 = SubResource("QuadMesh_kvx2g")
+
+[node name="Mist" type="GPUParticles3D" parent="." unique_id=2146648028]
+material_override = ExtResource("7_m0cyw")
+cast_shadow = 0
+emitting = false
+amount = 14
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_epd8a")
+draw_pass_1 = SubResource("QuadMesh_luu75")
+
+[node name="Flash" type="OmniLight3D" parent="." unique_id=47942803]
+visible = false
+light_color = Color(0.25, 0.85, 1, 1)
+light_specular = 0.6
+omni_range = 11.0
+script = ExtResource("8_3b4ia")
+peak = 9.0
+life = 0.45

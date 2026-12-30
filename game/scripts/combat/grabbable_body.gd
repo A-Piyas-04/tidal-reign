@@ -43,8 +43,8 @@ func begin_grasp() -> bool:
 	return true
 
 
-func move_grasped(goal: Vector3, _delta: float) -> void:
-	linear_velocity = ((goal - global_position) * 9.0).limit_length(22.0)
+func move_grasped(goal: Vector3, delta: float) -> void:
+	linear_velocity = WaterGrasp.pull(linear_velocity, goal - global_position, clampf(mass / 60.0, 0.0, 0.5), delta)
 	angular_velocity = angular_velocity.lerp(Vector3(0.6, 1.4, 0.3), 0.1)
 
 

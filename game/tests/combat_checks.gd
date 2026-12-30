@@ -13,11 +13,14 @@ func sections() -> Dictionary[String, Callable]:
 		"blade": _blade,
 		"shield": _shield,
 		"vortex": _vortex,
+		"surge": _surge,
 		"grasp": _grasp,
 		"razorfin": _razorfin,
 		"operative": _operative,
 		"drone": _drone,
 		"player": _player_damage,
+		"feedback": _feedback,
+		"signal": _dodge_signal,
 		"saves": _saves,
 	}
 
@@ -122,6 +125,39 @@ func _shield() -> void:
 	await _ticks(60)
 	player.receive_hit(_hit(10.0))
 	_check("hits land without it", player.health.current < 100.0)
+
+
+func _surge() -> void:
+	_section("Leviathan Surge")
+	var surge := player.abilities.get_ability(&"leviathan_surge") as LeviathanSurge
+	for place: Array in [["on land", YARD, Vector3(0, 1.1, 0)], ["under water", Vector3(13, -8, -14), Vector3(0, 1.1, 0)]]:
+		surge.cooldown_left = 0.0
+		await _reset(place[1])
+		if place[0] == "on land":
+			await _tap(KEY_3)
+			await _ticks(5)
+			_check("does nothing before it is learned", not surge.is_active and player.stamina.current == 100.0)
+			Game.unlock(&"leviathan_surge")
+		var at: Vector3 = place[1] + place[2]
+		var line: Array[Node3D] = []
+		for distance: float in [6.0, 13.0, 21.0]:
+			line.append(_dummy(at + Vector3(0, 0, -distance)))
+		var beside := _dummy(at + Vector3(7.5, 0, -13))
+		var behind := _dummy(at + Vector3(0, 0, 6))
+		await _aim_at(line[1])
+		_mouse(MOUSE_BUTTON_RIGHT, false)
+		player.stamina.refill()
+		await _tap(KEY_3)
+		await _ticks(240)
+		_check("%s: passes through everything in its way, once each" % place[0], line.all(func(dummy: Node3D) -> bool: return dummy.hits.size() == 1), str(line.map(func(dummy: Node3D) -> int: return dummy.hits.size())))
+		_check("%s: and spares what is not" % place[0], beside.hits.is_empty() and behind.hits.is_empty())
+		_check("%s: hits hard" % place[0], not line[0].hits.is_empty() and line[0].hits[0].damage >= 120.0)
+		_check("%s: rests for a long time afterwards" % place[0], surge.cooldown_left > 22.0 and surge.denial_reason() == &"cooldown", "%.1f s" % surge.cooldown_left)
+		var waves := level.get_children().filter(func(node: Node) -> bool: return node is SurgeWave)
+		_check("%s: leaves nothing behind" % place[0], waves.is_empty())
+		for dummy: Node3D in line + [beside, behind] as Array[Node3D]:
+			dummy.queue_free()
+		await _ticks(5)
 
 
 func _vortex() -> void:
@@ -334,7 +370,7 @@ class _FishLog:
 		check.player.dashed.connect(func(way: StringName, _medium: StringName) -> void: _dash_note = "%.2f %s" % [fish._state_time, way] if is_instance_valid(fish) else "")
 
 	func _on_hurt(hit: HitInfo) -> void:
-		if hit.source == fish:
+		if is_instance_valid(fish) and hit.source == fish:
 			bites += 1
 			if dodges:
 				print("        bitten %.2f s into the charge, from %.1f m, dash at %s, player %s, cooldown %.2f, stamina %.0f, moved %.1f" % [fish._state_time, _charge_from, _dash_note, MovementState.Id.keys()[check.player.get_state_id()], check.player._dash_cooldown, check.player.stamina.current, _charge_spot.distance_to(check.player.global_position)])
@@ -654,6 +690,84 @@ func _caught() -> void:
 		other.queue_free()
 		if is_instance_valid(foe):
 			foe.queue_free()
+
+
+func _feedback() -> void:
+	_section("Hits: bars and impact")
+	await _reset(YARD)
+	var foe := _spawn(OPERATIVE, YARD + Vector3(0, 0, -7), 180.0, false) as Enemy
+	foe.set_physics_process(false)
+	await _ticks(20)
+	_check("a calm enemy shows no health bar", hud.foe_bars.bar_of(foe) == null)
+	HitInfo.deliver(foe, HitInfo.create(12.0, &"blade", foe.get_aim_point(), Vector3.FORWARD * 4.0, player, 0.0))
+	await _ticks(14)
+	var bar := hud.foe_bars.bar_of(foe)
+	_check("a hurt one does, and it shows what is left", bar != null and absf(bar.value - foe.health.fraction()) < 0.01 and bar.value < 0.95)
+	_check("the bar trails behind the loss", bar != null and bar._trail > bar.value + 0.05)
+	_check("a light hit moves the body a little", foe.visual._shudder_left > 0.0 or foe.visual.position != Vector3.ZERO)
+	foe.set_physics_process(true)
+	await _ticks(40)
+	_check("and it returns to its place", foe.visual._shudder_left == 0.0)
+	var weights := [12.0, 40.0, 66.0].map(func(damage: float) -> int: return Impact.weigh(HitInfo.create(damage, &"blade", Vector3.ZERO, Vector3.ZERO, null)))
+	_check("blows have three weights", weights == [0, 1, 2], str(weights))
+	foe.health.apply(HitInfo.create(999.0, &"blade", foe.get_aim_point(), Vector3.ZERO, player))
+	await _ticks(90)
+	_check("the bar goes with the enemy", hud.foe_bars.bar_of(foe) == null)
+	foe.queue_free()
+	await _ticks(5)
+	_check("time runs normally again", Engine.time_scale == 1.0)
+
+
+## Every enemy says when to dodge, for the same time, and a dodge then is safe.
+func _dodge_signal() -> void:
+	for kind: Array in [["razorfin", RAZORFIN, Vector3(0, -9, -20), Vector3(0, 1, -12)], ["operative", OPERATIVE, YARD, Vector3(0, 0, -10)], ["drone", DRONE, YARD, Vector3(0, 2, -9)]]:
+		_section("Dodge signal: " + kind[0])
+		await _reset(kind[2])
+		var warned: Array[int] = []
+		var struck: Array[int] = []
+		var on_warning := func(_who: Node3D, _seconds: float) -> void: warned.append(Engine.get_physics_frames())
+		var on_hurt := func(_hit: HitInfo) -> void: struck.append(Engine.get_physics_frames())
+		player.threatened.connect(on_warning)
+		player.hurt.connect(on_hurt)
+		var foe := _spawn(kind[1], kind[2] + kind[3], 180.0)
+		for i in 900:
+			await _ticks(1)
+			player.velocity = Vector3.ZERO
+			if not struck.is_empty():
+				break
+		var ahead := (struck[0] - warned[0]) / 60.0 if not struck.is_empty() and not warned.is_empty() else -1.0
+		_check("warns a third to two thirds of a second before the blow", ahead > 0.3 and ahead < 0.68, "%.2f s" % ahead)
+		# Now answer the next warning after an ordinary reaction time.
+		var saved: Array[int] = [0]
+		var on_saved := func() -> void: saved[0] += 1
+		player.dodged_well.connect(on_saved)
+		await _ticks(60)
+		player.health.reset()
+		warned.clear()
+		struck.clear()
+		for i in 900:
+			await _ticks(1)
+			if not warned.is_empty():
+				break
+		await _ticks(12)
+		player.stamina.refill()
+		var before := player.health.current
+		_press(KEY_D)
+		_tap(KEY_F)
+		await _ticks(10)
+		var slowed := Engine.time_scale < 1.0 or saved[0] > 0
+		await _ticks(26)
+		_release_all()
+		_check("a dodge on the signal is safe", player.health.current == before, "%.0f of %.0f" % [player.health.current, before])
+		_check("and is rewarded once", saved[0] == 1 and slowed, "%d times" % saved[0])
+		player.threatened.disconnect(on_warning)
+		player.hurt.disconnect(on_hurt)
+		player.dodged_well.disconnect(on_saved)
+		foe.queue_free()
+		for bullet in level.get_children():
+			if bullet is EnemyProjectile:
+				bullet.queue_free()
+		await _ticks(30)
 
 
 func _player_damage() -> void:

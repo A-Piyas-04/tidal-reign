@@ -25,7 +25,7 @@ class SoftBone:
 
 class Strand:
 	var bones: PackedInt32Array = []
-	## Joints and tip at rest, seen from the head.
+	## Joints and tip at rest, seen from the bone that carries them.
 	var rest: PackedVector3Array = []
 	var at: PackedVector3Array = []
 	var speed: PackedVector3Array = []
@@ -58,9 +58,13 @@ var _joints: Array[JointShape] = []
 var _breath_shape: Dictionary[MeshInstance3D, int] = {}
 var _shape_index: Dictionary[StringName, Array] = {}
 var _head: int = -1
+## Carries the strands: the head, or the back for a cape.
+var _anchor: int = -1
 var _neck: int = -1
 var _shoulders: Array[Vector2i] = []
 var _capsules: PackedVector3Array = []
+var _radii: PackedFloat32Array = []
+var _blockers: Array[Vector2i] = []
 var _felt: Vector3 = Vector3.ZERO
 var _breath: float = 0.0
 var _effort: float = 0.0
@@ -70,6 +74,7 @@ var _started: bool = false
 func _ready() -> void:
 	var skeleton := get_skeleton()
 	_head = skeleton.find_bone("head")
+	_anchor = skeleton.find_bone(tuning.strand_anchor)
 	_neck = skeleton.find_bone("neck_01")
 	for side: String in ["l", "r"]:
 		_shoulders.append(Vector2i(skeleton.find_bone("clavicle_" + side), skeleton.find_bone("upperarm_" + side)))
@@ -83,6 +88,12 @@ func _ready() -> void:
 				_soft.append(soft)
 	for side in tuning.strand_sides:
 		_add_strand(skeleton, side)
+	for pair: String in tuning.strand_blockers:
+		var ends := pair.split(":")
+		_blockers.append(Vector2i(skeleton.find_bone(ends[0]), skeleton.find_bone(ends[1])))
+		_radii.append(tuning.strand_blockers[pair])
+	if _blockers.is_empty():
+		_radii = [tuning.neck_radius, tuning.shoulder_radius, tuning.shoulder_radius]
 	_find_shapes(skeleton)
 
 
@@ -156,27 +167,27 @@ func _swing(skeleton: Skeleton3D, soft: SoftBone, turn: Basis, jolt: Vector3, de
 
 func _add_strand(skeleton: Skeleton3D, side: String) -> void:
 	var strand := Strand.new()
-	var from_head := skeleton.get_bone_global_rest(_head).affine_inverse() if _head >= 0 else Transform3D.IDENTITY
+	var from_anchor := skeleton.get_bone_global_rest(_anchor).affine_inverse() if _anchor >= 0 else Transform3D.IDENTITY
 	for i in tuning.strand_joints:
 		var bone := skeleton.find_bone("%s_%02d_%s" % [tuning.strand_prefix, i + 1, side])
 		if bone < 0:
 			return
 		strand.bones.append(bone)
-		strand.rest.append(from_head * skeleton.get_bone_global_rest(bone).origin)
+		strand.rest.append(from_anchor * skeleton.get_bone_global_rest(bone).origin)
 	var last := skeleton.get_bone_global_rest(strand.bones[-1])
 	var length := strand.rest[-1].distance_to(strand.rest[-2])
-	strand.rest.append(from_head * (last.origin + last.basis.y.normalized() * length))
+	strand.rest.append(from_anchor * (last.origin + last.basis.y.normalized() * length))
 	strand.at.resize(strand.rest.size())
 	strand.speed.resize(strand.rest.size())
 	_strands.append(strand)
 
 
 func _blow(skeleton: Skeleton3D, strand: Strand, turn: Basis, jolt: Vector3, delta: float) -> void:
-	var head := Transform3D(turn, Vector3.ZERO) * skeleton.get_bone_global_pose(_head)
+	var anchor := Transform3D(turn, Vector3.ZERO) * skeleton.get_bone_global_pose(_anchor)
 	var count := strand.rest.size()
 	var goal := PackedVector3Array()
 	for point in strand.rest:
-		goal.append(head * point)
+		goal.append(anchor * point)
 	if not _started:
 		strand.at = goal.duplicate()
 		strand.speed.fill(Vector3.ZERO)
@@ -184,9 +195,10 @@ func _blow(skeleton: Skeleton3D, strand: Strand, turn: Basis, jolt: Vector3, del
 	var step := minf(delta / steps, STEP * 2.0)
 	var drag := tuning.strand_drag * (3.0 if in_water else 1.0)
 	var weight := Vector3.DOWN * GRAVITY * (tuning.water_weight if in_water else 1.0)
-	# The combed shape already holds its own weight while the head is upright.
-	var combed := (head.basis * skeleton.get_bone_global_rest(_head).basis.inverse()) * Vector3.DOWN * GRAVITY
+	# The combed shape already holds its own weight while the body is upright.
+	var combed := (anchor.basis * skeleton.get_bone_global_rest(_anchor).basis.inverse()) * Vector3.DOWN * GRAVITY
 	var root := strand.at[0]
+	var sharpest := deg_to_rad(tuning.strand_bend)
 	for n in steps:
 		strand.at[0] = root.lerp(goal[0], float(n + 1) / steps)
 		for i in range(1, count):
@@ -204,8 +216,13 @@ func _blow(skeleton: Skeleton3D, strand: Strand, turn: Basis, jolt: Vector3, del
 			var most := deg_to_rad(tuning.strand_swing) * (0.5 + 0.5 * share)
 			if angle > most:
 				way = combed_way.slerp(way, most / angle)
+			if i > 1:
+				var before := (strand.at[i - 1] - strand.at[i - 2]).normalized()
+				var bend := before.angle_to(way)
+				if bend > sharpest:
+					way = before.slerp(way, sharpest / bend)
 			to = strand.at[i - 1] + way * length
-			for again in 3:
+			for again in 6:
 				var clear := _keep_out(turn, to)
 				if clear == to:
 					break
@@ -225,13 +242,18 @@ func _blow(skeleton: Skeleton3D, strand: Strand, turn: Basis, jolt: Vector3, del
 ## Neck and shoulders push strands aside. The face is kept clear by the swing limit.
 func _keep_out(turn: Basis, point: Vector3) -> Vector3:
 	for i in _capsules.size() / 2:
-		point = _outside(point, turn * _capsules[i * 2], turn * _capsules[i * 2 + 1], tuning.neck_radius if i == 0 else tuning.shoulder_radius)
+		point = _outside(point, turn * _capsules[i * 2], turn * _capsules[i * 2 + 1], _radii[i])
 	return point
 
 
 ## Neck first, then the shoulders, as pairs of ends seen from the body.
 func _place_capsules(skeleton: Skeleton3D) -> void:
 	_capsules.clear()
+	for pair in _blockers:
+		_capsules.append(skeleton.get_bone_global_pose(pair.x).origin)
+		_capsules.append(skeleton.get_bone_global_pose(pair.y).origin)
+	if not _blockers.is_empty():
+		return
 	if _neck < 0 or _head < 0:
 		return
 	_capsules.append(skeleton.get_bone_global_pose(_neck).origin)

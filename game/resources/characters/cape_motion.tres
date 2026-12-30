@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SoftMotionTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/player/soft_motion_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+strand_prefix = "cape"
+strand_anchor = &"spine_03"
+strand_blockers = Dictionary[String, float]({
+"spine_03:pelvis": 0.125,
+"thigh_l:calf_l": 0.115,
+"thigh_r:calf_r": 0.115
+})
+strand_stiffness = Vector2(130, 16)
+strand_damping = 4.0
+strand_drag = 1.1
+strand_swing = 78.0
+strand_bend = 32.0

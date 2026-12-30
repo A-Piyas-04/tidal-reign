@@ -7,7 +7,7 @@ extends Node
 @export var buffer_time: float = 0.18
 
 const _BUFFERED: Array[StringName] = [
-	&"jump", &"dash", &"attack", &"interact", &"ability_vortex", &"ability_grasp",
+	&"jump", &"dash", &"attack", &"interact", &"ability_vortex", &"ability_grasp", &"ability_surge",
 ]
 
 ## Turn off to take control away, for example in a cutscene.

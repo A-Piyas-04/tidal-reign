@@ -11,7 +11,7 @@ func _play_level() -> void:
 	var boss := level.get_node("Boss") as Sovereign
 	boss.process_mode = Node.PROCESS_MODE_DISABLED
 	if options.get("part", "") != "collectibles":
-		await _push_everywhere()
+		await _push_everywhere(boss)
 	print("  collectibles")
 	for id: StringName in [&"abyss_1", &"abyss_2"]:
 		var goal := (level.get_node("Pickups/" + String(id).to_pascal_case()) as Node3D).global_position
@@ -27,12 +27,12 @@ func _play_level() -> void:
 
 
 ## From the boss checkpoint it tests the arena, otherwise the trench.
-func _push_everywhere() -> void:
+func _push_everywhere(boss: Sovereign) -> void:
 	if options.from == "boss":
 		for tilt: float in [0.0, 0.5, 1.1]:
 			for i in 12:
 				var angle := TAU * i / 12.0
-				await _push(Vector3(sin(angle) * 6.0, -106.0, cos(angle) * 6.0), Vector3(sin(angle), tilt, cos(angle)).normalized())
+				await _push(boss.arena.global_position + Vector3(sin(angle) * 6.0, 14.0, cos(angle) * 6.0), Vector3(sin(angle), tilt, cos(angle)).normalized())
 		return
 	var only: String = options.get("place", "")
 	for place in TRENCH if only == "" else [TRENCH[int(only)]]:

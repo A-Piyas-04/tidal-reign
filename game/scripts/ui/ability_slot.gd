@@ -9,6 +9,7 @@ var _material: ShaderMaterial
 var _flash: float = 0.0
 var _was_ready: bool = true
 var _key: Label
+var _seconds: Label
 
 
 func setup(ability: Ability) -> void:
@@ -27,6 +28,14 @@ func setup(ability: Ability) -> void:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 17)
 	face.add_child(icon)
+	_seconds = Label.new()
+	_seconds.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_seconds.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_seconds.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_seconds.add_theme_font_size_override(&"font_size", 30)
+	_seconds.add_theme_constant_override(&"outline_size", 8)
+	_seconds.add_theme_color_override(&"font_outline_color", Color(0.0, 0.04, 0.1, 0.9))
+	face.add_child(_seconds)
 	var cap := PanelContainer.new()
 	cap.theme_type_variation = &"KeyPanel"
 	cap.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -60,4 +69,5 @@ func _process(delta: float) -> void:
 	_material.set_shader_parameter(&"active", float(_ability.is_active))
 	_material.set_shader_parameter(&"affordable", float(_ability.player.stamina.can_spend(definition.stamina_cost)))
 	_material.set_shader_parameter(&"flash", _flash)
+	_seconds.text = str(ceili(_ability.cooldown_left)) if definition.cooldown >= 5.0 and _ability.cooldown_left > 0.0 and not _ability.is_active else ""
 	_key.text = InputPrompt.label(definition.input_action)

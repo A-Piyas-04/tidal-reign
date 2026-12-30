@@ -122,7 +122,7 @@ def shape_nose(b):
 
 
 # Half-seen from the front she is an hourglass: height over the crotch and full width in cm.
-FIGURE = [(-.16, 37.4), (-.12, 38.5), (-.06, 39.9), (-.01, 40.9), (.03, 41.2), (.07, 40.8), (.10, 39.6), (.13, 37.6), (.16, 34.6), (.19, 31.0), (.22, 27.3), (.25, 24.2), (.275, 22.6), (.29, 22.3), (.305, 22.6), (.33, 24.3),
+FIGURE = [(-.16, 36.2), (-.12, 37.7), (-.06, 40.0), (-.01, 41.6), (.03, 42.2), (.07, 41.7), (.10, 40.2), (.13, 37.9), (.16, 34.6), (.19, 31.0), (.22, 27.3), (.25, 24.2), (.275, 22.6), (.29, 22.3), (.305, 22.6), (.33, 24.3),
           (.36, 28.4), (.39, 31.6), (.42, 33.4), (.45, 33.9), (.48, 32.6)]
 
 
@@ -135,8 +135,21 @@ def shape_figure(b, crotch):
     b.v = b.v.copy(); b.v[:, 0] *= 1 + (W / H - 1) * on * smooth(.10, .85, x)
 
 
+# Her seat: middle of each side (sideways, height over the crotch), reach sideways, up and down, and how much rounder than the scan.
+SEAT = dict(x=.078, z=.052, wide=.080, high=.090, low=.072, out=.017)
+
+
+def shape_seat(b, crotch):
+    """Round from the side against a slimmer back of the thigh, with a soft fold between the two."""
+    g = SEAT; v = b.v; t, _ = ml.quads_to_tris(b.f, b.uv); n = ml.normals(v, t); z = v[:, 2] - crotch - g["z"]; x = np.abs(v[:, 0]) - g["x"]; back = smooth(.0, .45, n[:, 1]) * (b.weight("hand", "lowerarm") < .1)
+    dome = np.clip(1 - (x / g["wide"]) ** 2 - (z / np.where(z > 0, g["high"], g["low"])) ** 2, 0, 1) ** 1.3
+    thigh = np.exp(-((z + .150) / .055) ** 2 - (x / .070) ** 2)
+    b.v = v + np.array([0, 1.0, .12]) * (back * (g["out"] * dome - .007 * thigh))[:, None]
+    print("seat out %.1f mm, thigh in %.1f mm" % (1000 * (back * dome).max() * g["out"], 7 * (back * thigh).max()))
+
+
 # Her chest: middle on the rib wall (sideways, height over the crotch), reach inwards, outwards, down and up, and how far it stands out.
-BUST = dict(x=.092, z=.412, inner=.080, outer=.066, low=.075, high=.110, out=.080, turn=.16)
+BUST = dict(x=.083, z=.412, inner=.080, outer=.066, low=.075, high=.110, out=.080, turn=.16)
 
 
 def shape_bust(b, crotch):
@@ -176,7 +189,7 @@ def close_lips(b):
 
 def sculpt(b):
     """All sculpting of her body, in order; the costume and the texture step both use it."""
-    m = (np.abs(b.v[:, 0]) < 1e-4) & (b.w[:, b.i("pelvis")] > 0.3); low = b.v[m, 2].min(); shape_figure(b, low); shape_bust(b, low); shape_nose(b); close_lips(b); shape_skin(b)
+    m = (np.abs(b.v[:, 0]) < 1e-4) & (b.w[:, b.i("pelvis")] > 0.3); low = b.v[m, 2].min(); shape_figure(b, low); shape_seat(b, low); shape_bust(b, low); shape_nose(b); close_lips(b); shape_skin(b)
 
 
 # -- soft-body bones ---------------------------------------------------------
@@ -270,7 +283,7 @@ class Heroine(Hero):
     def bust_cloth(self, v):
         """Firm cloth over the chest: one round, even form each side, bridging the crease below and the hollow between."""
         z = v[:, 2] - self.crotch; on = smooth(.300, .345, z) * smooth(self.neck - .085, self.neck - .15, v[:, 2]) * smooth(.045, -.005, v[:, 1]) * (self.b.weight("upperarm", "lowerarm") < .3)
-        out = fair(v, self.b.f, on, .12); d = np.linalg.norm(out - v, axis=1) * 1000
+        out = fair(v, self.b.f, on, .075); d = np.linalg.norm(out - v, axis=1) * 1000
         print("bust cloth moved: mean %.1f, most %.1f mm" % (d[on > .5].mean(), d.max())); return out
 
     def opening(self, v):

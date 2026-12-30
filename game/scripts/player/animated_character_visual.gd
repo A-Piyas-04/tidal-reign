@@ -15,38 +15,42 @@ const ACTIONS: Dictionary[StringName, Array] = {
 	&"land": [&"jump_land", 1.2, Mode.BODY, 0.06, 0.25],
 	&"flip": [&"air_flip", 1.15, Mode.BODY, 0.06, 0.25],
 	&"spin": [&"air_spin", 1.15, Mode.BODY, 0.06, 0.25],
-	&"dodge_forward": [&"dodge_forward", 1.5, Mode.BODY, 0.05, 0.18],
-	&"dodge_back": [&"dodge_back", 1.3, Mode.BODY, 0.05, 0.18],
-	&"dodge_left": [&"dodge_left", 1.25, Mode.BODY, 0.05, 0.18],
-	&"dodge_right": [&"dodge_right", 1.25, Mode.BODY, 0.05, 0.18],
-	&"dodge_swim_forward": [&"dodge_swim_forward", 1.3, Mode.BODY, 0.05, 0.2],
-	&"dodge_swim_back": [&"dodge_swim_back", 1.25, Mode.BODY, 0.05, 0.2],
-	&"dodge_swim_left": [&"dodge_swim_left", 1.25, Mode.BODY, 0.05, 0.2],
-	&"dodge_swim_right": [&"dodge_swim_right", 1.25, Mode.BODY, 0.05, 0.2],
-	&"surf_cut_left": [&"surf_cut_left", 1.15, Mode.BODY, 0.05, 0.2],
-	&"surf_cut_right": [&"surf_cut_right", 1.15, Mode.BODY, 0.05, 0.2],
+	# Dodges are as long as the dash plus the blend into what follows.
+	&"dodge_forward": [&"dodge_forward", 1.38, Mode.BODY, 0.1, 0.24],
+	&"dodge_back": [&"dodge_back", 1.12, Mode.BODY, 0.09, 0.22],
+	&"dodge_left": [&"dodge_left", 1.06, Mode.BODY, 0.09, 0.22],
+	&"dodge_right": [&"dodge_right", 1.06, Mode.BODY, 0.09, 0.22],
+	&"dodge_swim_forward": [&"dodge_swim_forward", 1.1, Mode.BODY, 0.09, 0.24],
+	&"dodge_swim_back": [&"dodge_swim_back", 1.1, Mode.BODY, 0.09, 0.24],
+	&"dodge_swim_left": [&"dodge_swim_left", 1.1, Mode.BODY, 0.09, 0.24],
+	&"dodge_swim_right": [&"dodge_swim_right", 1.1, Mode.BODY, 0.09, 0.24],
+	&"surf_cut_left": [&"surf_cut_left", 1.05, Mode.BODY, 0.09, 0.22],
+	&"surf_cut_right": [&"surf_cut_right", 1.05, Mode.BODY, 0.09, 0.22],
 	&"hydro_shot": [&"hydro_shot", 1.4, Mode.MIXED, 0.05, 0.2],
 	&"hydro_shot_left": [&"hydro_shot_left", 1.4, Mode.MIXED, 0.05, 0.2],
 	&"hydro_shot_spin": [&"hydro_shot_spin", 1.1, Mode.BODY, 0.05, 0.2],
-	&"blade_1": [&"blade_1", 1.2, Mode.BODY, 0.05, 0.2],
-	&"blade_2": [&"blade_2", 1.2, Mode.BODY, 0.07, 0.2],
-	&"blade_3": [&"blade_3", 1.15, Mode.BODY, 0.07, 0.2],
-	&"blade_4": [&"blade_4", 1.15, Mode.BODY, 0.07, 0.2],
-	&"blade_5": [&"blade_5", 1.15, Mode.BODY, 0.07, 0.25],
-	&"blade_swim_1": [&"blade_swim_1", 1.2, Mode.BODY, 0.05, 0.2],
-	&"blade_swim_2": [&"blade_swim_2", 1.2, Mode.BODY, 0.07, 0.2],
-	&"blade_swim_3": [&"blade_swim_3", 1.3, Mode.BODY, 0.07, 0.2],
-	&"blade_swim_4": [&"blade_swim_1", 1.05, Mode.BODY, 0.07, 0.2],
-	&"blade_swim_5": [&"blade_swim_3", 0.8, Mode.BODY, 0.07, 0.25],
+	# Played as they were posed, so that hand and water arrive together.
+	&"blade_1": [&"blade_1", 1.0, Mode.BODY, 0.1, 0.28],
+	&"blade_2": [&"blade_2", 1.0, Mode.BODY, 0.1, 0.28],
+	&"blade_3": [&"blade_3", 1.0, Mode.BODY, 0.1, 0.28],
+	&"blade_4": [&"blade_4", 1.0, Mode.BODY, 0.1, 0.28],
+	&"blade_5": [&"blade_5", 1.0, Mode.BODY, 0.1, 0.32],
+	&"blade_swim_1": [&"blade_swim_1", 1.0, Mode.BODY, 0.12, 0.28],
+	&"blade_swim_2": [&"blade_swim_2", 1.0, Mode.BODY, 0.12, 0.28],
+	&"blade_swim_3": [&"blade_swim_3", 1.0, Mode.BODY, 0.12, 0.28],
+	&"blade_swim_4": [&"blade_swim_1", 0.95, Mode.BODY, 0.12, 0.28],
+	&"blade_swim_5": [&"blade_swim_5", 1.0, Mode.BODY, 0.12, 0.32],
 	&"shield_start": [&"shield_burst", 1.2, Mode.BODY, 0.05, 0.12],
 	&"shield_loop": [&"shield_hold", 1.0, Mode.MIXED, 0.12, 0.15],
 	&"shield_wave": [&"shield_wave", 1.15, Mode.BODY, 0.04, 0.12],
 	&"shield_end": [&"shield_end", 1.0, Mode.MIXED, 0.06, 0.15],
 	&"vortex_cast": [&"vortex_cast", 1.3, Mode.BODY, 0.06, 0.15],
 	&"vortex_end": [&"vortex_end", 1.25, Mode.BODY, 0.08, 0.25],
-	&"grasp_start": [&"grasp_start", 1.0, Mode.MIXED, 0.07, 0.1],
-	&"grasp_hold": [&"grasp_hold", 1.0, Mode.MIXED, 0.1, 0.2],
-	&"grasp_throw": [&"grasp_throw", 1.35, Mode.BODY, 0.06, 0.25],
+	&"grasp_start": [&"grasp_start", 0.95, Mode.MIXED, 0.12, 0.18],
+	&"grasp_hold": [&"grasp_hold", 1.0, Mode.MIXED, 0.18, 0.24],
+	&"grasp_throw": [&"grasp_throw", 1.1, Mode.BODY, 0.12, 0.3],
+	&"surge_cast": [&"surge_cast", 1.0, Mode.BODY, 0.12, 0.32],
+	&"super_breach": [&"super_breach", 1.0, Mode.BODY, 0.1, 0.4],
 	&"hit": [&"hit", 1.0, Mode.MIXED, 0.04, 0.15],
 	&"interact": [&"interact", 1.1, Mode.MIXED, 0.12, 0.25],
 }
@@ -212,6 +216,8 @@ func _branch_for(state: MovementState.Id) -> StringName:
 	if stance == &"vortex" and state != MovementState.Id.SURF:
 		return &"vortex"
 	match state:
+		MovementState.Id.SUPER_JUMP:
+			return &"dive" if stance == &"super_rise" else &"super_charge"
 		MovementState.Id.GROUND:
 			return &"ground"
 		MovementState.Id.AIR:
@@ -396,7 +402,7 @@ func _update_death(state: MovementState.Id) -> void:
 
 func _update_surface(state: MovementState.Id, velocity: Vector3, delta: float) -> void:
 	var goal := maxf(_glow_goal, 0.0 if _action in QUIET else 1.0)
-	if stance == &"vortex":
+	if stance == &"vortex" or stance == &"super_charge" or stance == &"super_rise":
 		goal = 1.0
 	_glow = _ease(_glow, goal, 14.0 if goal > _glow else 3.0, delta)
 	var in_water := state == MovementState.Id.SURFACE or state == MovementState.Id.UNDERWATER
@@ -444,16 +450,23 @@ func _build_tree() -> void:
 	_add_state(state, &"air", _air_blend())
 	_add_state(state, &"dive", _clip(&"dive"))
 	_add_state(state, &"vortex", _clip(&"vortex_hold"))
+	_add_state(state, &"super_charge", _clip(&"super_charge"))
 	_add_rated(state, &"swim", _blend({0.0: &"swim_idle", 1.0: &"swim_forward", 2.0: &"swim_fast"}))
 	_add_rated(state, &"surf", _blend({0.0: &"surf", 1.0: &"surf_low"}, false))
 	_add_state(state, &"death", _clip(&"death"))
 	var below := &"state"
+	# Blends start and stop gently.
+	var ease_curve := Curve.new()
+	ease_curve.add_point(Vector2.ZERO)
+	ease_curve.add_point(Vector2.ONE)
 	for slot in SLOTS:
 		var source := _clip(&"idle")
 		source.use_custom_timeline = true
 		source.stretch_time_scale = true
 		_graph.add_node(StringName(slot + "_clip"), source)
 		var shot := AnimationNodeOneShot.new()
+		shot.fadein_curve = ease_curve
+		shot.fadeout_curve = ease_curve
 		if slot.begins_with("upper"):
 			shot.filter_enabled = true
 			_filter_upper_body(shot)

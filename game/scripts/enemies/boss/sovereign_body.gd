@@ -193,5 +193,9 @@ func play_action(id: StringName) -> void:
 			_skin.flash()
 
 
+func flash() -> void:
+	_skin.flash()
+
+
 func get_mouth() -> Vector3:
 	return mouth.global_position

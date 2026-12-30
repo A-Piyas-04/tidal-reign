@@ -22,6 +22,7 @@ var _water_offset: float = 0.0
 var _probe: SphereShape3D = SphereShape3D.new()
 var _aim_blend: float = 0.0
 var _speed_blend: float = 0.0
+var _leap_blend: float = 0.0
 var _shake: float = 0.0
 var _shake_time: float = 0.0
 var _noise: FastNoiseLite = FastNoiseLite.new()
@@ -78,7 +79,9 @@ func _read_context(delta: float) -> void:
 	var speed := clampf((target.velocity.length() - 6.0) / (tuning.full_speed - 6.0), 0.0, 1.0)
 	_aim_blend = lerpf(_aim_blend, float(target.abilities.is_aiming), blend)
 	_speed_blend = lerpf(_speed_blend, speed, blend * 0.35)
-	var open_view := tuning.field_of_view + tuning.speed_field_of_view * _speed_blend
+	var leaping := maxf(target.super_charge(), float(target.is_soaring()))
+	_leap_blend = lerpf(_leap_blend, leaping, 1.0 - exp(-(5.0 if leaping > _leap_blend else 1.8) * delta))
+	var open_view := tuning.field_of_view + maxf(tuning.speed_field_of_view * _speed_blend, tuning.leap_field_of_view * _leap_blend)
 	camera.fov = lerpf(open_view, tuning.aim_field_of_view, _aim_blend)
 
 
@@ -98,7 +101,7 @@ func _follow(delta: float) -> void:
 
 func _place_camera(delta: float) -> void:
 	var view := Basis.from_euler(Vector3(pitch, yaw, 0.0))
-	var distance := lerpf(tuning.distance + tuning.speed_distance * _speed_blend, tuning.aim_distance, _aim_blend)
+	var distance := lerpf(tuning.distance + maxf(tuning.speed_distance * _speed_blend, tuning.leap_distance * _leap_blend), tuning.aim_distance, _aim_blend)
 	var shoulder := view.x * tuning.aim_shoulder * _aim_blend
 	var arm := view * Vector3(0.0, 0.0, distance) + shoulder
 	var wanted_offset := _water_correction(_focus + arm)
@@ -111,6 +114,9 @@ func _place_camera(delta: float) -> void:
 	# With her back to a wall there may be no room at all: then the view is from her eyes.
 	camera.global_position = _focus + arm * _reach
 	camera.look_at(camera.global_position + shoulder - arm)
+	var body := target.get_global_transform_interpolated().origin + Vector3.UP * tuning.underwater_focus_height
+	var gap := minf(camera.global_position.distance_to(_head), camera.global_position.distance_to(body))
+	target.presentation.hide_from_view(1.0 - smoothstep(tuning.body_fade.x, tuning.body_fade.y, gap))
 
 
 ## Small rotations from smooth noise, squared so light hits stay subtle.

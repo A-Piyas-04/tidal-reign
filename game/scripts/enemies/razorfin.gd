@@ -76,6 +76,9 @@ var _room_ahead: float = 1.0
 var _anchor: Vector3 = Vector3.ZERO
 var _anchor_time: float = 0.0
 var _escape_time: float = 0.0
+var _swim_sound: int = 0
+var _call_wait: float = randf_range(1.5, 5.0)
+var _swish_wait: float = 0.0
 
 
 func _ready() -> void:
@@ -86,6 +89,8 @@ func _ready() -> void:
 	_probe = SphereShape3D.new()
 	_probe.radius = body_radius * 0.9
 	_look_wait = randi() % 4
+	_swim_sound = Audio.start_loop(&"razorfin_swim_loop", self)
+	health.died.connect(func(_hit: HitInfo) -> void: _hush())
 	_take_bearings.call_deferred()
 
 
@@ -108,6 +113,37 @@ func body_axis() -> PackedVector3Array:
 		global_position + nose_direction() * (nose_reach - body_radius),
 		global_position - nose_direction() * (tail_reach - body_radius),
 	]
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if is_alive() and wake_delay <= 0.0:
+		_make_sounds(delta)
+
+
+## Water rushes past it as fast as it swims, its tail swishes in sharp turns, and it
+## calls now and then, more often when it hunts.
+func _make_sounds(delta: float) -> void:
+	var pace := clampf(velocity.length() / charge_speed, 0.0, 1.0)
+	Audio.set_loop(_swim_sound, lerpf(0.35, 1.5, pace), lerpf(0.78, 1.45, pace))
+	_swish_wait -= delta
+	if _swish_wait <= 0.0 and absf(_yaw_rate) > 1.3 and state != State.ATTACK:
+		_swish_wait = randf_range(0.7, 1.2)
+		Audio.play(&"razorfin_swish", self)
+	_call_wait -= delta
+	if _call_wait <= 0.0 and state in [State.IDLE, State.HUNT, State.RECOVER]:
+		_call_wait = randf_range(5.0, 9.0) if state == State.IDLE else randf_range(2.6, 4.8)
+		Audio.play(&"razorfin_idle", self)
+
+
+func _hush() -> void:
+	Audio.stop_loop(_swim_sound, 0.5)
+	_swim_sound = 0
+
+
+func _exit_tree() -> void:
+	super()
+	_hush()
 
 
 # --- Behaviour ---
@@ -209,6 +245,12 @@ func _on_telegraph_started() -> void:
 	Audio.play(&"razorfin_charge", self)
 
 
+## From the start of the charge until the jaws arrive.
+func _strike_delay() -> float:
+	var way := maxf(distance_to_target() - nose_reach - bite_range, 0.0)
+	return maxf(reaction_time, way / charge_speed + charge_speed / FULL_PULL * 0.5)
+
+
 ## Glides in slowly with its eyes on the player and its tail wound up.
 func _telegraph(delta: float) -> void:
 	if target == null:
@@ -228,6 +270,7 @@ func _attack(delta: float) -> void:
 		_was_dodged = false
 		_charge_pull = _fair_acceleration()
 		_passed = 0.0
+		Audio.play(&"razorfin_lunge", self)
 		if visual:
 			visual.play_action(&"attack")
 	# The line is corrected at the very start only, and a dodge settles the matter.

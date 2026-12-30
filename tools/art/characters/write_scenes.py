@@ -26,6 +26,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
 for i, path, script, clips in (("hero_female", "scenes/player/hero_female_visual.tscn", "res://scripts/player/animated_character_visual.gd", f"{RES}/shared/hero_animations"),
                                ("hero_female_tide", "scenes/player/hero_female_tide_visual.tscn", "res://scripts/player/animated_character_visual.gd", f"{RES}/shared/hero_animations"),
                                ("hero_male", "scenes/player/hero_male_visual.tscn", "res://scripts/player/animated_character_visual.gd", f"{RES}/shared/hero_animations"),
+                               ("hero_male_storm", "scenes/player/hero_male_storm_visual.tscn", "res://scripts/player/animated_character_visual.gd", f"{RES}/shared/hero_animations"),
                                ("operative", "scenes/enemies/operative_visual.tscn", f"{RES}/operative/operative_visual.gd", f"{RES}/operative/operative_animations")):
     d = pickle.load(open(f"{sys.argv[1]}/{i}_build.pkl", "rb")); hip = float(d["pos"][d["names"].index("pelvis")][2])
     extra = "muzzle_offset = Vector3(%.4f, %.4f, %.4f)\n" % tuple(d["muzzle"]) if "muzzle" in d else ""
@@ -33,5 +34,8 @@ for i, path, script, clips in (("hero_female", "scenes/player/hero_female_visual
     if i.startswith("hero_female"):
         more = '[ext_resource type="Resource" path="res://resources/characters/soft_motion.tres" id="5"]\n[ext_resource type="JSON" path="' + RES + '/hero_female/joint_shapes.json" id="6"]\n\n'
         extra += 'soft_motion = ExtResource("5")\njoint_shapes = ExtResource("6")\n'
+    if i == "hero_male_storm":
+        more = '[ext_resource type="Resource" path="res://resources/characters/cape_motion.tres" id="5"]\n\n'
+        extra += 'soft_motion = ExtResource("5")\n'
     name = "".join(w.capitalize() for w in i.split("_")) + "Visual"
     open(os.path.join(ROOT, path), "w", newline="\n").write(SCENE.format(script=script, model=f"{RES}/{i}/{i}.glb", clips=clips, name=name, more=more, hip=round(hip, 4), extra=extra)); print(path, round(hip, 4))

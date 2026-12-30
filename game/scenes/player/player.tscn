@@ -20,6 +20,8 @@
 [ext_resource type="Resource" path="res://resources/abilities/vortex.tres" id="27"]
 [ext_resource type="Script" path="res://scripts/abilities/water_grasp.gd" id="28"]
 [ext_resource type="Resource" path="res://resources/abilities/water_grasp.tres" id="29"]
+[ext_resource type="Script" path="res://scripts/abilities/leviathan_surge.gd" id="60"]
+[ext_resource type="Resource" path="res://resources/abilities/leviathan_surge.tres" id="61"]
 [ext_resource type="Script" path="res://scripts/abilities/blade_swing.gd" id="40"]
 [ext_resource type="Resource" path="res://resources/abilities/blade_swing_1.tres" id="41"]
 [ext_resource type="Resource" path="res://resources/abilities/blade_swing_2.tres" id="42"]
@@ -83,6 +85,10 @@ definition = ExtResource("27")
 [node name="WaterGrasp" type="Node" parent="Abilities"]
 script = ExtResource("28")
 definition = ExtResource("29")
+
+[node name="LeviathanSurge" type="Node" parent="Abilities"]
+script = ExtResource("60")
+definition = ExtResource("61")
 
 [node name="Feedback" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("12")

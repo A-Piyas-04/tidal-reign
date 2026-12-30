@@ -23,6 +23,7 @@ script = ExtResource("1")
 tuning = ExtResource("2")
 visual = NodePath("Visual")
 aim_height = 1.1
+bar_height = 2.15
 hurt_sound = &"operative_hurt"
 death_sound = &"operative_death"
 alert_sound = &"operative_alert"

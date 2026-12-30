@@ -204,42 +204,47 @@
   },
   "blade_1": {
    "loop": false,
-   "length": 0.6667,
+   "length": 0.8667,
    "events": []
   },
   "blade_2": {
    "loop": false,
-   "length": 0.6333,
+   "length": 0.8667,
    "events": []
   },
   "blade_3": {
    "loop": false,
-   "length": 0.7,
+   "length": 0.8667,
    "events": []
   },
   "blade_4": {
    "loop": false,
-   "length": 0.7667,
+   "length": 0.9333,
    "events": []
   },
   "blade_5": {
    "loop": false,
-   "length": 1.0333,
+   "length": 1.2333,
    "events": []
   },
   "blade_swim_1": {
    "loop": false,
-   "length": 0.6333,
+   "length": 0.8,
    "events": []
   },
   "blade_swim_2": {
    "loop": false,
-   "length": 0.6333,
+   "length": 0.8,
    "events": []
   },
   "blade_swim_3": {
    "loop": false,
-   "length": 0.6667,
+   "length": 0.8667,
+   "events": []
+  },
+  "blade_swim_5": {
+   "loop": false,
+   "length": 1.1667,
    "events": []
   },
   "hydro_shot_left": {
@@ -264,7 +269,12 @@
   },
   "grasp_throw": {
    "loop": false,
-   "length": 0.7667,
+   "length": 0.9333,
+   "events": []
+  },
+  "surge_cast": {
+   "loop": false,
+   "length": 1.4,
    "events": []
   },
   "vortex_cast": {
@@ -305,6 +315,16 @@
   "air_spin": {
    "loop": false,
    "length": 0.9,
+   "events": []
+  },
+  "super_charge": {
+   "loop": true,
+   "length": 1.2,
+   "events": []
+  },
+  "super_breach": {
+   "loop": false,
+   "length": 2.1,
    "events": []
   },
   "dive": {

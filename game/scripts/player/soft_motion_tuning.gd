@@ -15,6 +15,11 @@ extends Resource
 @export_group("Loose strands")
 ## First parts of the names of strand chains; "_01_l" and so on follow.
 @export var strand_prefix: String = "strand"
+## The bone that carries them.
+@export var strand_anchor: StringName = &"head"
+## Pairs of bones, "from:to", and the radius around them that keeps strands out. Empty means the
+## neck and the shoulders.
+@export var strand_blockers: Dictionary[String, float] = {}
 @export var strand_sides: PackedStringArray = ["l", "r"]
 @export_range(1, 6) var strand_joints: int = 3
 ## Pull back to the combed shape, at the root and at the tip.
@@ -24,6 +29,8 @@ extends Resource
 @export_range(0.0, 10.0) var strand_drag: float = 1.6
 ## Furthest swing away from the combed shape, in degrees.
 @export_range(5.0, 120.0) var strand_swing: float = 55.0
+## Sharpest bend from one joint to the next, in degrees, so that cloth curves instead of folding.
+@export_range(5.0, 180.0) var strand_bend: float = 180.0
 @export_range(0.0, 0.15) var neck_radius: float = 0.058
 @export_range(0.0, 0.15) var shoulder_radius: float = 0.052
 

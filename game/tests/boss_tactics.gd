@@ -165,8 +165,8 @@ func _move() -> void:
 	pilot._hold(&"sprint", escapes)
 	pilot._hold(&"move_right", _side > 0.0)
 	pilot._hold(&"move_left", _side < 0.0)
-	pilot._hold(&"move_forward", not escapes and (away > 24.0 or out > 36.0))
-	pilot._hold(&"move_back", (escapes or away < 13.0) and out < 34.0)
+	pilot._hold(&"move_forward", not escapes and (away > 25.0 or out > _boss.arena_radius))
+	pilot._hold(&"move_back", (escapes or away < 13.0) and out < _boss.arena_radius - 2.0)
 	pilot._hold(&"descend", offset.y > 16.0)
 	pilot._hold(&"jump", offset.y < 4.0)
 
@@ -192,6 +192,6 @@ func _pickup() -> Node3D:
 		if pickup == null or pickup.is_queued_for_deletion() or pickup.kind != Pickup.Kind.HEALTH:
 			continue
 		var far := pickup.global_position.distance_to(_player.global_position)
-		if far < 45.0 and pickup.global_position.distance_to(_boss.arena.global_position) < 40.0 and (best == null or far < best.global_position.distance_to(_player.global_position)):
+		if far < 60.0 and pickup.global_position.distance_to(_boss.arena.global_position) < _boss.arena_radius + 4.0 and (best == null or far < best.global_position.distance_to(_player.global_position)):
 			best = pickup
 	return best

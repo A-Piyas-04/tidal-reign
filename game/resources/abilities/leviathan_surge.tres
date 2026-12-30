@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/ability_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/leviathan_surge.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"leviathan_surge"
+display_name = "Leviathan Surge"
+description = "Call up a great serpent of water. It rushes where you aim and passes through everything in its way."
+icon = ExtResource("2")
+input_action = &"ability_surge"
+cooldown = 28.0
+stamina_cost = 40.0
+startup = 0.62
+active = 0.36
+recovery = 0.42
+movement_factor = 0.35
+range = 70.0
+radius = 2.9
+damage = 150.0
+force = 15.0
+stagger = 1.4
+speed = 36.0

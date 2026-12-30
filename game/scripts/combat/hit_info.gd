@@ -41,5 +41,6 @@ static func deliver(target: Object, hit: HitInfo) -> bool:
 		var took_effect: bool = target.call(&"receive_hit", hit)
 		if took_effect and is_instance_valid(hit.source) and hit.source is Player:
 			(hit.source as Player).hit_landed.emit(hit)
+			Impact.dealt(target, hit)
 		return took_effect
 	return false

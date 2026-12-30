@@ -15,6 +15,9 @@ extends Resource
 @export var speed_distance: float = 1.6
 @export var speed_field_of_view: float = 7.0
 @export var full_speed: float = 15.0
+## Extra distance and field of view while a super jump gathers and carries the player.
+@export var leap_distance: float = 3.4
+@export var leap_field_of_view: float = 9.0
 @export var aim_distance: float = 2.5
 @export var aim_field_of_view: float = 52.0
 ## Sideways offset while aiming, so the body does not cover the target.
@@ -43,6 +46,9 @@ extends Resource
 @export_flags_3d_physics var collision_mask: int = 0b10000001
 ## How fast the camera moves back out after an obstacle.
 @export var recover_response: float = 6.0
+## Nearer than y metres to the body the camera begins to see through it, and
+## nearer than x it is gone.
+@export var body_fade: Vector2 = Vector2(0.95, 1.5)
 ## Kept between the camera and the water surface, so it never slices the lens.
 @export var water_margin: float = 0.45
 @export var water_response: float = 12.0

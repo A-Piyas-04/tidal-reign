@@ -12,6 +12,7 @@ func sections() -> Dictionary[String, Callable]:
 		"surface": _surface,
 		"underwater": _underwater,
 		"stamina": _stamina,
+		"super": _super_jump,
 		"leaving": _leaving_water,
 		"crossing": _crossing,
 		"surfing": _surfing,
@@ -258,6 +259,102 @@ func _stamina() -> void:
 	_check("then refills completely", player.stamina.current == 100.0, "%.0f" % player.stamina.current)
 
 
+func _super_jump() -> void:
+	_section("Super jump")
+	var refused: Array[StringName] = []
+	player.super_jump_refused.connect(func(reason: StringName) -> void: refused.append(reason))
+	# Straight up, from rest.
+	await _place(Vector3(0, -8, -20), 0.0)
+	await _ticks(20)
+	_track()
+	_press(KEY_SHIFT)
+	await _ticks(12)
+	_check("holding Shift at rest in deep water gathers the sea", player.get_state_id() == MovementState.Id.SUPER_JUMP, str(transitions))
+	await _ticks(20)
+	_release(KEY_SHIFT)
+	await _ticks(3)
+	_check("letting go early cancels it, free of charge", player.get_state_id() == UNDERWATER and player.stamina.current == 100.0, "stamina %.0f" % player.stamina.current)
+	await _ticks(20)
+	var from := player.global_position
+	_press(KEY_SHIFT)
+	await _ticks(100)
+	_check("costs stamina once", absf(player.stamina.current - 65.0) < 1.0, "%.0f left" % player.stamina.current)
+	_release_all()
+	await _ticks(60)
+	_check("throws the player high into the sky", _highest > 15.0, "feet reached %.1f m" % _highest)
+	await _ticks(200)
+	_check("straight up comes straight down", Vector2(player.global_position.x - from.x, player.global_position.z - from.z).length() < 4.0, str(player.global_position - from))
+	_check("ends in the water", player.is_in_water(), str(transitions))
+	# From full speed, with jump: one curve in the direction of the swim.
+	await _place(Vector3(13, -8, -12), 0.0)
+	_track()
+	_press(KEY_W)
+	_press(KEY_SHIFT)
+	await _ticks(50)
+	_check("Shift with a direction still swims fast", player.get_state_id() == UNDERWATER and player.velocity.length() > 9.0, "%.1f m/s" % player.velocity.length())
+	from = player.global_position
+	_tap(KEY_SPACE)
+	var slowest := INF
+	var bends := true
+	var last := -PI
+	for i in 90:
+		await _ticks(1)
+		var flat := Vector2(player.velocity.x, player.velocity.z).length()
+		slowest = minf(slowest, flat)
+		if player.is_rocketing():
+			var climb := atan2(player.velocity.y, flat)
+			bends = bends and climb >= last - 0.02
+			last = climb
+	_check("jump while swimming fast leaps", transitions.has(MovementState.Id.SUPER_JUMP) and transitions.has(AIR), str(transitions))
+	_check("the path bends steadily upwards", bends)
+	_check("without losing the run", slowest > 6.0, "slowest %.1f m/s" % slowest)
+	while player.get_state_id() == AIR:
+		await _ticks(1)
+	_release_all()
+	var far := Vector2(player.global_position.x - from.x, player.global_position.z - from.z).length()
+	_check("it reaches high", _highest > 14.0, "feet reached %.1f m" % _highest)
+	_check("and far, in the direction of the swim", far > 28.0 and far < 58.0 and player.global_position.z < from.z - 27.0, "%.1f m" % far)
+	# Heading for the surface at speed is enough by itself.
+	await _place(Vector3(0, -10, -20), 45.0)
+	_track()
+	_press(KEY_W)
+	_press(KEY_SHIFT)
+	await _ticks(80)
+	_release_all()
+	_check("swimming fast towards the surface leaps too", transitions.has(MovementState.Id.SUPER_JUMP), str(transitions))
+	await _ticks(260)
+	# Refusals.
+	await _place(Vector3(0, -8, -20), 0.0)
+	await _ticks(20)
+	var roof := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	(shape.shape as BoxShape3D).size = Vector3(30, 1, 30)
+	roof.add_child(shape)
+	roof.position = Vector3(0, 9, -20)
+	level.add_child(roof)
+	await _ticks(3)
+	refused.clear()
+	_press(KEY_SHIFT)
+	await _ticks(30)
+	_release_all()
+	_check("a roof above refuses it, and says so once", player.get_state_id() == UNDERWATER and refused == ([&"roof"] as Array[StringName]), str(refused))
+	roof.queue_free()
+	player.stamina.spend(80.0)
+	await _ticks(3)
+	refused.clear()
+	_press(KEY_SHIFT)
+	await _ticks(20)
+	_release_all()
+	_check("so does too little stamina", refused == ([&"stamina"] as Array[StringName]), str(refused))
+	await _place(Vector3(0, -2.4, -20), 0.0)
+	_press(KEY_SHIFT)
+	await _ticks(40)
+	_release_all()
+	_check("shallow water does nothing", player.get_state_id() != MovementState.Id.SUPER_JUMP and _highest < 14.0 + 20.0)
+	await _ticks(60)
+
+
 func _leaving_water() -> void:
 	_section("Leaving and entering water")
 	await _place(Vector3(0, -6, -20), 0.0)
@@ -266,7 +363,9 @@ func _leaving_water() -> void:
 	await _ticks(180)
 	_check("swimming up arrives at the surface, once", transitions == [SURFACE], str(transitions))
 	_release_all()
+	# Too tired for a super jump, but not for this.
 	await _place(Vector3(0, -8, -20), 55.0)
+	player.stamina.spend(68.0)
 	_track()
 	_press(KEY_W)
 	_press(KEY_SHIFT)
@@ -320,7 +419,9 @@ func _crossing() -> void:
 		fastest = maxf(fastest, player.velocity.length())
 	_release_all()
 	var changes := transitions.size()
-	_check("15 s of crossing the waterline stays controlled", changes >= 8 and changes < 40 and fastest < 22.0, "%d changes, top speed %.1f m/s" % [changes, fastest])
+	# The great leap climbs at 30 m/s while it also runs forwards.
+	var limit := 36.0 if transitions.has(MovementState.Id.SUPER_JUMP) else 22.0
+	_check("15 s of crossing the waterline stays controlled", changes >= 8 and changes < 40 and fastest < limit, "%d changes, top speed %.1f m/s" % [changes, fastest])
 
 
 func _surfing() -> void:
@@ -511,12 +612,15 @@ func _waves() -> void:
 	rig.pitch = deg_to_rad(50.0)
 	_track()
 	_press(KEY_SPACE)
-	for i in 240:
+	# From this deep it is the great leap, which stays up for several seconds.
+	for i in 600:
 		await _ticks(1)
 		player.stamina.refill()
 		if player.get_state_id() == AIR:
 			_release(KEY_SPACE)
 			rig.pitch = 0.0
+		elif transitions.has(AIR) and player.get_state_id() == SURF:
+			break
 	_check("swimming up fast leads back to surfing", transitions.has(AIR) and player.get_state_id() == SURF, str(transitions))
 	sea.apply_sea_state(null)
 	sea.wave_height = 0.15
@@ -629,6 +733,19 @@ func _camera() -> void:
 	await _ticks(30)
 	var near := (rig.camera.global_position - player.global_position).length()
 	_check("pulls in rather than entering a wall", near < 4.0, "%.2f m" % near)
+	var shown := player.presentation._hidden
+	# With the back against that wall there is no room for the camera at all.
+	var head := player.global_position + Vector3.UP * 1.5
+	var wall := player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(head, head + Vector3.FORWARD * 8.0, 1))
+	if not wall.is_empty():
+		await _place(player.global_position + Vector3.FORWARD * (head.distance_to(wall["position"]) - 0.45), -5.0)
+		rig.yaw = PI
+		await _ticks(40)
+	var gone := player.presentation._hidden
+	await _place(Vector3(0, 2.1, 58), -10.0)
+	rig.yaw = 0.0
+	await _ticks(60)
+	_check("the body never fills the screen when squeezed", not wall.is_empty() and shown < 1.0 and gone >= 1.0 and player.presentation._hidden == 0.0, "hidden %.2f, then %.2f, then %.2f" % [shown, gone, player.presentation._hidden])
 	rig.pitch = 0.0
 	rig.look(Vector2(0, 500))
 	_check("pitch stops at its lower limit", absf(rad_to_deg(rig.pitch) + 70.0) < 0.1)

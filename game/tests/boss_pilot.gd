@@ -17,7 +17,7 @@ var _hits: Dictionary[String, int] = {}
 
 func _ready() -> void:
 	# Earlier levels teach these.
-	for id in [&"hydro_shot", &"tidal_blade", &"hydro_shield", &"vortex", &"water_grasp"]:
+	for id in [&"hydro_shot", &"tidal_blade", &"hydro_shield", &"vortex", &"water_grasp", &"leviathan_surge"]:
 		Game.unlock(id)
 	super()
 	is_mortal = is_mortal or _is_human

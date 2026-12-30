@@ -13,12 +13,25 @@ signal crested
 ## A dodge: forward, back, left or right, begun on ground, in air, on the
 ## surface, underwater or while surfing.
 signal dashed(way: StringName, medium: StringName)
+## The water is being gathered for a super jump.
+signal super_charging
+## The gathered water throws the player upwards, and then out into the sky.
+signal super_jumped
+signal super_breached
+## A super jump cannot begin here: stamina, current or roof.
+signal super_jump_refused(reason: StringName)
+## The player swims fast below open sky, from where jump would throw them out.
+signal super_jump_offered
 signal landed(impact_speed: float)
 signal water_entered(speed: float)
 signal water_exited(speed: float)
 signal hurt(hit: HitInfo)
 ## The player's own attack took effect on something.
 signal hit_landed(hit: HitInfo)
+## A blow will land in this many seconds: the moment to dodge.
+signal threatened(attacker: Node3D, seconds: float)
+## A dodge at the last moment.
+signal dodged_well
 signal died
 signal teleported
 signal character_changed(profile: CharacterProfile)
@@ -26,6 +39,11 @@ signal character_changed(profile: CharacterProfile)
 ## Longest a single hit can take control away.
 const MAXIMUM_STAGGER := 0.7
 const MAXIMUM_KNOCKBACK := 14.0
+## What a well-timed dodge gives back, and how long the world slows for it.
+const DODGE_REFUND := 22.0
+const DODGE_SLOW := 0.32
+## A dodge counts as well timed this long before the blow.
+const DODGE_WINDOW := 0.42
 
 @export var tuning: MovementTuning
 @export var character: CharacterProfile:
@@ -64,6 +82,9 @@ var _sprint_locked: bool = false
 var _dash_cooldown: float = 0.0
 var _evade_left: float = 0.0
 var _air_dash_used: bool = false
+## Blows announced to the player, with the seconds left until each.
+var _threats: Dictionary[int, float] = {}
+var _dodge_praised: bool = false
 
 
 func _ready() -> void:
@@ -76,6 +97,7 @@ func _ready() -> void:
 		MovementState.Id.SURF: SurfState.new(self),
 		MovementState.Id.DASH: DashState.new(self),
 		MovementState.Id.DISABLED: DisabledState.new(self),
+		MovementState.Id.SUPER_JUMP: SuperJumpState.new(self),
 	}
 	facing_yaw = rotation.y
 	rotation = Vector3.ZERO
@@ -92,6 +114,10 @@ func _physics_process(delta: float) -> void:
 	is_diving = false
 	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
 	_evade_left = maxf(_evade_left - delta, 0.0)
+	for id: int in _threats.keys():
+		_threats[id] -= delta
+		if _threats[id] < -0.1 or not is_instance_id_valid(id):
+			_threats.erase(id)
 	if not input.sprint_held:
 		_sprint_locked = false
 
@@ -120,12 +146,33 @@ func dash_way() -> StringName:
 
 
 func is_in_water() -> bool:
-	return _state.id == MovementState.Id.SURFACE or _state.id == MovementState.Id.UNDERWATER
+	return _state.id == MovementState.Id.SURFACE or _state.id == MovementState.Id.UNDERWATER or _state.id == MovementState.Id.SUPER_JUMP
+
+
+## How far a super jump is gathered, from 0 to 1. Zero when none is.
+func super_charge() -> float:
+	return (_state as SuperJumpState).charge() if _state is SuperJumpState else 0.0
+
+
+## Swimming fast in a direction, deep enough for a super jump.
+func is_sprinting_deep() -> bool:
+	return _state.id == MovementState.Id.UNDERWATER and input.sprint_held and water_depth >= tuning.super_jump_depth \
+			and input.swim_direction().length_squared() > 0.04
+
+
+## True while the player flies through the sky after a super jump.
+func is_soaring() -> bool:
+	return _state is AirState and (_state as AirState).is_soaring()
+
+
+## True while a super jump carries the player up through the water.
+func is_rocketing() -> bool:
+	return _state is SuperJumpState and (_state as SuperJumpState).is_rising()
 
 
 ## True under water, including while dashing or staggered there.
 func is_submerged() -> bool:
-	if _state.id == MovementState.Id.DASH or _state.id == MovementState.Id.DISABLED:
+	if _state.id in [MovementState.Id.DASH, MovementState.Id.DISABLED, MovementState.Id.SUPER_JUMP]:
 		return water_depth > tuning.surfacing_depth
 	return _state.id == MovementState.Id.UNDERWATER
 
@@ -199,8 +246,30 @@ func is_evading() -> bool:
 	return _evade_left > 0.0
 
 
+## Announces a blow that lands in [param seconds]. The same attacker cannot shout
+## twice about one blow.
+func warn(attacker: Node3D, seconds: float) -> void:
+	if health.is_dead or _threats.has(attacker.get_instance_id()):
+		return
+	_threats[attacker.get_instance_id()] = seconds
+	threatened.emit(attacker, seconds)
+
+
+func _praise_dodge() -> void:
+	if _dodge_praised:
+		return
+	_dodge_praised = true
+	_threats.clear()
+	stamina.restore(DODGE_REFUND)
+	Fx.slow_motion(DODGE_SLOW)
+	dodged_well.emit()
+
+
 func receive_hit(hit: HitInfo) -> bool:
-	if _evade_left > 0.0 or health.is_dead:
+	if health.is_dead:
+		return false
+	if _evade_left > 0.0:
+		_praise_dodge()
 		return false
 	if abilities.try_block(hit):
 		return true
@@ -237,16 +306,6 @@ func try_sprint(cost: float, delta: float) -> bool:
 			return false
 	is_sprinting = true
 	return true
-
-
-## True if a stamina-costing sprint could begin now.
-func can_sprint() -> bool:
-	return not _sprint_locked and stamina.can_spend(stamina.tuning.minimum_to_start)
-
-
-## True while the held sprint button is still allowed to work.
-func is_sprinting_allowed() -> bool:
-	return input.sprint_held and input.move != Vector2.ZERO and not _sprint_locked and not stamina.is_exhausted
 
 
 func turn_towards(direction: Vector3, turn_speed: float, delta: float) -> void:
@@ -286,6 +345,9 @@ func _step_up(delta: float) -> void:
 func _dash() -> void:
 	_dash_cooldown = tuning.dash_cooldown
 	_evade_left = tuning.dash_evade_time
+	_dodge_praised = false
+	if _threats.values().any(func(left: float) -> bool: return left < DODGE_WINDOW):
+		_praise_dodge()
 	if _state.id == MovementState.Id.SURF:
 		dashed.emit((_state as SurfState).cut(), &"surf")
 		return
@@ -298,7 +360,7 @@ func _dash() -> void:
 func _wants_dash() -> bool:
 	if _state.id == MovementState.Id.DASH or _state.id == MovementState.Id.DISABLED:
 		return false
-	if _state.id == MovementState.Id.AIR and _air_dash_used:
+	if is_rocketing() or _state.id == MovementState.Id.AIR and _air_dash_used:
 		return false
 	return _dash_cooldown <= 0.0 and input.consume(&"dash") and stamina.spend(tuning.dash_cost)
 

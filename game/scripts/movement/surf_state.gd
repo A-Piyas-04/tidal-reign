@@ -38,7 +38,7 @@ func next_state() -> Id:
 		return _jump()
 	if player.input.descend_held and _can_dive():
 		return Id.UNDERWATER
-	if _ride_velocity().length() < tuning.surf_minimum_speed and not player.is_sprinting_allowed():
+	if _ride_velocity().length() < tuning.surf_minimum_speed and not _wants_surf():
 		return Id.SURFACE
 	if _crest_left > 0.0 and _hop_wait <= 0.0 and _peak_climb > tuning.crest_climb and is_fast():
 		player.velocity.y = _peak_climb * tuning.crest_throw + 2.0
@@ -66,7 +66,7 @@ func physics_update(delta: float) -> void:
 	if absf(climb) > 1.0 or speed < 0.5:
 		climb = 0.0
 	var slope := climb / maxf(speed * delta, 0.001)
-	if direction != Vector3.ZERO and player.try_sprint(tuning.surf_cost, delta):
+	if direction != Vector3.ZERO and player.try_sprint(0.0, delta):
 		# Slower up the face of a wave, faster down its back.
 		var pace := tuning.surf_speed - clampf(slope * tuning.surf_slope_speed, -3.5, 3.0)
 		speed = move_toward(speed, pace * player.speed_factor, tuning.surf_acceleration * delta)
@@ -100,10 +100,6 @@ func is_fast() -> bool:
 
 
 func _jump() -> Id:
-	if not player.stamina.spend(tuning.launch_cost):
-		player.velocity.y = tuning.jump_velocity
-		player.jumped.emit()
-		return Id.AIR
 	var from_crest := _crest_left > 0.0 or _peak_climb > tuning.crest_climb * 0.7
 	player.velocity.y = tuning.crest_launch_velocity if from_crest else tuning.launch_velocity
 	player.launched.emit(from_crest)

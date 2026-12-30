@@ -14,6 +14,7 @@ const TIDAL_BLADE := &"tidal_blade"
 const HYDRO_SHIELD := &"hydro_shield"
 const VORTEX := &"vortex"
 const WATER_GRASP := &"water_grasp"
+const LEVIATHAN_SURGE := &"leviathan_surge"
 
 @export var player: Player
 @export_flags_3d_physics var aim_mask: int = 0b1000101
@@ -39,7 +40,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var can_act := player.get_state_id() != MovementState.Id.DISABLED and not player.health.is_dead
+	var can_act := player.get_state_id() != MovementState.Id.DISABLED and player.get_state_id() != MovementState.Id.SUPER_JUMP and not player.health.is_dead
 	_set_aiming(can_act and player.input.aim_held and Game.is_unlocked(HYDRO_SHOT))
 	if can_act:
 		_read_input()
@@ -123,6 +124,8 @@ func _read_input() -> void:
 		_use_vortex()
 	elif input.consume(&"ability_grasp"):
 		_use(WATER_GRASP)
+	elif input.consume(&"ability_surge"):
+		_use(LEVIATHAN_SURGE)
 	elif player.get_state_id() == MovementState.Id.DASH and not is_aiming:
 		return
 	elif current is TidalBlade:
@@ -176,7 +179,7 @@ func _apply_movement_limits() -> void:
 		if ability.is_active:
 			factor = minf(factor, ability.definition.movement_factor)
 	player.speed_factor = factor
-	var locked := is_aiming or current is HydroShot or current is WaterGrasp
+	var locked := is_aiming or current is HydroShot or current is WaterGrasp or current is LeviathanSurge
 	if locked:
 		player.facing_override = aim_direction()
 	elif current == null:

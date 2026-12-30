@@ -50,6 +50,10 @@ func set_motion(local_velocity: Vector3, delta: float) -> void:
 	_work_jaw(delta)
 
 
+func _flash_body() -> void:
+	_skin.flash()
+
+
 func set_telegraph(amount: float) -> void:
 	if amount > 0.0 and _warning <= 0.0:
 		_coil_side = 1.0 if _bend >= 0.0 else -1.0

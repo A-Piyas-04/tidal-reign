@@ -10,7 +10,8 @@ Rules shared by everyone working on the project. Read 01-10 as well; this file w
   - `python tools/gd.py headless <args>` / `window <args>` to run. Always pass `--quit-after` or quit in script.
   - `python tools/gd.py export` writes the finished game to `builds/windows/`, with `LICENSES.txt`. It needs the
     official export templates in `tools/export_templates/` (git-ignored) and leaves out `editor/` and `tests/`.
-- Checks: `python tools/checks.py [name parts]` (movement, combat, bodies, container, boss),
+- Checks: `python tools/checks.py [name parts]` (movement, combat, bodies, container,
+  valves, leaps, drones, boss),
   `python tools/gd.py headless res://tests/audio_checks.tscn`, and in a window with
   `--fixed-fps 60 --disable-vsync --resolution 480x270`: `res://tests/flow_checks.tscn` (every checkpoint, saving,
   dying) and `res://tests/mission_run.tscn -- --level=<id>` (plays a level to its end; `--mortal` without healing).
@@ -72,7 +73,9 @@ Costumes: `costume(hero)`, `wear(hero, costume_id)`, `wear_next(hero)`, `look(pr
 ### Fx (`scripts/core/fx.gd`): pooled effects
 - `spawn(id: StringName, at: Vector3, normal := Vector3.UP, scale := 1.0) -> Node3D`
 - Scenes in `scenes/effects/<id>.tscn`. The root has `restart()` and signal `finished`. Unknown ids warn once.
-- `hit_stop(seconds)` and `shake(strength)`; both respect Settings.
+- `hit_stop(seconds)`, `slow_motion(seconds)`, `shake(strength)` and `vibrate(weak, strong, seconds)`; all respect Settings.
+- `warm_up()` draws every effect once behind the black screen of the first level, so none stutters on first use. It finds
+  new scenes by itself.
 
 ### Settings (`scripts/core/settings.gd`), SaveSystem (`scripts/save/save_system.gd`)
 Difficulty is a setting (`difficulty` 0 story, 1 normal, 2 hard). `Settings.damage_taken()` scales the damage the hero
@@ -82,6 +85,8 @@ takes, and nothing else.
 - `HitInfo` (RefCounted): `damage`, `impulse: Vector3`, `position`, `normal`, `category: StringName`
   (`projectile`, `blade`, `burst`, `grasp`, `bullet`, `bite`, `shock`, `boss`), `stagger: float`, `source: Node3D`.
 - Anything that can be hit is a physics body with `receive_hit(hit: HitInfo) -> bool` (true if it took effect).
+- Blows go through `HitInfo.deliver()` and `Player.receive_hit()`, which call `Impact` for everything felt.
+- Attackers call `player.warn(attacker, seconds)` once, about 0.45 s before a blow can land.
 - `HealthComponent` node: `maximum`, `current`, signals `changed`, `damaged(hit)`, `died(hit)`.
 
 ## Character visuals
@@ -92,10 +97,13 @@ facing -Z. API, called every physics tick by `CharacterPresentation`:
   `flip`, `spin`, `dodge_*`, `dodge_swim_*`, `surf_cut_*`, `hydro_shot[_left|_spin]`, `blade_1..5`, `blade_swim_1..5`,
   `shield_*`, `vortex_cast`, `vortex_end`, `grasp_*`, `hit`, `interact`
 - `Player.stance` (`vortex`, `vortex_end` or empty) holds a full-body pose for as long as a power lasts
-- `Player` signals: `launched(from_crest)`, `crested`, `dashed(way, medium)`
+- `Player` signals: `launched(from_crest)`, `crested`, `dashed(way, medium)`, `super_charging`, `super_jumped`,
+  `super_breached`, `super_jump_refused(reason)`, `super_jump_offered`, `threatened(attacker, seconds)`
+- `CharacterPresentation.hide_from_view(amount)`: the camera fades the body when it has no room behind it.
 - `get_socket(name: StringName) -> Node3D` for `hand_l`, `hand_r`, `chest`, `head`
 - `CharacterProfile.costumes` lists `CharacterCostume` resources (`id`, `display_name`, scene). A profile without any
-  uses its one scene, as the male hero does.
+  uses its one scene. A costume may add loose bones of its own, as the cape of `hero_male_storm` does (`storm.py`,
+  `cape_motion.tres`).
 - `SoftMotion` (`soft_motion.gd`, a `SkeletonModifier3D`) adds secondary motion on top of every clip: soft tissue
   springs with hard limits, loose strands kept out of neck and shoulders, breathing, and corrective shapes for bent
   joints (`joint_shapes.json`). Everything is tuned in `resources/characters/soft_motion.tres`; `amount = 0` switches
@@ -107,13 +115,15 @@ facing -Z. API, called every physics tick by `CharacterPresentation`:
 ## Audio event ids
 Player: `footstep_sand footstep_rock footstep_metal footstep_wood footstep_wade jump land_soft land_hard
 water_enter_light water_enter_heavy water_exit surf_start surf_loop swim_stroke swim_fast_loop dash launch
-stamina_empty stamina_ready player_hurt player_hurt_heavy player_death heal`
+stamina_empty stamina_ready player_hurt player_hurt_heavy player_death heal player_hit dodge_warning dodge_perfect
+super_charge super_launch super_breach`
 
 Abilities: `hydro_shot_fire hydro_shot_impact hydro_shot_impact_armor blade_swing blade_hit_flesh
 blade_hit_armor shield_up shield_loop shield_block shield_break shield_down vortex_cast vortex_loop vortex_end
-grasp_cast grasp_loop grasp_throw ability_denied ability_unlock`
+grasp_cast grasp_loop grasp_throw surge_cast surge_roar surge_hit hit_light hit_heavy hit_finisher
+ability_denied ability_unlock`
 
-Enemies: `razorfin_idle razorfin_charge razorfin_bite razorfin_hurt razorfin_death rifle_fire bullet_impact
+Enemies: `razorfin_idle razorfin_swim_loop razorfin_swish razorfin_lunge razorfin_charge razorfin_bite razorfin_hurt razorfin_death rifle_fire bullet_impact
 bullet_whiz operative_alert operative_hurt operative_death drone_hum_loop drone_alert drone_charge drone_fire
 drone_hurt drone_explode`
 
@@ -133,7 +143,8 @@ Music: `mus_menu mus_explore mus_underwater mus_combat mus_facility mus_ship mus
 `splash_small splash_large splash_exit bubbles_burst hydro_shot_impact blade_hit blood_free_hit shield_hit
 shield_break vortex_burst launch_burst dash_burst muzzle_flash bullet_impact explosion drone_sparks
 plunge surf_carve surf_land dodge_water shot_charge shield_raise shield_wave blade_finish vortex_open
-crystal_shatter pylon_break unlock_burst heal_burst footstep_wet explosion_large debris_impact resonance_burst`
+crystal_shatter pylon_break unlock_burst heal_burst footstep_wet explosion_large debris_impact resonance_burst
+hit_spray hit_burst dodge_streaks super_charge super_launch super_breach super_shed surge_gather surge_break`
 
 Effects that stay, such as fires and smoke, are scenes a level places itself; they do not go through `Fx`.
 
@@ -164,7 +175,7 @@ Spawned enemies are `top_level`, so a marker's rotation only gives the first dir
 Scripts must not `preload` a scene that needs the same script again (enemy and bullet, ability and effect). Such circles
 can stall background loading; keep the path and `load()` it in `_ready`.
 Enemies: `scenes/enemies/{razorfin,operative,sentinel_drone}.tscn`, boss `scenes/enemies/boss/sovereign.tscn`
-(`arena` = marker in the middle of the arena floor, pillars in group `boss_pillar`, radius 34 m).
+(`arena` = marker in the middle of the arena floor, pillars in group `boss_pillar`, radius 53 m).
 
 ### Gadgets (`scripts/gadgets/`)
 `BreakableTarget`, `GraspLever`, `Gate` (open/close), `GateCourse`, `CurrentZone`, `RisingWater` (begin),

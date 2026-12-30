@@ -57,6 +57,9 @@ func _physics_process(delta: float) -> void:
 		_pop()
 		return
 	global_position += motion
+	var arrives := (offset.length() - radius - 0.7) / speed
+	if arrives < Enemy.WARNING and angle < 0.6:
+		player.warn(self, maxf(arrives, 0.0))
 	if offset.length() < radius + 0.7:
 		player.receive_hit(HitInfo.create(damage, &"boss", global_position, _velocity.normalized() * 6.0, _source, 0.3))
 		_pop()

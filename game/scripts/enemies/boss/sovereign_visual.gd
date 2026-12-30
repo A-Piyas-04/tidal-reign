@@ -15,6 +15,11 @@ func play_action(_id: StringName) -> void:
 	pass
 
 
+## A blow landed somewhere on it.
+func flash() -> void:
+	pass
+
+
 ## Attack warning from 0 to 1.
 func set_telegraph(_amount: float) -> void:
 	pass

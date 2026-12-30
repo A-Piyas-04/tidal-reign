@@ -9,6 +9,8 @@ const TIPS: Array[String] = [
 	"Dash through an attack and it will miss.",
 	"A dash straight up from underwater throws you clear of the sea.",
 	"Water Grasp works on canisters. So does shooting them.",
+	"Deep under water, swim fast and jump: the sea throws you across to a ship or a shore.",
+	"Dodge as the ring around an enemy closes, and time slows for you.",
 	"Stamina returns faster when you do nothing for a moment.",
 ]
 const CHAPTERS: Dictionary[StringName, String] = {

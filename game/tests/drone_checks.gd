@@ -34,6 +34,7 @@ func _ready() -> void:
 		var total := 0.0
 		var worst := 1.0
 		var shots := 0
+		var fewest := 99
 		var longest := 0
 		for spot: Vector3 in PLACES[place][1]:
 			for moving: bool in [false, true]:
@@ -42,10 +43,12 @@ func _ready() -> void:
 				total += result[0] / (PLACES[place][1].size() * 2)
 				worst = minf(worst, result[0])
 				shots += result[1]
+				fewest = mini(fewest, result[1])
 				longest = maxi(longest, result[2])
 		var each := shots / float(PLACES[place][1].size() * 2)
 		_check("%s: a drone keeps sight of a player in cover" % place, total > 0.6 and longest < 6 * 60, "%.0f%% of the time, worst %.0f%%, longest blind %.1f s" % [total * 100.0, worst * 100.0, longest / 60.0])
-		_check("%s: and shoots" % place, each >= 1.5, "%.1f shots in %d s" % [each, SECONDS])
+		# An attack takes five to six seconds with its pauses, so one to three fit in.
+		_check("%s: and shoots at every hiding place" % place, fewest >= 1 and each >= 1.2, "%.1f shots in %d s, fewest %d" % [each, SECONDS, fewest])
 	print("ALL CHECKS PASSED" if _failures == 0 else "%d CHECK(S) FAILED" % _failures)
 	get_tree().quit(mini(_failures, 1))
 

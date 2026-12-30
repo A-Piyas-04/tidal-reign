@@ -12,7 +12,7 @@ const MAXIMUM_CURL := 0.15
 const SKIN := 1.4
 ## How tightly it coils before a lunge.
 const COIL := 0.1
-const LUNGE_LENGTH := 46.0
+const LUNGE_LENGTH := 62.0
 ## Trunk and tail: x, z and radius along the middle line.
 const TRUNK: Array[Vector3] = [
 	Vector3(0, -9.6, 1.5), Vector3(0, -7.4, 2.5), Vector3(0, -4.6, 3.6), Vector3(0, -1.6, 2.9), Vector3(0, 1.2, 2.6),

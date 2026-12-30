@@ -14,13 +14,23 @@ music = &"mus_underwater"
 ambience = &"amb_abyss"
 end_lines = Array[StringName]([&"abyss_1", &"abyss_2"])
 
+[sub_resource type="Resource" id="surge"]
+script = ExtResource("step")
+id = &"surge"
+kind = 1
+objective = "Touch the oldest shrine"
+targets = Array[NodePath]([NodePath("Arena/Shrine")])
+checkpoint = &"arena"
+
 [sub_resource type="Resource" id="arrival"]
 script = ExtResource("step")
 id = &"arrival"
-kind = 5
+kind = 4
 objective = "Approach the Sovereign"
-checkpoint = &"arena"
+seconds = 3.0
 marker = NodePath("Boss")
+hint_seconds = 9.0
+hint = "Press {ability_surge} to send the Leviathan Surge where you aim. It passes through everything"
 
 [sub_resource type="Resource" id="boss"]
 script = ExtResource("step")
@@ -47,4 +57,4 @@ next_level = &"ending"
 
 [resource]
 script = ExtResource("plan")
-steps = Array[ExtResource("step")]([SubResource("descend"), SubResource("arrival"), SubResource("boss"), SubResource("calm"), SubResource("rest")])
+steps = Array[ExtResource("step")]([SubResource("descend"), SubResource("surge"), SubResource("arrival"), SubResource("boss"), SubResource("calm"), SubResource("rest")])

@@ -25,6 +25,11 @@ extends Control
 const DENIALS: Dictionary[StringName, String] = {
 	&"no_water": "No water beneath you", &"no_target": "Nothing in reach to grasp",
 }
+## Why the sea will not throw the player up here.
+const LEAP_DENIALS: Dictionary[StringName, String] = {
+	&"stamina": "Not enough stamina for a super jump", &"current": "The current holds you down here",
+	&"roof": "No open sky above", &"shallow": "Dive deeper for a super jump",
+}
 
 var player: Player
 
@@ -33,9 +38,18 @@ var _slots: Dictionary[StringName, AbilitySlot] = {}
 var _hurt: float = 0.0
 var _boss_health: HealthComponent
 var _notice_tween: Tween
+var foe_bars: FoeBars
+## Times the player is still told about the leap from fast swimming.
+var _leap_tips: int = 3
+var cues: DodgeCues
 
 
 func _ready() -> void:
+	foe_bars = FoeBars.new()
+	cues = DodgeCues.new()
+	for layer: Control in [cues, foe_bars]:
+		add_child(layer)
+		move_child(layer, _vignette.get_index() + 1)
 	_objective.modulate.a = 0.0
 	_prompt.visible = false
 	_boss.visible = false
@@ -54,6 +68,13 @@ func attach(to: Player) -> void:
 	player.hit_landed.connect(_on_hit_landed)
 	player.character_changed.connect(_show_character)
 	player.abilities.ability_denied.connect(_on_denied)
+	player.super_jump_refused.connect(_on_leap_refused)
+	player.super_jump_offered.connect(func() -> void:
+		if _leap_tips > 0:
+			_leap_tips -= 1
+			_show_notice(InputPrompt.fill("{jump}  Super jump in this direction")))
+	player.super_jumped.connect(func() -> void: _leap_tips = 0)
+	cues.attach(player)
 	_on_stamina_changed(player.stamina.current, player.stamina.tuning.maximum)
 	_on_health_changed(player.health.current, player.health.maximum)
 	_show_character(player.character)
@@ -152,6 +173,13 @@ func _on_denied(id: StringName, reason: StringName) -> void:
 		_show_notice(DENIALS[reason])
 	if _slots.has(id):
 		_slots[id].flash()
+
+
+func _on_leap_refused(reason: StringName) -> void:
+	Audio.play(&"ability_denied")
+	if reason == &"stamina":
+		_stamina_bar.pulse()
+	_show_notice(LEAP_DENIALS.get(reason, "The sea does not answer"))
 
 
 func _show_notice(text: String) -> void:

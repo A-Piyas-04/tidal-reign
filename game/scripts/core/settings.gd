@@ -16,6 +16,7 @@ const DEFAULTS: Dictionary[StringName, Variant] = {
 	&"invert_y": false,
 	&"camera_shake": 1.0,
 	&"hit_stop": true,
+	&"vibration": true,
 	&"subtitles_large": false,
 	&"fullscreen": true,
 	&"vsync": true,
@@ -124,7 +125,10 @@ func _load_bindings(file: ConfigFile) -> void:
 	if not file.has_section("bindings"):
 		return
 	for action in rebindable_actions():
-		var events: Variant = file.get_value("bindings", action, null)
+		# An action that is newer than the file keeps its default.
+		if not file.has_section_key("bindings", action):
+			continue
+		var events: Variant = file.get_value("bindings", action)
 		if events is Array and not (events as Array).is_empty():
 			InputMap.action_erase_events(action)
 			for event: Variant in events:

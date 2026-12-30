@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/suit.gdshader" id="1_t4q6c"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_t4q6c")
+shader_parameter/base_color = Color(0.04, 0.03, 0.05, 1)
+shader_parameter/deep_color = Color(0.03, 0.02, 0.04, 1)
+shader_parameter/seam_color = Color(0.04, 0.03, 0.05, 1)
+shader_parameter/sheen_color = Color(0.3, 0.2, 0.3, 1)
+shader_parameter/sheen = 0.0
+shader_parameter/weave_tiling = null
+shader_parameter/even_weave = null
+shader_parameter/weave_strength = 0.0
+shader_parameter/seam_strength = null
+shader_parameter/base_roughness = null
+shader_parameter/specular = null

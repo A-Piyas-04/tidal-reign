@@ -1,0 +1,280 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/surge_effect.gd" id="1_m7u0h"]
+[ext_resource type="Material" path="res://resources/materials/effects/serpent.tres" id="2_cw3xr"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effects/serpent_body.res" id="3_p20dh"]
+[ext_resource type="Material" path="res://resources/materials/effects/serpent_head.tres" id="4_cvt81"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effects/serpent_skull.res" id="5_kw2m6"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effects/serpent_jaw.res" id="6_vpwb3"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effects/serpent_horn.res" id="7_0s0er"]
+[ext_resource type="Material" path="res://resources/materials/effects/serpent_eye.tres" id="8_ucbk8"]
+[ext_resource type="Material" path="res://resources/materials/effects/bubble.tres" id="9_sw0fg"]
+[ext_resource type="Material" path="res://resources/materials/effects/glow_streak.tres" id="10_fsgby"]
+[ext_resource type="Material" path="res://resources/materials/effects/mist.tres" id="11_l2ogh"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_gf2ih"]
+radius = 0.13
+height = 0.26
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_dbnbn"]
+radius = 0.13
+height = 0.26
+radial_segments = 16
+rings = 8
+
+[sub_resource type="Gradient" id="Gradient_2euld"]
+offsets = PackedFloat32Array(0, 0.03, 0.55, 1)
+colors = PackedColorArray(0.88, 0.98, 1, 0, 0.88, 0.98, 1, 0.85, 0.88, 0.98, 1, 0.85, 0.88, 0.98, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o02ua"]
+gradient = SubResource("Gradient_2euld")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_exfuy"]
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 1.3
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.4
+initial_velocity_max = 2.4
+gravity = Vector3(0, 0.9, 0)
+scale_min = 0.03
+scale_max = 0.15
+color_ramp = SubResource("GradientTexture1D_o02ua")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.2
+turbulence_influence_max = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_c4nih"]
+
+[sub_resource type="Gradient" id="Gradient_gpypf"]
+offsets = PackedFloat32Array(0, 0.1, 0.4, 1)
+colors = PackedColorArray(0.45, 0.9, 1, 0, 0.45, 0.9, 1, 0.8, 0.45, 0.9, 1, 0.8, 0.45, 0.9, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_01yh3"]
+gradient = SubResource("Gradient_gpypf")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mo2ar"]
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 1.5
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 0, 1)
+spread = 16.0
+initial_velocity_min = 4.0
+initial_velocity_max = 11.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_01yh3")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_wkyqp"]
+size = Vector2(0.035, 0.9)
+
+[sub_resource type="Gradient" id="Gradient_8bhlc"]
+offsets = PackedFloat32Array(0, 0.1, 0.5, 1)
+colors = PackedColorArray(0.8, 0.95, 1, 0, 0.8, 0.95, 1, 0.16, 0.8, 0.95, 1, 0.16, 0.8, 0.95, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_oomcs"]
+gradient = SubResource("Gradient_8bhlc")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_n7n3p"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.6), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_7galr"]
+curve = SubResource("Curve_n7n3p")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_blcop"]
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.5
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_7galr")
+color_ramp = SubResource("GradientTexture1D_oomcs")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_pfrw2"]
+
+[node name="LeviathanSurge" type="Node3D" unique_id=348979955 node_paths=PackedStringArray("body", "head", "jaw", "streams", "light")]
+script = ExtResource("1_m7u0h")
+body = [NodePath("Body")]
+head = NodePath("Head")
+jaw = NodePath("Head/Jaw")
+streams = [NodePath("Head/Bubbles"), NodePath("Head/Glints"), NodePath("Head/Mist")]
+light = NodePath("Head/Light")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1917896103]
+material_override = ExtResource("2_cw3xr")
+cast_shadow = 0
+mesh = ExtResource("3_p20dh")
+
+[node name="Head" type="Node3D" parent="." unique_id=1561713300]
+
+[node name="Skull" type="MeshInstance3D" parent="Head" unique_id=35189553]
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("5_kw2m6")
+
+[node name="Jaw" type="Node3D" parent="Head" unique_id=805893286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, -0.55)
+
+[node name="Lower" type="MeshInstance3D" parent="Head/Jaw" unique_id=1187749271]
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("6_vpwb3")
+
+[node name="Horn" type="MeshInstance3D" parent="Head" unique_id=1757492170]
+transform = Transform3D(1.1353114, 0.06110015, -0.17272767, 0, 1.0841678, 0.38351014, 0.18321593, -0.37861165, 1.07032, -0.4, 0.72, -0.85)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@67" type="MeshInstance3D" parent="Head" unique_id=817072566]
+transform = Transform3D(0.7387447, -0.36183006, -0.365151, 0.42932737, 0.7858785, 0.089850076, 0.2827265, -0.24793953, 0.8176746, -0.72, 0.42, -0.75)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@68" type="MeshInstance3D" parent="Head" unique_id=1183504564]
+transform = Transform3D(0.26749036, -0.52463704, -0.41425222, 0.59993136, 0.3852115, -0.10047105, 0.29484102, -0.30784425, 0.58025914, -0.86, 0, -0.6)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@69" type="MeshInstance3D" parent="Head" unique_id=1245613513]
+transform = Transform3D(-0.07310784, -0.489067, -0.24076699, 0.5009409, 0.035524145, -0.22426824, 0.21497317, -0.24910146, 0.440721, -0.66, -0.36, -0.6)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="Fang" type="MeshInstance3D" parent="Head" unique_id=2017264403]
+transform = Transform3D(0.26, 0, 0, 0, -1.13649605e-08, -0.26, 0, 0.26, -1.13649605e-08, -0.34, -0.02, -3)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@70" type="MeshInstance3D" parent="Head" unique_id=1175395977]
+transform = Transform3D(0.17, 0, 0, 0, -7.430936e-09, -0.17, 0, 0.17, -7.430936e-09, -0.46, -0.02, -2.5)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@71" type="MeshInstance3D" parent="Head" unique_id=1534543880]
+transform = Transform3D(0.14, 0, 0, 0, -6.119594e-09, -0.14, 0, 0.14, -6.119594e-09, -0.58, -0.02, -2)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="Eye" type="MeshInstance3D" parent="Head" unique_id=1598095472]
+transform = Transform3D(0.7, 0, 0, 0, 0.75, 0, 0, 0, 1.5, -0.66, 0.42, -1.72)
+material_override = ExtResource("8_ucbk8")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_gf2ih")
+
+[node name="@MeshInstance3D@72" type="MeshInstance3D" parent="Head" unique_id=1228385825]
+transform = Transform3D(1.1353114, -0.06110015, 0.17272767, 0, 1.0841678, 0.38351014, -0.18321593, -0.37861165, 1.07032, 0.4, 0.72, -0.85)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@73" type="MeshInstance3D" parent="Head" unique_id=1256586478]
+transform = Transform3D(0.7387447, 0.36183006, 0.365151, -0.42932737, 0.7858785, 0.089850076, -0.2827265, -0.24793953, 0.8176746, 0.72, 0.42, -0.75)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@74" type="MeshInstance3D" parent="Head" unique_id=1483768820]
+transform = Transform3D(0.26749036, 0.52463704, 0.41425222, -0.59993136, 0.3852115, -0.10047105, -0.29484102, -0.30784425, 0.58025914, 0.86, 0, -0.6)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@75" type="MeshInstance3D" parent="Head" unique_id=866187135]
+transform = Transform3D(-0.07310784, 0.489067, 0.24076699, -0.5009409, 0.035524145, -0.22426824, -0.21497317, -0.24910146, 0.440721, 0.66, -0.36, -0.6)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@76" type="MeshInstance3D" parent="Head" unique_id=1298156918]
+transform = Transform3D(0.26, 0, 0, 0, -1.13649605e-08, -0.26, 0, 0.26, -1.13649605e-08, 0.34, -0.02, -3)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@77" type="MeshInstance3D" parent="Head" unique_id=159699062]
+transform = Transform3D(0.17, 0, 0, 0, -7.430936e-09, -0.17, 0, 0.17, -7.430936e-09, 0.46, -0.02, -2.5)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@78" type="MeshInstance3D" parent="Head" unique_id=1306986362]
+transform = Transform3D(0.14, 0, 0, 0, -6.119594e-09, -0.14, 0, 0.14, -6.119594e-09, 0.58, -0.02, -2)
+material_override = ExtResource("4_cvt81")
+cast_shadow = 0
+mesh = ExtResource("7_0s0er")
+
+[node name="@MeshInstance3D@79" type="MeshInstance3D" parent="Head" unique_id=786467160]
+transform = Transform3D(0.7, 0, 0, 0, 0.75, 0, 0, 0, 1.5, 0.66, 0.42, -1.72)
+material_override = ExtResource("8_ucbk8")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_dbnbn")
+
+[node name="Bubbles" type="GPUParticles3D" parent="Head" unique_id=788264563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+material_override = ExtResource("9_sw0fg")
+cast_shadow = 0
+amount = 260
+lifetime = 1.5
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-40, -40, -40, 80, 80, 80)
+process_material = SubResource("ParticleProcessMaterial_exfuy")
+draw_pass_1 = SubResource("QuadMesh_c4nih")
+
+[node name="Glints" type="GPUParticles3D" parent="Head" unique_id=17432562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+material_override = ExtResource("10_fsgby")
+cast_shadow = 0
+amount = 70
+lifetime = 0.45
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-40, -40, -40, 80, 80, 80)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_mo2ar")
+draw_pass_1 = SubResource("QuadMesh_wkyqp")
+
+[node name="Mist" type="GPUParticles3D" parent="Head" unique_id=41484142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+material_override = ExtResource("11_l2ogh")
+cast_shadow = 0
+amount = 46
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-40, -40, -40, 80, 80, 80)
+process_material = SubResource("ParticleProcessMaterial_blcop")
+draw_pass_1 = SubResource("QuadMesh_pfrw2")
+
+[node name="Light" type="OmniLight3D" parent="Head" unique_id=566873981]
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.5
+light_specular = 0.4
+omni_range = 15.0

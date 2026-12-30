@@ -53,7 +53,7 @@ func _ready() -> void:
 	_costume = _add_button("Costume", _change_costume)
 	_add_button("Quit to menu", Game.quit_to_menu)
 	hud.attach.call_deferred(player)
-	fade_in(1.2)
+	_open()
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -66,6 +66,12 @@ func _input(event: InputEvent) -> void:
 		else:
 			_set_paused(not get_tree().paused)
 		get_viewport().set_input_as_handled()
+
+
+## Stays black until the effects are ready.
+func _open() -> void:
+	await Fx.warm_up()
+	fade_in(1.2)
 
 
 func fade_in(seconds: float) -> void:

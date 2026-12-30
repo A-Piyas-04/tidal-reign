@@ -27,12 +27,24 @@ func _ready() -> void:
 	marker.global_position.y = floor_height + 0.15
 
 
+## Warns whoever is under it, the same moment ahead as any other blow.
+func _announce() -> void:
+	var player := Game.player
+	if _has_hit or not is_instance_valid(player):
+		return
+	var offset := body.global_position - player.get_aim_point()
+	var arrives := maxf(warning - _age, 0.0) + (offset.y - radius) / speed
+	if arrives > 0.0 and arrives < Enemy.WARNING and Vector2(offset.x, offset.z).length() < radius + 0.4:
+		player.warn(body, arrives)
+
+
 func _physics_process(delta: float) -> void:
 	_age += delta
 	var landing := warning + (global_position.y - floor_height - 0.6) / speed
 	for part: GeometryInstance3D in marker.find_children("*", "GeometryInstance3D", true, false):
 		part.set_instance_shader_parameter(&"age", clampf(_age / landing, 0.0, 1.0))
 	body.rotation += _spin * delta
+	_announce()
 	if _age < warning:
 		body.global_position.y = global_position.y
 		return

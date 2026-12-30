@@ -1,8 +1,8 @@
 """Step 3: paint skin and suit textures for a hero.
 
-    python textures.py <work_dir> <out_dir> hero_female|hero_female_tide|hero_male|shared
+    python textures.py <work_dir> <out_dir> hero_female|hero_female_tide|hero_male|hero_male_storm|shared
 
-Both of her costumes share the skin; hero_female_tide paints only its own cloth.
+Both of her costumes share the skin; hero_female_tide paints only its own cloth, as does hero_male_storm.
 
 hero_female:head, :body and :suit paint one part only, so the parts can run side by side.
 """
@@ -378,4 +378,4 @@ if __name__ == "__main__":
     work, out = sys.argv[1:3]
     os.makedirs(out, exist_ok=True)
     for a in sys.argv[3:]:
-        shared(work, out) if a == "shared" else suit_only(work, out, a) if a == "hero_female_tide" else hero(work, out, a)
+        shared(work, out) if a == "shared" else suit_only(work, out, a) if a in ("hero_female_tide", "hero_male_storm") else hero(work, out, a)

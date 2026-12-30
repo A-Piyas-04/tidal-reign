@@ -20,6 +20,8 @@ const OUT_OF_VIEW_PACE := 0.4
 const VIEW_CONE := 52.0
 ## How far a call for help carries.
 const CALL_RANGE := 18.0
+## The player is told this long before a blow lands.
+const WARNING := 0.45
 ## Keeps bodies in the same field from passing through each other.
 const CAUGHT_SPACING := 1.3
 
@@ -27,6 +29,8 @@ const CAUGHT_SPACING := 1.3
 @export var visual: EnemyVisual
 ## Height of the aim point above the origin.
 @export var aim_height: float = 0.0
+## Height of the health bar above the origin.
+@export var bar_height: float = 0.95
 @export var hurt_sound: StringName
 @export var death_sound: StringName
 @export var alert_sound: StringName
@@ -59,6 +63,8 @@ var _spin: Vector3 = Vector3.ZERO
 var _flail: float = 0.0
 var _visual_rest: Quaternion = Quaternion.IDENTITY
 var _is_tumbling: bool = false
+## Counts down to the next blow. INF while none is on its way.
+var _blow_left: float = INF
 
 
 func _ready() -> void:
@@ -100,6 +106,7 @@ func _physics_process(delta: float) -> void:
 	_state_time += delta
 	if state != State.DEAD:
 		_sense(delta)
+	_announce_blow(delta)
 	match state:
 		State.IDLE:
 			_idle(delta)
@@ -138,6 +145,7 @@ func _physics_process(delta: float) -> void:
 	_show_tumble(delta)
 	if visual:
 		visual.set_motion(global_basis.inverse() * velocity, delta)
+		visual.settle(delta)
 
 
 # --- Behaviour for subclasses ---
@@ -203,6 +211,25 @@ func _can_attack() -> bool:
 
 func _on_telegraph_started() -> void:
 	pass
+
+
+## Seconds from the end of the warning to the moment the blow arrives.
+func _strike_delay() -> float:
+	if tuning.projectile_speed <= 0.0:
+		return 0.0
+	return distance_to_target() / tuning.projectile_speed
+
+
+## Tells the player when to dodge, equally long before every kind of blow.
+func _announce_blow(delta: float) -> void:
+	if state == State.TELEGRAPH and target:
+		_blow_left = maxf(_state_length - _state_time, 0.0) + _strike_delay()
+	elif _blow_left < INF:
+		_blow_left -= delta
+	if _blow_left <= WARNING and target:
+		target.warn(self, maxf(_blow_left, 0.0))
+		# Once is enough: it is set again by the next warning only.
+		_blow_left = -INF if state == State.TELEGRAPH else INF
 
 
 # --- Shared tools ---
@@ -272,6 +299,9 @@ func _enter(next: State, length: float = 0.0) -> void:
 	_state_length = length
 	if previous == State.TELEGRAPH:
 		_show_telegraph(0.0)
+	if next not in [State.ATTACK, State.RECOVER]:
+		# Given up, or knocked out of it.
+		_blow_left = INF
 	if next == State.TELEGRAPH:
 		_on_telegraph_started()
 	elif next != State.ATTACK:
@@ -333,6 +363,8 @@ func receive_hit(hit: HitInfo) -> bool:
 		return false
 	if state != State.CAUGHT:
 		_push_by(hit.impulse * (1.0 - tuning.weight))
+	if visual:
+		visual.show_hit(hit.impulse, [0.45, 0.8, 1.0][Impact.weigh(hit)])
 	if not is_alive():
 		return true
 	alert()
@@ -359,8 +391,10 @@ func begin_grasp() -> bool:
 func move_grasped(goal: Vector3, delta: float) -> void:
 	if state != State.GRASPED:
 		return
-	velocity = ((goal - get_aim_point()) * 8.0).limit_length(16.0)
-	move_and_collide(velocity * delta)
+	velocity = WaterGrasp.pull(velocity, goal - get_aim_point(), tuning.weight, delta)
+	var hit := move_and_collide(velocity * delta)
+	if hit:
+		velocity = velocity.slide(hit.get_normal())
 
 
 func end_grasp(throw_velocity: Vector3) -> void:

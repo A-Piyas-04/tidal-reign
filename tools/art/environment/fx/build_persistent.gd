@@ -22,6 +22,8 @@ func _initialize() -> void:
 	_flow("surf_fin", "surf_sheet", {"foam_texture": lace, "churn": 0.75, "murk": 0.2, "bend": 0.03})
 	_flow("surf_tail", "surf_sheet", {"foam_texture": lace, "churn": 1.0, "murk": 0.1, "bend": 0.02, "tiling": Vector2(0.8, 0.9), "shear": 0.0, "speed": 2.8, "ripple": 0.14, "opacity": 0.75})
 	_flow("swim_ribbon", "water_flow", {"tiling": Vector2(1, 1.2), "flow": Vector2(0, 2.4), "ripple": 0.05, "tear": 0.65, "side_fade": 0.4, "fade_out": 0.8, "power": 0.25, "churn": 0.35, "opacity": 0.7})
+	_flow("serpent", "serpent", {"foam_texture": lace, "power": 0.42, "churn": 0.55, "bend": 0.07, "murk": 0.5})
+	_flow("serpent_head", "serpent_head", {"foam_texture": lace, "power": 0.3, "churn": 0.45, "bend": 0.06, "murk": 0.6})
 	_shader_material("bolt_tail", "glow_sprite", {"albedo_texture": "streak", "facing_mode": 0, "energy": 1.6, "tint": CYAN})
 	var foam := "res://assets/textures/water/foam.png"
 	_shader_material("vortex_wall", "vortex_wall", {"flow_texture": "flow", "foam_texture": foam}, -3)
@@ -29,11 +31,16 @@ func _initialize() -> void:
 	_shader_material("vortex_sea", "vortex_sea", {"foam_texture": foam}, -6)
 	_shader_material("vortex_rope", "vortex_rope", {"flow_texture": "flow", "foam_texture": foam}, -1)
 	_shader_material("vortex_arm", "vortex_arm", {"flow_texture": "flow", "foam_texture": foam}, -2)
+	var eye := StandardMaterial3D.new()
+	eye.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	eye.albedo_color = Color(3.2, 3.6, 3.4)
+	ResourceSaver.save(eye, MATERIALS + "serpent_eye.tres")
 	_projectile()
 	_blade()
 	_shield()
 	_vortex()
 	_tendril()
+	_serpent()
 	_surf()
 	_swim()
 	_footprints()
@@ -368,6 +375,78 @@ func _tendril() -> void:
 	(effect.drops.process_material as ParticleProcessMaterial).emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	effect.drops.process_material.resource_local_to_scene = true
 	effect.light = glow(CYAN, 0.0, 4.0)
+	finish()
+
+
+## A half-round shape along Z: place(t) gives its half width, its top and its bottom
+## at t from the tip (0) to the root (1).
+func _carve(name: String, long: float, place: Callable) -> Mesh:
+	return surface(name, 28, 30, func(u: float, v: float) -> Vector3:
+		var t := v * v * (3.0 - 2.0 * v)
+		var shape: Vector3 = place.call(t)
+		var angle := u * TAU
+		var up := sin(angle)
+		return Vector3(signf(cos(angle)) * pow(absf(cos(angle)), 0.8) * shape.x, up * (shape.y if up > 0.0 else shape.z), -long * (1.0 - t)))
+
+
+func _serpent() -> void:
+	if not start("leviathan_surge", "surge_effect"):
+		return
+	var effect := holder as SurgeEffect
+	# The shader gives these their shape; only the grid matters.
+	var trunk := surface("serpent_body", 24, 130, func(u: float, v: float) -> Vector3:
+		return Vector3(cos(u * TAU), sin(u * TAU), v * 17.0), 5)
+	effect.body = [piece("Body", trunk, "serpent")]
+	var head := Node3D.new()
+	head.name = "Head"
+	_add(head)
+	effect.head = head
+	var tip := func(t: float) -> float: return sqrt(clampf(t / 0.12, 0.0, 1.0) * (2.0 - clampf(t / 0.12, 0.0, 1.0)))
+	piece("Skull", _carve("serpent_skull", 3.3, func(t: float) -> Vector3:
+		var wide := lerpf(0.42, 0.98, smoothstep(0.1, 0.72, t)) - 0.36 * smoothstep(0.78, 1.0, t)
+		var brow := 0.34 + 0.12 * smoothstep(0.0, 0.1, t) * (1.0 - smoothstep(0.1, 0.24, t)) + 0.52 * smoothstep(0.36, 0.66, t) - 0.12 * smoothstep(0.8, 1.0, t)
+		return Vector3(wide, brow, 0.16 + 0.5 * smoothstep(0.66, 0.95, t)) * float(tip.call(t))), "serpent_head", head)
+	var jaw := Node3D.new()
+	jaw.name = "Jaw"
+	jaw.position = Vector3(0, -0.22, -0.55)
+	head.add_child(jaw)
+	jaw.owner = holder
+	effect.jaw = jaw
+	piece("Lower", _carve("serpent_jaw", 2.35, func(t: float) -> Vector3:
+		return Vector3(lerpf(0.30, 0.74, smoothstep(0.0, 0.8, t)), 0.10, 0.20 + 0.22 * t) * float(tip.call(t))), "serpent_head", jaw)
+	# A crown of swept horns, longest on top, and a frill behind the jaw.
+	var horn := surface("serpent_horn", 10, 22, func(u: float, v: float) -> Vector3:
+		var wide := 0.17 * pow(1.0 - v, 0.8)
+		return Vector3(cos(u * TAU) * wide * 0.7, sin(u * TAU) * wide * 1.5 + v * v * 0.55, v * 2.3))
+	for side: float in [-1.0, 1.0]:
+		for entry: Array in [[Vector3(0.40, 0.72, -0.85), Vector3(0.34, 0.16, 0.0), 1.15], [Vector3(0.72, 0.42, -0.75), Vector3(0.10, 0.42, 0.5), 0.9], [Vector3(0.86, 0.0, -0.6), Vector3(-0.14, 0.62, 1.0), 0.72], [Vector3(0.66, -0.36, -0.6), Vector3(-0.42, 0.5, 1.5), 0.55]]:
+			var spike := piece("Horn", horn, "serpent_head", head)
+			spike.position = (entry[0] as Vector3) * Vector3(side, 1, 1)
+			var lean := entry[1] as Vector3
+			spike.rotation = Vector3(-lean.x, lean.y * side, -lean.z * side)
+			spike.scale = Vector3.ONE * float(entry[2])
+		for i in 3:
+			var fang := piece("Fang", horn, "serpent_head", head)
+			fang.position = Vector3(side * (0.34 + i * 0.12), -0.02, -3.0 + i * 0.5)
+			fang.rotation = Vector3(PI * 0.5, 0, 0)
+			fang.scale = Vector3.ONE * [0.26, 0.17, 0.14][i]
+		var eye := piece("Eye", _ball(0.13, 16), "serpent_eye", head)
+		eye.position = Vector3(side * 0.66, 0.42, -1.72)
+		eye.scale = Vector3(0.7, 0.75, 1.5)
+	# Water torn off by its speed.
+	for entry: Array in [["Bubbles", "bubble", {"amount": 260, "life": 1.5, "ball": 1.3, "speed": Vector2(0.4, 2.4), "spread": 180.0, "gravity": 0.9, "scale": Vector2(0.03, 0.15), "color": Color(0.88, 0.98, 1.0, 0.85), "turbulence": 0.6, "fade": Vector2(0.03, 0.55)}],
+		["Glints", "glow_streak", {"amount": 70, "life": 0.45, "ball": 1.5, "dir": Vector3.BACK, "speed": Vector2(4.0, 11.0), "spread": 16.0, "quad": Vector2(0.035, 0.9), "align": true, "color": Color(0.45, 0.9, 1.0, 0.8), "fade": Vector2(0.1, 0.4)}],
+		["Mist", "mist", {"amount": 46, "life": 1.0, "ball": 1.0, "speed": Vector2(0.3, 1.5), "spread": 180.0, "scale": Vector2(1.0, 2.0), "color": Color(0.8, 0.95, 1.0, 0.16), "grow": Vector2(0.5, 1.6), "fade": Vector2(0.1, 0.5)}]]:
+		var trail := stream(entry[0], entry[1], entry[2])
+		trail.reparent(head)
+		trail.owner = holder
+		trail.position = Vector3(0, 0, -0.6)
+		trail.visibility_aabb = AABB(Vector3(-40, -40, -40), Vector3(80, 80, 80))
+		effect.streams.append(trail)
+	var light := glow(CYAN, 2.5, 15.0)
+	light.reparent(head)
+	light.owner = holder
+	effect.light = light
 	finish()
 
 

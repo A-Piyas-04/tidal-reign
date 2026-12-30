@@ -18,6 +18,8 @@ const DEBRIS := "res://scenes/enemies/boss/falling_debris.tscn"
 const PILLAR_GROUP := &"boss_pillar"
 ## It steers for a point this far ahead on its circle.
 const LOOK_AHEAD := 0.6
+## Turn of the beam in radians per second.
+const BEAM_SWEEP := 0.42
 
 @export var visual: SovereignVisual
 @export var health: HealthComponent
@@ -70,6 +72,9 @@ var _attack_before: State = State.CIRCLE
 var _orbit_side: float = 1.0
 var _aim: Vector3 = Vector3.FORWARD
 var _has_hit: bool = false
+var _before: Vector3 = Vector3.INF
+## Set once the player has been told about the present attack.
+var _is_announced: bool = false
 var _count: int = 0
 var _next: float = 0.0
 var _beam_loop: int = 0
@@ -135,6 +140,7 @@ func take_hit(hit: HitInfo, multiplier: float, on_crown: bool) -> bool:
 	# A phase always ends exactly at its own limit.
 	amount = minf(amount, health.current - _phase_floor(phase))
 	health.apply(HitInfo.create(amount, hit.category, hit.position, Vector3.ZERO, hit.source))
+	visual.flash()
 	if on_crown:
 		Audio.play(&"boss_hurt", self)
 		visual.play_action(&"hurt")
@@ -234,6 +240,7 @@ func _physics_process(delta: float) -> void:
 				_next_phase()
 		State.FREED:
 			_drive(Vector3.UP * 0.4, delta, 1.0)
+	_announce_blow()
 	global_position += velocity * delta
 	_stay_inside()
 	if steering:
@@ -312,6 +319,7 @@ func _approach(delta: float) -> void:
 
 
 func _begin_attack(next: State) -> void:
+	_is_announced = false
 	match next:
 		State.LUNGE_WARN:
 			_start_warning(next, 1.15 / _pace(), &"boss_lunge_warn", &"lunge_warn")
@@ -359,6 +367,57 @@ func _enter(next: State, length: float = 0.0) -> void:
 
 # --- Attacks ---
 
+## Tells the player when to dodge, the same moment ahead as for every other enemy.
+## Orbs and wreckage announce themselves.
+func _announce_blow() -> void:
+	if _is_announced or not is_instance_valid(Game.player):
+		return
+	var left := INF
+	match state:
+		State.LUNGE_WARN:
+			left = _length - _time + _seconds_to_bite()
+		State.LUNGE:
+			left = _seconds_to_bite() if not _has_hit else INF
+		State.TAIL_WARN:
+			if _player_distance() < tail_reach * 1.2:
+				left = _length - _time + 0.1
+		State.BEAM:
+			left = _seconds_to_beam()
+	if left <= Enemy.WARNING:
+		# The beam can come round again.
+		_is_announced = state != State.BEAM
+		Game.player.warn(self, left)
+
+
+## How long the jaws need to reach the player along the present aim. INF if they miss.
+func _seconds_to_bite() -> float:
+	var offset := Game.player.get_aim_point() - visual.get_mouth()
+	var along := offset.dot(_aim)
+	if along < 0.0 or (offset - _aim * along).length() > bite_reach + 1.5:
+		return INF
+	return maxf(along - bite_reach, 0.0) / lunge_speed
+
+
+func _seconds_to_beam() -> float:
+	var mouth := visual.get_mouth()
+	var offset := Game.player.get_aim_point() - mouth
+	var width := beam.radius + 0.35
+	if absf(offset.y - _aim.y * offset.length()) > width + 0.6:
+		return INF
+	var half := width / maxf(offset.length(), 1.0)
+	# The whole head swings, so the beam crosses near water faster than it turns.
+	var sweep := BEAM_SWEEP * (1.0 + global_position.distance_to(mouth) / maxf(offset.length(), 1.0))
+	var angle := _flat(_aim, false).angle_to(_flat(offset, false)) * -_orbit_side
+	var arrives := maxf(angle - half, 0.0) / sweep
+	if angle < -half or arrives > Enemy.WARNING:
+		return INF
+	arrives = beam.next_pulse(arrives)
+	if arrives > (angle + half) / sweep or arrives <= 0.0:
+		return INF
+	var query := PhysicsRayQueryParameters3D.create(mouth, mouth + offset, 1)
+	return arrives if get_world_3d().direct_space_state.intersect_ray(query).is_empty() else INF
+
+
 func _start_lunge() -> void:
 	_has_hit = false
 	Audio.play(&"boss_lunge", self)
@@ -367,6 +426,9 @@ func _start_lunge() -> void:
 
 
 func _lunge(delta: float) -> void:
+	# Wedged between rocks: it gives up instead of pushing on.
+	var is_stuck := _time > 0.25 and global_position.distance_to(_before) < lunge_speed * delta * 0.2
+	_before = global_position
 	velocity = _aim * lunge_speed
 	_face(_aim, delta, 6.0)
 	var mouth := visual.get_mouth()
@@ -387,7 +449,7 @@ func _lunge(delta: float) -> void:
 			_stun(stun_time)
 		else:
 			_enter(State.RECOVER, 1.2)
-	elif _time >= _length or (_is_outside(mouth) and _flat(mouth).dot(_flat(_aim, false)) > 0.0):
+	elif is_stuck or _time >= _length or (_is_outside(mouth) and _flat(mouth).dot(_flat(_aim, false)) > 0.0):
 		_enter(State.RECOVER, 1.4)
 
 
@@ -437,7 +499,8 @@ func _whirl(delta: float) -> void:
 				_hurt_player(whirl_damage, -offset.normalized() * 9.0, 0.2)
 	if _next <= 0.0:
 		_next = 0.75
-		_drop_debris(_point(randf() * TAU, sqrt(randf()) * arena_radius * 0.8, 0.0))
+		for i in 2 if arena_radius > 45.0 else 1:
+			_drop_debris(_point(randf() * TAU, sqrt(randf()) * arena_radius * 0.8, 0.0))
 	if _time >= _length:
 		_loosen_cable()
 		_enter(State.RECOVER, 2.2)
@@ -455,7 +518,7 @@ func _aim_beam(delta: float) -> void:
 	var player_direction := _to_player()
 	if state == State.BEAM:
 		# Sweeps across at a steady rate; height follows slowly.
-		_aim = _aim.rotated(Vector3.UP, 0.42 * _orbit_side * delta)
+		_aim = _aim.rotated(Vector3.UP, BEAM_SWEEP * _orbit_side * delta)
 	_aim.y = move_toward(_aim.y, player_direction.y, 0.18 * delta)
 	_aim = _aim.normalized()
 	_face(_aim, delta, 4.0)

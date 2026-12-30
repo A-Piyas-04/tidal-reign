@@ -28,6 +28,26 @@ static func cards(texture: Texture2D, tint: Color) -> StandardMaterial3D:
 	return m
 
 
+## Black cloth, deep crimson and violet leather, dark steel and bright lines.
+static func _storm(out: Dictionary, weave: Dictionary) -> void:
+	var paint := func(key: String, base: Color, deep: Color, seam: Color, sheen: Color, more: Dictionary = {}) -> void:
+		var values := {"base_color": base, "deep_color": deep, "seam_color": seam, "sheen_color": sheen}.merged(more)
+		for name: String in values:
+			(out[key] as ShaderMaterial).set_shader_parameter(name, values[name])
+	var black := Color(0.052, 0.046, 0.066)
+	var wine := Color(0.235, 0.030, 0.098)
+	paint.call("suit", black, Color(0.03, 0.026, 0.04), Color(0.36, 0.05, 0.17), Color(0.55, 0.25, 0.60), {"base_roughness": 0.55})
+	paint.call("leather", wine, Color(0.13, 0.016, 0.075), wine, Color(0.8, 0.25, 0.5), {"base_roughness": 0.34, "sheen": 0.3})
+	paint.call("leather_arm", black, Color(0.03, 0.026, 0.04), black, Color(0.55, 0.25, 0.60))
+	paint.call("suit_lining", Color(0.04, 0.03, 0.05), Color(0.03, 0.02, 0.04), Color(0.04, 0.03, 0.05), Color(0.3, 0.2, 0.3))
+	out["cape"] = make("suit", {"base_color": Color(0.205, 0.022, 0.100), "deep_color": Color(0.10, 0.012, 0.075), "seam_color": Color(0.205, 0.022, 0.100), "sheen_color": Color(0.75, 0.25, 0.62),
+		"sheen": 0.5, "base_roughness": 0.7, "specular": 0.3, "weave_tiling": 26.0, "weave_strength": 0.7}.merged(weave))
+	(out["silver"] as ShaderMaterial).set_shader_parameter("metal_color", Color(0.30, 0.285, 0.34))
+	for key: String in ["glow", "glow_swirl"]:
+		(out[key] as ShaderMaterial).set_shader_parameter("idle_energy", 1.9)
+		(out[key] as ShaderMaterial).set_shader_parameter("active_energy", 4.0)
+
+
 static func build(id: String, tex: Callable) -> Dictionary:
 	var t := func(name: String) -> Texture2D: return tex.call(name)
 	var out: Dictionary = {}
@@ -36,7 +56,7 @@ static func build(id: String, tex: Callable) -> Dictionary:
 	if id.begins_with("hero"):
 		# Her costumes share one skin.
 		var her := id.begins_with("hero_female")
-		var body := "hero_female" if her else id
+		var body := "hero_female" if her else "hero_male"
 		out["skin_head"] = make("skin", {"albedo_map": t.call(body + "_head_albedo.png"), "normal_map": t.call(body + "_head_normal.png"),
 			"surface_map": t.call(body + "_head_surface.png"), "grain_normal": t.call("skin_grain_normal.png"), "grain_tiling": 12.0, "grain_strength": 0.20 if her else 0.42})
 		out["skin_body"] = make("skin", {"albedo_map": t.call(body + "_body_albedo.png"), "normal_map": t.call(body + "_body_normal.png") if her else null, "grain_strength": 0.24 if her else 0.42, "thinness": 0.0 if her else 1.0, "roughness_scale": 0.66, "grain_normal": t.call("skin_grain_normal.png"), "grain_tiling": 17.0})
@@ -55,6 +75,8 @@ static func build(id: String, tex: Callable) -> Dictionary:
 			"root_color": Color(0.065, 0.065, 0.11), "tip_color": Color(0.092, 0.092, 0.152), "shine_color": Color(0.60, 0.61, 0.76), "under_color": Color(0.33, 0.34, 0.50)}
 		out["hair"] = make("hair", hair)
 		out["hair_cap"] = make("hair", hair.merged({"solid": 1.0}))
+		if id == "hero_male_storm":
+			_storm(out, weave)
 		out["eyes"] = make("eye", {"albedo_map": t.call("eye_albedo.png")})
 		out["eyelashes"] = cards(t.call(body + "_eyelashes.png"), Color(0.1, 0.1, 0.12))
 	else:

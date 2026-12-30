@@ -66,6 +66,9 @@ func _make_materials() -> void:
 	_shader_material("ribbon_wide", "water_arc", {"flow_texture": "flow", "foam_texture": foam, "power": 0.7, "churn": 0.8, "tail": 0.9, "bend": 0.05})
 	_shader_material("ribbon_wake", "water_arc", {"flow_texture": "flow", "foam_texture": foam, "power": 0.35, "churn": 1.0, "tail": 0.7, "bend": 0.05, "taper": 0.3})
 	_shader_material("sheet_low", "water_sheet", {"flow_texture": "flow", "foam_texture": "res://assets/textures/water/foam.png", "radius_start": 0.5, "radius_end": 2.6, "height": 1.35, "flare": 0.7, "churn": 0.8, "power": 0.25})
+	var sea_foam := "res://assets/textures/water/foam.png"
+	_shader_material("sheet_tower", "water_sheet", {"flow_texture": "flow", "foam_texture": sea_foam, "radius_start": 0.7, "radius_end": 1.7, "height": 9.5, "flare": 0.45, "churn": 0.75, "twist": 1.8, "power": 0.25})
+	_shader_material("sheet_wide", "water_sheet", {"flow_texture": "flow", "foam_texture": sea_foam, "radius_start": 0.9, "radius_end": 4.8, "height": 3.2, "flare": 0.7, "churn": 0.8, "power": 0.2})
 	_shader_material("sheet_wave", "water_sheet", {"flow_texture": "flow", "foam_texture": "res://assets/textures/water/foam.png", "radius_start": 0.7, "radius_end": 4.7, "height": 1.5, "flare": 0.35, "churn": 0.8, "power": 0.9, "flow_speed": 2.0})
 	_shader_material("sheet_open", "water_sheet", {"flow_texture": "flow", "foam_texture": "res://assets/textures/water/foam.png", "radius_start": 3.4, "radius_end": 1.3, "height": 2.6, "flare": 0.5, "twist": 3.0, "churn": 0.7, "power": 0.8, "flow_speed": 2.0})
 	_shader_material("burst_raise", "water_burst", {"flow_texture": "flow", "foam_texture": foam, "radius_start": 0.35, "radius_end": 1.55, "power": 0.9, "churn": 0.7})
@@ -560,14 +563,104 @@ func _make_all() -> void:
 		sprites("Core", "glow_dot", {"amount": 1, "life": 0.36, "scale": Vector2(0.5, 0.5), "color": Color(0.45, 0.9, 1.0, 0.5), "fade": Vector2(0.6, 0.8), "vary": 0.0, "grow": Vector2(0.2, 1.1)})
 		flash(CYAN, 1.8, 2.5, 0.35, Vector3.ZERO)
 		finish()
-	if begin("dodge_water", 1.0):
-		# Up is the way the water flies: away from the dodge.
-		coil("Coil", "ribbon_wake", 2, Vector3(0.34, 1.9, 0.34), 0.5, 0.8)
-		fan("Fan", "fan_dodge", 0.55, 0.2)
-		spray("burst", 3, Vector2(0.9, 1.4), 0.4, {"speed": Vector2(1.5, 3.0), "spread": 20.0, "color": Color(0.95, 1.05, 1.1, 0.7)})
-		drops(46, Vector2(2.0, 5.5), 26.0, Vector2(0.015, 0.04), 0.7, {"ball": 0.25, "material": "spray_drop", "color": Color(1.0, 1.05, 1.1), "quad": Vector2(0.8, 2.4)})
-		mist(5, Vector2(1.0, 2.6), Vector2(0.4, 0.8), 0.6, 0.26, {"spread": 22.0})
-		fizz(50, Vector2(1.5, 5.0), {"spread": 25.0})
+	if begin("dodge_water", 0.8):
+		# Up is up. Water kicked off the ground by the feet: low, so the hero stays in view.
+		sprites("Crowns", "liquid_crown", {"amount": 3, "life": 0.4, "scale": Vector2(0.35, 0.6), "lift": 0.4, "ring": 0.35, "color": Color(1, 1, 1, 0.8), "fade": Vector2(0.0, 0.7)})
+		drops(34, Vector2(1.0, 2.4), 62.0, Vector2(0.012, 0.03), 0.45, {"ring": 0.3, "material": "spray_drop", "color": Color(1.0, 1.05, 1.1), "quad": Vector2(0.8, 2.0)})
+		mist(4, Vector2(0.3, 0.8), Vector2(0.25, 0.45), 0.45, 0.16, {"ring": 0.3, "spread": 80.0})
+		ring("Ripple", "foam_ring", 0.95, 0.7, 0.0, 0.03)
+		fizz(26, Vector2(0.4, 1.4), {"life": 0.7})
+		finish()
+	if begin("dodge_streaks", 0.5):
+		# Up points back along the dash. Thin lines of water past both sides, none in the middle.
+		sprites("Streaks", "spray_drop", {"amount": 22, "life": 0.3, "ring": 0.62, "speed": Vector2(1.2, 3.2), "spread": 4.0, "scale": Vector2(0.03, 0.055), "quad": Vector2(0.5, 5.5), "align": true, "color": Color(0.9, 1.05, 1.12, 0.6), "fade": Vector2(0.1, 0.4), "explosive": 0.6, "medium": "air"})
+		sprites("Bubbles", "bubble", {"amount": 44, "life": 0.7, "ring": 0.6, "speed": Vector2(0.6, 2.2), "spread": 14.0, "damping": 2.0, "gravity": 0.6, "scale": Vector2(0.012, 0.04), "color": Color(0.88, 0.98, 1.0, 0.7), "fade": Vector2(0.05, 0.5), "medium": "water"})
+		sprites("Lines", "glow_streak", {"amount": 10, "life": 0.22, "ring": 0.66, "speed": Vector2(2.0, 4.0), "spread": 3.0, "quad": Vector2(0.012, 0.6), "align": true, "color": Color(0.4, 0.88, 1.0, 0.5), "fade": Vector2(0.1, 0.4)})
+		finish()
+	if begin("hit_spray", 0.8):
+		# Up is the way the blow travels: water bursts out behind whoever took it.
+		spray("burst", 1, Vector2(1.0, 1.3), 0.36, {"power": true})
+		drops(30, Vector2(3.0, 7.5), 34.0, Vector2(0.014, 0.036), 0.55, {"ball": 0.15, "material": "liquid_drop_power"})
+		sprites("Sparks", "glow_streak", {"amount": 9, "life": 0.16, "speed": Vector2(5.0, 9.0), "spread": 42.0, "damping": 14.0, "quad": Vector2(0.022, 0.34), "align": true, "color": Color(0.75, 0.96, 1.0), "fade": Vector2(0.0, 0.3)})
+		sprites("Pop", "glow_dot", {"amount": 1, "life": 0.09, "scale": Vector2(0.9, 0.9), "color": Color(0.85, 0.98, 1.0, 0.7), "fade": Vector2(0.0, 0.2), "vary": 0.0})
+		fizz(28, Vector2(1.5, 5.0), {"life": 0.7, "spread": 45.0})
+		finish()
+	if begin("hit_burst", 1.2):
+		bubble("Burst", "burst_small", 0.3)
+		shock("Shock", "shock_strong", 1.7, 0.28)
+		spray("burst", 3, Vector2(1.7, 2.5), 0.5, {"power": true, "ball": 0.2})
+		drops(80, Vector2(4.0, 11.0), 42.0, Vector2(0.018, 0.05), 0.8, {"ball": 0.25, "material": "liquid_drop_power"})
+		sprites("Sparks", "glow_streak", {"amount": 24, "life": 0.22, "speed": Vector2(8.0, 15.0), "spread": 70.0, "damping": 15.0, "quad": Vector2(0.035, 0.6), "align": true, "color": Color(0.75, 0.96, 1.0), "fade": Vector2(0.0, 0.3)})
+		mist(6, Vector2(1.5, 4.0), Vector2(0.6, 1.1), 0.6, 0.26, {"spread": 40.0})
+		sprites("Pop", "glow_dot", {"amount": 1, "life": 0.12, "scale": Vector2(1.9, 1.9), "color": Color(0.8, 0.97, 1.0, 0.75), "fade": Vector2(0.0, 0.2), "vary": 0.0})
+		fizz(70, Vector2(2.0, 8.0), {"life": 0.9, "spread": 60.0})
+		flash(CYAN, 5.0, 5.5, 0.2, Vector3.ZERO)
+		finish()
+	if begin("super_charge", 1.5):
+		# Spawned at the middle of the body: the sea winds itself in.
+		coil("Coil", "ribbon", 4, Vector3(1.5, 2.5, 1.5), 1.0, 1.6)
+		for part: Node3D in holder.get_children():
+			part.position.y = -1.2
+		sprites("Pulled", "glow_streak", {"amount": 90, "life": 0.55, "ring": 4.2, "ring_height": 3.2, "speed": Vector2(0.1, 0.4), "radial": Vector2(-8.5, -5.5), "quad": Vector2(0.03, 0.75), "align": true, "color": Color(0.35, 0.88, 1.0, 0.85), "fade": Vector2(0.2, 0.7), "explosive": 0.15})
+		sprites("Bubbles", "bubble", {"amount": 170, "life": 0.85, "ring": 3.0, "ring_height": 2.6, "speed": Vector2(0.1, 0.6), "radial": Vector2(-3.6, -2.0), "orbit": 9.0, "scale": Vector2(0.02, 0.09), "color": Color(0.88, 0.98, 1.0, 0.85), "fade": Vector2(0.1, 0.7), "explosive": 0.2})
+		sprites("Core", "glow_dot", {"amount": 1, "life": 1.0, "scale": Vector2(2.4, 2.4), "color": Color(0.35, 0.88, 1.0, 0.32), "fade": Vector2(0.75, 0.85), "vary": 0.0, "grow": Vector2(0.15, 1.2)})
+		flash(CYAN, 3.5, 6.0, 1.1, Vector3.ZERO)
+		finish()
+	if begin("super_launch", 2.2):
+		# Under water, at the feet: the push that throws the hero up.
+		bubble("Burst", "burst_vortex", 0.55)
+		shock("Shock", "shock_strong", 5.0, 0.5)
+		sprites("Bubbles", "bubble", {"amount": 260, "life": 1.7, "dir": Vector3.DOWN, "speed": Vector2(2.0, 11.0), "spread": 62.0, "damping": 6.0, "gravity": 2.4, "scale": Vector2(0.03, 0.17), "ball": 0.6, "color": Color(0.88, 0.98, 1.0, 0.85), "turbulence": 0.7, "fade": Vector2(0.0, 0.6)})
+		sprites("Rush", "glow_streak", {"amount": 50, "life": 0.4, "speed": Vector2(9.0, 20.0), "spread": 14.0, "damping": 10.0, "ball": 0.7, "quad": Vector2(0.05, 1.5), "align": true, "color": CYAN, "fade": Vector2(0.0, 0.4)})
+		mist(14, Vector2(1.0, 4.0), Vector2(1.2, 2.2), 1.0, 0.26, {"spread": 180.0, "gravity": 0.8})
+		flash(CYAN, 9.0, 11.0, 0.45, Vector3.ZERO)
+		finish()
+	if begin("super_breach", 4.2):
+		# On the surface: the sea stands up in a tower and rolls away in rings.
+		sheet("Tower", "sheet_tower", 1.7, 0.2)
+		sheet("Tower2", "sheet_tower", 1.45, 0.63, 0.16)
+		sheet("Crown", "sheet_wide", 1.25, 0.4, 0.05)
+		for part: MeshInstance3D in holder.get_children():
+			part.custom_aabb = AABB(Vector3(-8, -1, -8), Vector3(16, 16, 16))
+		spray("column", 5, Vector2(6.0, 8.5), 2.1, {"quad": Vector2(1.0, 1.9), "lift": 0.75, "color": Color(0.95, 1.05, 1.1, 0.85)})
+		spray("column", 4, Vector2(3.6, 5.2), 1.7, {"name": "SprayColumnInner", "power": true, "far": true, "quad": Vector2(1.0, 2.4), "lift": 0.95, "ring": 0.7})
+		spray("crown", 14, Vector2(4.0, 6.4), 1.6, {"ring": 2.4, "color": Color(0.95, 1.05, 1.1, 0.8)})
+		drops(420, Vector2(7.0, 21.0), 17.0, Vector2(0.035, 0.10), 2.8, {"ring": 0.9, "material": "spray_drop", "color": Color(1.0, 1.05, 1.1), "quad": Vector2(0.8, 2.6)})
+		drops(200, Vector2(5.0, 11.0), 52.0, Vector2(0.03, 0.08), 1.9, {"name": "DropsWide", "ring": 1.6, "material": "spray_drop", "color": Color(1.0, 1.05, 1.1), "quad": Vector2(0.8, 2.6)})
+		mist(26, Vector2(3.0, 11.0), Vector2(1.8, 3.6), 2.3, 0.34, {"spread": 26.0, "ring": 0.8})
+		mist(16, Vector2(2.0, 5.0), Vector2(1.6, 2.8), 1.8, 0.26, {"name": "MistLow", "ring": 2.6, "radial": Vector2(2.0, 5.0)})
+		ring("Foam", "foam_ring", 9.0, 3.6)
+		ring("Foam2", "foam_ring", 6.0, 3.0, 0.35)
+		ring("Foam3", "foam_ring", 3.4, 2.4, 0.8)
+		ring("Pressure", "power_ring", 8.0, 0.7)
+		flash(CYAN, 8.0, 16.0, 0.7, Vector3(0, 1.5, 0))
+		for part in holder.get_children():
+			if part is GPUParticles3D:
+				(part as GPUParticles3D).visibility_aabb = AABB(Vector3(-12, -3, -12), Vector3(24, 30, 24))
+		finish()
+	if begin("super_shed", 1.6):
+		# Water that falls off the hero on the way up. Up is up.
+		drops(60, Vector2(0.4, 2.0), 180.0, Vector2(0.02, 0.055), 1.3, {"ball": 0.4, "material": "spray_drop", "color": Color(1.0, 1.05, 1.1), "quad": Vector2(0.8, 2.8)})
+		mist(5, Vector2(0.2, 0.8), Vector2(0.6, 1.1), 0.9, 0.2, {"spread": 180.0, "ball": 0.3})
+		sprites("Glints", "glow_dot", {"amount": 14, "life": 0.8, "speed": Vector2(0.3, 1.4), "spread": 180.0, "gravity": -4.0, "scale": Vector2(0.02, 0.055), "ball": 0.4, "color": Color(0.5, 0.92, 1.0, 0.8)})
+		finish()
+	if begin("surge_gather", 1.3):
+		# Before the hero: the sea is drawn together into a head.
+		coil("Coil", "ribbon", 3, Vector3(1.3, 2.4, 1.3), 0.7, 1.4)
+		sprites("Pulled", "glow_streak", {"amount": 70, "life": 0.5, "ball": 4.0, "speed": Vector2(0.05, 0.2), "radial": Vector2(-8.0, -5.0), "quad": Vector2(0.035, 0.9), "align": true, "color": Color(0.35, 0.88, 1.0, 0.85), "fade": Vector2(0.2, 0.7), "explosive": 0.3, "at": Vector3(0, 1.0, 0)})
+		drops(90, Vector2(2.0, 6.0), 20.0, Vector2(0.02, 0.05), 0.9, {"ring": 1.5, "orbit": 12.0, "material": "spray_drop", "color": Color(0.95, 1.1, 1.15), "quad": Vector2(0.8, 2.6)})
+		fizz(90, Vector2(0.4, 2.0), {"ball": 2.6, "radial": Vector2(-3.5, -1.5)})
+		flash(CYAN, 5.0, 8.0, 0.8, Vector3(0, 1.2, 0))
+		finish()
+	if begin("surge_break", 2.4):
+		# Where the serpent ends: it falls apart into a wave.
+		bubble("Burst", "burst_wave", 0.6)
+		shock("Shock", "shock_strong", 6.0, 0.5)
+		spray("burst", 9, Vector2(3.0, 5.0), 0.8, {"power": true, "far": true, "ball": 1.4, "radial": Vector2(2.0, 5.0)})
+		drops(260, Vector2(5.0, 13.0), 180.0, Vector2(0.03, 0.08), 1.5, {"ball": 1.0, "material": "spray_drop", "color": Color(0.95, 1.1, 1.15), "quad": Vector2(0.8, 2.6)})
+		mist(16, Vector2(2.0, 5.0), Vector2(1.4, 2.6), 1.3, 0.3, {"spread": 180.0, "ball": 1.0})
+		fizz(200, Vector2(3.0, 11.0), {"ball": 1.2, "life": 1.7})
+		flash(CYAN, 10.0, 14.0, 0.5, Vector3.ZERO)
 		finish()
 	if begin("surf_carve", 1.3):
 		# Up is the way the water flies: outwards and up from the turn.

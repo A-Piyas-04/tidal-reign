@@ -16,6 +16,9 @@ const HEAD_LIMIT := Vector2(68.0, 40.0)
 const CHEST_LIMIT := Vector2(45.0, 48.0)
 ## Share of a look that the chest joins in with.
 const CHEST_SHARE := 0.45
+## Speed a full blow gives the back, in radians per second, and the spring that catches it.
+const JOLT := 20.0
+const JOLT_SPRING := 9.0
 const ACTIONS: Dictionary[StringName, Array] = {
 	# clip, speed, fade in, fade out, whole body
 	&"alert": [&"rifle_alert", 1.0, 0.08, 0.15, false],
@@ -60,6 +63,12 @@ var _aim_pace: float = 6.0
 var _bearing: Vector2 = Vector2.ZERO
 var _aim_amount: float = 0.0
 var _posed_yaw: float = 0.0
+## 1 as a blow lands, back to 0 as he recovers. Meanwhile he does not hold his aim.
+var _knock: float = 0.0
+var _knock_time: float = 0.4
+## How the blow bends his back, as yaw and pitch, on a spring.
+var _jolt: Vector2 = Vector2.ZERO
+var _jolt_speed: Vector2 = Vector2.ZERO
 var _flash: float = 0.0
 var _telegraph: float = 0.0
 var _dead: bool = false
@@ -184,8 +193,20 @@ func play_action(id: StringName) -> void:
 		_:
 			if id == &"hit" or id == &"stagger":
 				_flash = 1.0
+				_knock = 1.0
+				_knock_time = 0.75 if id == &"stagger" else 0.4
 			if ACTIONS.has(id):
 				_play(ACTIONS[id])
+
+
+func _flash_body() -> void:
+	_flash = 1.0
+
+
+func show_hit(push: Vector3, strength: float) -> void:
+	super(push, strength)
+	var way := _to_skeleton(push).normalized()
+	_jolt_speed += Vector2(-way.x, way.z) * JOLT * strength
 
 
 func set_telegraph(amount: float) -> void:
@@ -208,8 +229,19 @@ func _pose_upper_body(delta: float) -> void:
 		return
 	_gaze.x = clampf(_gaze.x - turned, -PI, PI)
 	_bearing.x -= turned
+	_knock = maxf(_knock - delta / _knock_time, 0.0)
 	_pose_chest(delta)
 	_pose_head(delta)
+	_bend_back(delta)
+
+
+## The blow travels through his back and springs out again.
+func _bend_back(delta: float) -> void:
+	delta = minf(delta, 0.05)
+	_jolt_speed += -_jolt * JOLT_SPRING * JOLT_SPRING * delta
+	_jolt_speed *= exp(-JOLT_SPRING * 0.8 * delta)
+	_jolt = (_jolt + _jolt_speed * delta).limit_length(deg_to_rad(45.0))
+	_twist(SPINE.map(func(bone: StringName) -> int: return _skeleton.find_bone(bone)), 0.0, _jolt)
 
 
 func _pose_chest(delta: float) -> void:
@@ -230,7 +262,7 @@ func _pose_chest(delta: float) -> void:
 		var ease := 1.0 - exp(-_aim_pace * delta)
 		var step := Vector2(angle_difference(_bearing.x, wanted.x), wanted.y - _bearing.y) * ease
 		_bearing += step.limit_length(4.0 * delta)
-	var weight := smoothstep(0.0, 1.0, _aim_amount)
+	var weight := smoothstep(0.0, 1.0, _aim_amount) * (1.0 - smoothstep(0.0, 0.5, _knock))
 	var aim := Vector2(angle_difference(held.x, _bearing.x), _bearing.y - held.y)
 	var twist := _chest.lerp(_within(aim, CHEST_LIMIT), weight)
 	_twist(SPINE.map(func(bone: StringName) -> int: return _skeleton.find_bone(bone)), held.x, twist)
@@ -248,7 +280,7 @@ func _pose_head(delta: float) -> void:
 		wanted.y = clampf(wanted.y, -deg_to_rad(HEAD_LIMIT.y), deg_to_rad(HEAD_LIMIT.y))
 		var step := (wanted - _gaze) * (1.0 - exp(-_look_pace * delta))
 		_gaze += step.limit_length(8.0 * delta)
-	var turn := Vector2(angle_difference(facing.x, _gaze.x), _gaze.y - facing.y) * smoothstep(0.0, 1.0, _gaze_amount)
+	var turn := Vector2(angle_difference(facing.x, _gaze.x), _gaze.y - facing.y) * smoothstep(0.0, 1.0, _gaze_amount) * (1.0 - smoothstep(0.0, 0.6, _knock))
 	_twist([_neck, _head], facing.x, turn)
 
 

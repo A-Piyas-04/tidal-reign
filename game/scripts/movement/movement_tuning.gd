@@ -75,7 +75,6 @@ extends Resource
 @export var surf_minimum_speed: float = 6.0
 ## Radians per second that the path can bend.
 @export var surf_steering: float = 2.6
-@export var surf_cost: float = 9.0
 ## Speed gained down a wave and lost up it, in m/s for a slope of 1.
 @export var surf_slope_speed: float = 24.0
 ## Running into water deeper than this starts surfing.
@@ -91,11 +90,11 @@ extends Resource
 @export var crest_wait: float = 2.0
 ## Sideways speed of a dodge while surfing.
 @export var surf_cut_speed: float = 15.0
-@export var launch_cost: float = 14.0
 
 @export_group("Dash")
-@export var ground_dash_speed: float = 11.0
-@export var ground_dash_time: float = 0.42
+## Average over the dash: it starts faster and flows into the speed that follows.
+@export var ground_dash_speed: float = 9.5
+@export var ground_dash_time: float = 0.44
 ## Upward speed of a dodge that starts in the air, or on the water surface.
 @export var air_dash_hop: float = 2.5
 @export var surface_dash_hop: float = 7.0
@@ -122,3 +121,26 @@ extends Resource
 @export var underwater_drag: float = 2.5
 @export var underwater_turn_speed: float = 9.0
 @export var underwater_sprint_cost: float = 20.0
+
+@export_group("Super Jump")
+## Feet at least this deep: too deep to surf from.
+@export var super_jump_depth: float = 3.0
+## Seconds sprint must be held, without a direction, to gather the water.
+@export var super_jump_charge: float = 0.8
+@export var super_jump_cost: float = 35.0
+## Speed up through the water, and on leaving it.
+@export var super_jump_rise: float = 30.0
+@export var super_jump_velocity: float = 27.0
+## Highest clear space above the surface the jump needs.
+@export var super_jump_clearance: float = 22.0
+## Sideways speed that steering can reach during the flight.
+@export var super_jump_drift: float = 11.0
+## Seconds before a press on sprint counts as charging.
+@export var super_jump_delay: float = 0.12
+## How hard letting go of the direction brakes on the way down, in m/s per second.
+@export var super_jump_brake: float = 16.0
+## Speed over the ground of a leap that began in a direction. With the climb and the
+## fall this makes the curve that carries the player onto a ship or a shore.
+@export var super_jump_run: float = 11.5
+## Share of the charge needed when the player already swims fast.
+@export_range(0.1, 1.0) var super_jump_run_charge: float = 0.55

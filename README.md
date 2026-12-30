@@ -25,22 +25,35 @@ Progress is saved at every checkpoint. Choose **Continue** in the main menu to g
 | Hydro Shield | Q | LB |
 | Vortex around you; again to end it early | 1 | Y |
 | Water Grasp | 2 | D-pad up |
+| Leviathan Surge, found at the shrine before the last fight | 3 | D-pad right |
+| Super jump from deep water | Hold Shift; or Shift and a direction, then Space | Hold L3; or L3 and a direction, then A |
 | Interact | E | X |
 | Pause | Esc | Start |
 
 **On the water:** press Jump as a wave throws you up to leap much higher, hold Dive in the air to plunge, and swim up
-fast to come out surfing. The vortex needs water under you, at any depth or height, and does not work on dry land.
+fast to come out surfing. Surfing costs no stamina. The vortex needs water under you, at any depth or height, and does
+not work on dry land.
+
+**Super jump:** at least 3 m under water, hold Shift without a direction to be thrown straight up. To land somewhere,
+swim fast towards it and press Space, or swim fast up towards the surface: you leave the water in one long curve, about
+45 m far. Let go of the direction on the way down to drop onto a deck or a rock. It needs open sky and some stamina.
+
+**In a fight:** a ring closes around an enemy just before its attack lands, and an arrow beside you shows where it comes
+from. Dodge as the ring closes to slow time for a moment and get stamina back.
 
 Choose **Controls** in the main or pause menu to change any key or button. If it is already in use, the two actions
 swap. Difficulty is under **Settings > Gameplay**, picture
 quality under **Settings > Display**: choose Low if the game does not run smoothly. **Adaptive resolution** there lowers
 the resolution by itself while a scene is too heavy for the graphics card, and raises it again afterwards.
 
-## Change her costume
+## Change costume
 
 The heroine has two costumes: **Wave Guardian**, which covers the waist, and **Riptide**, which leaves it open. Choose
 one with the costume button above her name when you pick your hero, or at any time in the pause menu. Your saved game
 remembers it.
+
+The hero has two as well: **Tide Guard**, the navy suit, and **Stormbreaker**, black and crimson with a wing-shaped
+shoulder guard, a split cape and heavy armour.
 
 ## Rename a character or a costume
 

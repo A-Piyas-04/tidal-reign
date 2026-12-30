@@ -14,6 +14,7 @@ func sections() -> Dictionary[String, Callable]:
 		"phase1": _fight.bind(1),
 		"phase2": _fight.bind(2),
 		"phase3": _fight.bind(3),
+		"signal": _signal,
 		"pillar": _pillar,
 		"cable": _cable,
 		"finish": _finish,
@@ -29,7 +30,7 @@ func _spawn_deep() -> void:
 func _start(phase: int) -> void:
 	boss = level.get_node("Boss")
 	Game.player = player
-	for id: StringName in [&"hydro_shot", &"tidal_blade", &"hydro_shield", &"vortex", &"water_grasp"]:
+	for id: StringName in [&"hydro_shot", &"tidal_blade", &"hydro_shield", &"vortex", &"water_grasp", &"leviathan_surge"]:
 		Game.unlock(id)
 	await _place(Vector3(0, -42, 10), 0.0, 10)
 	boss.begin(phase)
@@ -68,6 +69,51 @@ func _fight(phase: int) -> void:
 	_check("every warning lasts at least 0.7 s", shortest >= 0.7, "shortest %.2f s" % shortest)
 	_check("threatens a passive player", damage > 60.0, "%.0f damage in 70 s" % damage)
 	_check("stays in the arena", furthest <= boss.arena_radius + 0.1, "%.1f m" % furthest)
+
+
+## Every kind of blow is announced, and early enough to answer.
+func _signal() -> void:
+	_section("Dodge signal")
+	for kind: Array in [["the lunge", Sovereign.State.LUNGE_WARN, 1, 19.0], ["the tail", Sovereign.State.TAIL_WARN, 1, 7.0], ["the orbs", Sovereign.State.ORBS_WARN, 1, 24.0], ["the beam", Sovereign.State.BEAM_WARN, 3, 20.0]]:
+		await _start(kind[2])
+		boss._start_circling(999.0)
+		# Out through the gap between two pillars.
+		var way := Vector3(sin(PI / 6.0), 0, cos(PI / 6.0))
+		boss.global_position = Vector3(0, -42, 0) - way * 3.0
+		boss.velocity = Vector3.ZERO
+		boss.look_at(boss.global_position + way)
+		boss._last_yaw = boss.global_rotation.y
+		boss._spin = 0.0
+		var stand: Vector3 = boss.global_position + way * float(kind[3]) + Vector3.DOWN * 0.9
+		player.teleport(stand)
+		await _ticks(2)
+		player.health.reset()
+		var warned: Array[int] = []
+		var struck: Array[int] = []
+		var on_warning := func(_who: Node3D, _seconds: float) -> void: warned.append(Engine.get_physics_frames())
+		var on_hurt := func(_hit: HitInfo) -> void: struck.append(Engine.get_physics_frames())
+		player.threatened.connect(on_warning)
+		player.hurt.connect(on_hurt)
+		boss._begin_attack(kind[1])
+		for i in 480:
+			await _ticks(1)
+			player.velocity = Vector3.ZERO
+			if not struck.is_empty():
+				break
+		var early := warned.filter(func(tick: int) -> bool: return struck.is_empty() or tick < struck[0])
+		# Several orbs warn one after the other: any of the warnings may belong to the blow.
+		var ahead := -1.0
+		for tick: int in early if not struck.is_empty() else []:
+			var before := (struck[0] - tick) / 60.0
+			ahead = before if ahead < 0.28 or before < 0.7 and before > ahead else ahead
+		_check("%s is announced in time to dodge" % kind[0], ahead > 0.28 and ahead < 0.7, "%.2f s before it struck, %d warnings" % [ahead, warned.size()])
+		player.threatened.disconnect(on_warning)
+		player.hurt.disconnect(on_hurt)
+		boss._stop_beam()
+		for orb in get_tree().get_nodes_in_group(&"targets"):
+			if orb is ResonanceOrb:
+				orb.queue_free()
+		await _ticks(60)
 
 
 func _pillar() -> void:

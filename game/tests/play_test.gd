@@ -118,6 +118,7 @@ func _physics_process(_delta: float) -> void:
 		if _camera_in_solid == 1:
 			var head: Vector3 = rig._head
 			var sight := player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(head, query.position, 1))
+			print("  note  camera in ", player.get_world_3d().direct_space_state.intersect_point(query, 1)[0]["collider"])
 			print("  note  camera in solid at %.2v, focus %.2v, head %.2v, reach %.2f, %s in sight of the head, %s" % [
 				query.position, rig._focus, head, rig._reach, "not" if sight else "still", player.get_state_name() if player.has_method(&"get_state_name") else ""])
 

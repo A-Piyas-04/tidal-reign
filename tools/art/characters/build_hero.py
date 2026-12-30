@@ -1,8 +1,9 @@
 """Step 2: dress a hero and write the build data for the texture, occlusion and export steps.
 
-    python build_hero.py <work_dir> hero_female|hero_female_tide|hero_male
+    python build_hero.py <work_dir> hero_female|hero_female_tide|hero_male|hero_male_storm
 
-Hero holds the steps every hero shares and his costume; heroine.py holds hers.
+Hero holds the steps every hero shares and his costume; heroine.py holds hers and
+storm.py his second one.
 """
 import sys, os, pickle
 import numpy as np
@@ -599,13 +600,15 @@ def _grid_at(G, th, deg, k):
 
 
 # Shape error allowed per material, in metres.
-SLIM = dict(suit=0.0005, leather=0.0004, leather_arm=0.0004, silver=0.0005, skin_body=0.0004, suit_lining=0.0004, sole=0.0005, hair_cap=0.0006)
+SLIM = dict(suit=0.0005, leather=0.0004, leather_arm=0.0004, silver=0.0005, skin_body=0.0004, suit_lining=0.0004, sole=0.0005, hair_cap=0.0006, cape=0.0006)
 
 if __name__ == "__main__":
     from slim import slim
     work, name = sys.argv[1:3]
     if name.startswith("hero_female"):
         from heroine import Heroine as Hero
+    elif name == "hero_male_storm":
+        from storm import Storm as Hero
     h = Hero(work, name); b = h.b
     soft = [p for p in h.parts if not p.get("gear")] if h.female else h.parts; stiff = [p for p in h.parts if p.get("gear")] if h.female else []
     surfaces = merge(soft) + [dict(s, gear=True) for s in merge(stiff)]; full = surfaces; surfaces = []

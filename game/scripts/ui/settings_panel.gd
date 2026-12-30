@@ -13,13 +13,13 @@ const ACTION_GROUPS: Dictionary[String, Dictionary] = {
 	},
 	"Fighting": {
 		&"attack": "Attack / fire", &"aim": "Aim", &"shield": "Hydro Shield", &"ability_vortex": "Vortex",
-		&"ability_grasp": "Water Grasp",
+		&"ability_grasp": "Water Grasp", &"ability_surge": "Leviathan Surge",
 	},
 	"Other": {&"interact": "Interact"},
 }
 ## Actions that work with a single press. The others are held down, which a
 ## mouse wheel cannot do.
-const PRESSED_ONCE: Array[StringName] = [&"dash", &"attack", &"interact", &"ability_vortex"]
+const PRESSED_ONCE: Array[StringName] = [&"dash", &"attack", &"interact", &"ability_vortex", &"ability_surge"]
 const CONTROLS_TAB := 3
 
 var _tabs: TabContainer
@@ -142,6 +142,7 @@ func _build_pages() -> void:
 	_toggle(play, "Invert vertical look", &"invert_y")
 	_slider(play, "Camera shake", &"camera_shake", 0.0, 1.0)
 	_toggle(play, "Impact freeze", &"hit_stop")
+	_toggle(play, "Controller vibration", &"vibration")
 	_toggle(play, "Large subtitles", &"subtitles_large")
 	var display := _page("Display")
 	_toggle(display, "Fullscreen", &"fullscreen")

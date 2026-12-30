@@ -14,7 +14,7 @@ class FlowChecks:
 
 	const LEVELS: Array[StringName] = [&"island", &"facility", &"ship", &"abyss"]
 	const DIRECTIONS: Array[StringName] = [&"move_forward", &"move_back", &"move_left", &"move_right"]
-	const LEARNED: Array[StringName] = [&"hydro_shot", &"tidal_blade", &"hydro_shield", &"vortex", &"water_grasp"]
+	const LEARNED: Array[StringName] = [&"hydro_shot", &"tidal_blade", &"hydro_shield", &"vortex", &"water_grasp", &"leviathan_surge"]
 
 	var _failures: int = 0
 
@@ -133,6 +133,18 @@ class FlowChecks:
 		_report(Game.continue_game(), "a save from before there were costumes loads")
 		await _wait_for_level()
 		_report(_outfit().ends_with("hero_female_visual.tscn"), "and wears the first costume")
+		var other := &"protagonist_male"
+		Game.quit_to_menu()
+		await _ticks(20)
+		_report(Game.profile(other).costumes.size() == 2, "the other hero has two costumes too")
+		Game.wear(other, &"stormbreaker")
+		Game.new_game(other)
+		await _wait_for_level()
+		Game.reach_checkpoint(&"reef")
+		_report(_outfit().ends_with("hero_male_storm_visual.tscn") and SaveSystem.load_progress().get("costume") == "stormbreaker", "his second costume is worn in the level and saved")
+		Game.wear(other, &"guardian")
+		await _ticks(5)
+		_report(_outfit().ends_with("hero_male_visual.tscn"), "and changes back to the first")
 
 
 	func _outfit() -> String:

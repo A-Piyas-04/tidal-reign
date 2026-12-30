@@ -317,7 +317,111 @@ def ability_unlock():
     return [dsp.fade(dsp.reverb(layer((even(cut("unlock_swell", 1, stereo=True)), -8, 0), (even(rise), -3, 0), (even(motif), 0, 0)), HALL, 0.3), 0, 1.0)]
 
 
+# Impacts. Layered over the sound of the weapon, one for each weight of a blow.
+def slap(n, most=0.45):
+    """A palm of water: the bright front of a splash and nothing after it."""
+    return decay(dsp.highpass(cut("water_enter_light", n, most=most), 300), 0.16)
+
+
+def hit_light(): return vary([layer((even(slap(n, 0.3)), 0, 0), (even(dsp.pitch(cut("body_punch", n, most=0.3), 3)), -3, 0)) for n in (1, 2, 3)], 4)
+
+
+def hit_heavy():
+    return [layer((even(slap(n)), -1, 0.004), (even(cut("body_punch", n)), 0, 0), (even(thump(58, 0.3)), -3, 0), (even(cut("hydro_shot_impact", m, most=0.5)), -6, 0.01))
+            for n, m in ((1, 3), (2, 4), (4, 1))]
+
+
+def hit_finisher():
+    return [layer((even(cut("water_enter_heavy", n, most=1.3)), -2, 0.015), (even(cut("body_punch", n)), -1, 0), (even(thump(44, 0.6, 1.6, 3)), 0, 0),
+                  (even(decay(dsp.pitch(cut("explosion", n, head=-12, most=0.7), 3), 0.16)), -6, 0)) for n in (1, 2, 3)]
+
+
+def player_hit():
+    """What the hero feels: a dull blow close to the ear, a gasp of water, a short ring."""
+    ring = play.glass(74, 0.4, 0.01, 0.5)
+    return [layer((even(dsp.lowpass(dsp.pitch(cut("body_punch", n), -2), 2600)), 0, 0), (even(thump(66, 0.3, 1.5, 3)), -2, 0), (even(slap(n)), -5, 0.006),
+                  (even(ring), -17, 0.01)) for n in (1, 2, 3)]
+
+
+def dodge_warning():
+    """Rises and snaps, so that it is never taken for a hit: now is the time to move."""
+    time = np.arange(int(0.22 * RATE)) / RATE
+    rise = np.sin(2 * np.pi * np.cumsum(700 + 1500 * (time / 0.22) ** 1.6) / RATE) * (time / 0.22) ** 1.5
+    rise = dsp.fade(rise[:, None].astype(np.float32), 0.01, 0.02)
+    return [one(layer((even(rise), -9, 0), (even(notes((86, 0.16, 0.8), (93, 0.17, 0.75), instrument="glock", wet=0.2, seconds=0.7)), 0, 0),
+                      (even(decay(noise(0.1, 3500, 12000, 4), 0.02)), -12, 0.16)))]
+
+
+def dodge_perfect():
+    """The blow goes by and time stretches: a breath drawn in, then a clear chord."""
+    rush = even(dsp.highpass(cut("bullet_whiz", 2), 400))
+    fall = even(dsp.lowpass(dsp.pitch(cut("water_exit", 2, most=0.8), -5), 3000))
+    return [layer((rush, -4, 0), (fall, -5, 0.02), (even(notes((74, 0.02, 0.6), (81, 0.05, 0.65), (86, 0.08, 0.6), wet=0.6, seconds=1.4)), 0, 0), (even(thump(48, 0.45, 0.8)), -6, 0))]
+
+
+# The super jump.
+def super_charge():
+    """The sea is drawn in: a whirl that climbs for as long as the charge lasts."""
+    whirl = one(cut("vortex_cast", 2, start=0.0, most=1.6))
+    count = int(0.95 * RATE)
+    steps_up = np.cumsum(np.linspace(0.75, 2.1, count))
+    bent = np.interp(steps_up, np.arange(len(whirl)), whirl[:, 0], right=0.0)[:, None]
+    swell = np.linspace(0.12, 1.0, count)[:, None] ** 1.4
+    time = np.arange(count) / RATE
+    tone = np.sin(2 * np.pi * np.cumsum(73 * 2 ** (time / 0.8)) / RATE)[:, None] * swell
+    air = noise(0.95, 900, 7000, 8) * swell ** 2
+    return [dsp.fade(layer((even(bent * swell), 0, 0), (even(np.tanh(tone * 2)), -7, 0), (even(air), -13, 0)), 0.02, 0.05)]
+
+
+def super_launch():
+    return [layer((huge(cut("launch", n, stereo=True), -4, -8), 0, 0), (even(thump(40, 0.9, 2.2, 3)), 0, 0), (even(decay(cut("explosion", n, head=-12, most=1.4), 0.3)), -5, 0),
+                  (even(dsp.lowpass(cut("boss_lunge", n, most=1.4), 2500)), -7, 0.02)) for n in (1, 2)]
+
+
+def super_breach():
+    """The surface breaks: a wall of water stands up, then comes down as rain."""
+    rain = [dsp.fade(chain("surf_loop", (n,), 1.0, True)[:int(2.6 * RATE)], 0.5, 1.6) for n in (3, 4)]
+    return [layer((even(cut("water_enter_heavy", n, stereo=True)), 0, 0), (even(cut("explosion", n, head=-12, most=1.6)), -6, 0), (even(thump(36, 1.0, 1.2, 3)), -2, 0),
+                  (even(cut("water_exit", n, stereo=True)), -4, 0.03), (even(dsp.highpass(r, 500)), -8, 0.2)) for n, r in zip((1, 3), rain)]
+
+
+# The Leviathan Surge.
+def surge_cast():
+    whirl = one(cut("vortex_cast", 3, start=0.0, most=0.9))
+    swell = np.linspace(0.15, 1.0, len(whirl))[:, None]
+    return [layer((even(whirl * swell), 0, 0), (even(dsp.lowpass(dsp.pitch(cut("boss_lunge_warn", 2, most=1.0), 4), 3500)), -6, 0))]
+
+
+def surge_roar():
+    """The serpent of water: the leviathan's voice an octave up, inside a rushing river."""
+    river = dsp.fade(chain("vortex_loop", (1, 2), 1.2)[:int(2.4 * RATE)], 0.03, 1.2)
+    return [deep(layer((huge(dsp.pitch(cut("boss_roar", n, most=2.4), 5), -4, -8), 0, 0), (even(river), -3, 0), (even(cut("water_enter_heavy", n, most=1.6)), -3, 0),
+                       (even(thump(38, 0.9, 1.4, 3)), -3, 0)), 0.18) for n in (4, 2)]
+
+
+def surge_hit(): return [deep(layer((even(cut("water_enter_heavy", n, most=1.4)), 0, 0), (even(cut("body_punch", n)), -4, 0), (even(thump(42, 0.7, 1.4, 3)), -1, 0)), 0.15) for n in (2, 3, 4)]
+
+
 # Enemies.
+def razorfin_swim_loop():
+    """Water dragged along a flank, one push for every beat of the tail."""
+    flow = chain("swim_fast_loop", (1, 4), 1.4)
+    beats = round(len(flow) / RATE * 1.7)
+    time = np.arange(len(flow)) / len(flow)
+    push = (0.5 + 0.5 * np.cos(2 * np.pi * beats * time)) ** 2
+    throat = looped(flow, lambda a: grit(dsp.pitch(a, -7)[:len(a)] if len(dsp.pitch(a, -7)) >= len(a) else a, 4, 120, 1600))[:len(flow)]
+    return [layer((flow * (0.3 + 0.9 * push)[:, None], 0, 0), (even(throat * push[:, None], -26), 0, 0))]
+
+
+def razorfin_swish():
+    return [layer((even(dsp.pitch(cut("swim_stroke", n, tail=-36), -4)), 0, 0), (even(dsp.lowpass(cut("dash", m, most=0.6), 1800)), -5, 0)) for n, m in ((1, 1), (2, 2), (3, 4), (4, 1))]
+
+
+def razorfin_lunge():
+    """It shoots forward: a hard kick of the tail and water torn open."""
+    return [layer((huge(cut("dash", m, most=0.9), -4, -7), 0, 0), (even(dsp.pitch(cut("boss_lunge", n, most=0.9), 7)), -2, 0), (even(thump(70, 0.3, 1.6)), -5, 0)) for n, m in ((1, 1), (2, 2), (4, 4))]
+
+
 def razorfin_idle(): return takes("razorfin_idle_b")
 def razorfin_charge(): return [layer((even(a), 0, 0), (even(s), -8, 0)) for a, s in zip(takes("razorfin_charge"), takes("swim_stroke"))]
 
@@ -500,15 +604,15 @@ def ui_low_health():
     return [layer((even(beat), 0, 0), (even(play.play("bass", 38, 0.7, 0.4, 0.15, 0.4)), -9, 0))]
 
 
-LOOPS = ("surf_loop", "swim_fast_loop", "shield_loop", "vortex_loop", "grasp_loop", "drone_hum_loop", "boss_beam_loop", "beacon_loop", "alarm_loop", "pump_loop")
-STEREO = ("water_enter_heavy", "water_exit", "surf_start", "surf_loop", "swim_fast_loop", "dash", "launch", "stamina_empty", "stamina_ready", "player_death",
+LOOPS = ("razorfin_swim_loop", "surf_loop", "swim_fast_loop", "shield_loop", "vortex_loop", "grasp_loop", "drone_hum_loop", "boss_beam_loop", "beacon_loop", "alarm_loop", "pump_loop")
+STEREO = ("dodge_perfect", "super_launch", "super_breach", "water_enter_heavy", "water_exit", "surf_start", "surf_loop", "swim_fast_loop", "dash", "launch", "stamina_empty", "stamina_ready", "player_death",
           "player_death__protagonist_male", "heal", "shield_up", "shield_loop", "shield_block", "shield_break", "shield_down", "vortex_cast", "ability_unlock",
           "pickup_health", "pickup_stamina", "pickup_collectible", "checkpoint", "ui_move", "ui_confirm", "ui_back", "ui_pause", "ui_objective", "ui_low_health")
 SINGLE = {"footstep_": True}
 
 
 def recipes():
-    skip = {"raw", "one", "cut", "even", "decay", "grit", "huge", "thump", "noise", "chain", "looped", "steps", "vary", "notes", "drops", "tail", "takes",
+    skip = {"slap", "raw", "one", "cut", "even", "decay", "grit", "huge", "thump", "noise", "chain", "looped", "steps", "vary", "notes", "drops", "tail", "takes",
             "hurt", "hurt_heavy", "death", "deep", "recipes", "finish", "match", "main", "layer"}
     return {name: value for name, value in globals().items() if callable(value) and getattr(value, "__module__", "") == __name__ and name not in skip}
 

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/silver.gdshader" id="1_bhbiv"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/brushed.png" id="2_pide6"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/brushed_normal.png" id="3_w8gdb"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bhbiv")
+shader_parameter/metal_color = Color(0.3, 0.285, 0.34, 1)
+shader_parameter/brushed = ExtResource("2_pide6")
+shader_parameter/brushed_normal = ExtResource("3_w8gdb")
+shader_parameter/tiling = null
+shader_parameter/base_roughness = null
+shader_parameter/grain = null
+shader_parameter/metallic = null

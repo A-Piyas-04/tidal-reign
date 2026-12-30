@@ -21,6 +21,10 @@ var visual: CharacterVisual
 var _tilt: float = 0.0
 var _up: Vector3 = Vector3.UP
 var _rest_height: float = 0.0
+## 0 is fully shown, 1 leaves only the shadow.
+var _hidden: float = 0.0
+## Every mesh of the body and whether it casts a shadow by itself.
+var _parts: Dictionary[GeometryInstance3D, GeometryInstance3D.ShadowCastingSetting] = {}
 
 
 func _ready() -> void:
@@ -35,10 +39,29 @@ func _show_character(profile: CharacterProfile) -> void:
 	if visual:
 		visual.queue_free()
 	visual = null
+	_parts.clear()
+	_hidden = 0.0
 	var look := Game.look(profile)
 	if look:
 		visual = look.instantiate() as CharacterVisual
 		add_child(visual)
+		for part: GeometryInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
+			_parts[part] = part.cast_shadow
+
+
+## Lets the view through the body when the camera has no room behind it: with
+## the back to a wall it would otherwise fill the whole screen.
+func hide_from_view(amount: float) -> void:
+	if is_equal_approx(amount, _hidden):
+		return
+	_hidden = amount
+	var is_gone := amount >= 1.0
+	for part in _parts:
+		part.transparency = 0.0 if is_gone else amount
+		if _parts[part] != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if is_gone else _parts[part]
+		else:
+			part.visible = not is_gone
 
 
 func _change_costume(hero: StringName) -> void:
@@ -57,6 +80,8 @@ func _physics_process(delta: float) -> void:
 	position.y = _rest_height - player.step_lift
 	if visual:
 		visual.stance = &"dive" if player.is_diving else player.stance
+		if player.get_state_id() == MovementState.Id.SUPER_JUMP:
+			visual.stance = &"super_rise" if player.is_rocketing() else &"super_charge"
 		visual.set_motion(player.get_state_id(), player.velocity, player.is_sprinting, delta)
 
 
@@ -80,6 +105,13 @@ func _target_tilt() -> float:
 		MovementState.Id.AIR:
 			if player.is_diving:
 				return PI / 2.0 - atan2(velocity.y, planar_speed)
+			if player.is_soaring():
+				# Lies into the curve on the way up and stands up again to land.
+				return deg_to_rad(38.0) * clampf(planar_speed / player.tuning.super_jump_run, 0.0, 1.0) * smoothstep(-12.0, 6.0, velocity.y)
+		MovementState.Id.SUPER_JUMP:
+			if player.is_rocketing():
+				return PI / 2.0 - atan2(velocity.y, planar_speed)
+			return deg_to_rad(48.0) * clampf(planar_speed / player.tuning.underwater_sprint_speed, 0.0, 1.0)
 		MovementState.Id.GROUND:
 			return deg_to_rad(ground_lean) * planar_speed / player.tuning.ground_sprint_speed
 		MovementState.Id.SURFACE:

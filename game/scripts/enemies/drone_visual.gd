@@ -20,6 +20,7 @@ var _glow: StandardMaterial3D
 var _telegraph: float = 0.0
 var _knock: Vector3 = Vector3.ZERO
 var _recoil: float = 0.0
+var _flash: float = 0.0
 var _lean: Vector3 = Vector3.ZERO
 var _is_dead: bool = false
 var _time: float = randf() * 10.0
@@ -56,11 +57,19 @@ func set_motion(local_velocity: Vector3, delta: float) -> void:
 		_pods[i].rotation.y = lerpf(_pods[i].rotation.y, clampf(-local_velocity.x * 0.09, -0.7, 0.7), 1.0 - exp(-8.0 * delta))
 	var flicker := 0.0 if _is_dead and randf() < 0.6 else 1.0
 	var power := (2.0 + sin(_time * 3.0) * 0.4 + _telegraph * 9.0) * flicker
-	_glow.emission = CALM.lerp(ANGRY, _telegraph)
+	_flash = move_toward(_flash, 0.0, delta * 6.0)
+	power += _flash * 14.0
+	_glow.emission = CALM.lerp(ANGRY, _telegraph).lerp(Color(1.0, 0.9, 0.8), _flash)
 	_glow.emission_energy_multiplier = power
 	_lens.scale = Vector3.ONE * (1.0 + _telegraph * 0.22)
 	eye_light.light_color = _glow.emission
 	eye_light.light_energy = power * 0.25
+
+
+func _flash_body() -> void:
+	_flash = 1.0
+	if _knock.length() < 0.2:
+		_knock = Vector3(randf_range(-0.25, 0.25), 0.0, randf_range(-0.25, 0.25))
 
 
 func set_telegraph(amount: float) -> void:

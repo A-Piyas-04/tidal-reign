@@ -2,9 +2,23 @@
 
 [ext_resource type="Script" path="res://scripts/player/character_profile.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/hero_male_visual.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/player/character_costume.gd" id="3"]
+
+[sub_resource type="Resource" id="tideguard"]
+script = ExtResource("3")
+id = &"guardian"
+display_name = "Tide Guard"
+scene_path = "res://scenes/player/hero_male_visual.tscn"
+
+[sub_resource type="Resource" id="stormbreaker"]
+script = ExtResource("3")
+id = &"stormbreaker"
+display_name = "Stormbreaker"
+scene_path = "res://scenes/player/hero_male_storm_visual.tscn"
 
 [resource]
 script = ExtResource("1")
 id = &"protagonist_male"
 display_name = "Kai Vael"
 visual_scene = ExtResource("2")
+costumes = Array[ExtResource("3")]([SubResource("tideguard"), SubResource("stormbreaker")])

@@ -44,7 +44,7 @@ func _ready() -> void:
 func _run() -> void:
 	await get_tree().process_frame
 	# What earlier levels would have taught.
-	var learned: Array[StringName] = [&"hydro_shot", &"tidal_blade", &"hydro_shield", &"vortex", &"water_grasp"]
+	var learned: Array[StringName] = [&"hydro_shot", &"tidal_blade", &"hydro_shield", &"vortex", &"water_grasp", &"leviathan_surge"]
 	for ability: StringName in learned.slice(0, {"island": 0, "facility": 3}.get(options.level, 5)):
 		Game.unlock(ability)
 	Game.go_to_level(StringName(options.level), StringName(options.from))

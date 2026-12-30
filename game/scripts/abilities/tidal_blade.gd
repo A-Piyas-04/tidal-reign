@@ -8,6 +8,9 @@ const SWIM_ANIMATIONS: Array[StringName] = [&"blade_swim_1", &"blade_swim_2", &"
 ## Distance the player stops at in front of a target.
 const STAND_OFF := 1.4
 
+## Share of the recovery left when the next swing follows.
+const CHAIN := 0.45
+
 @export var swings: Array[BladeSwing] = []
 @export_flags_3d_physics var target_mask: int = 0b1000100
 @export var seek_range: float = 5.5
@@ -40,7 +43,7 @@ func _on_tick(delta: float) -> void:
 		_sweep(swing)
 	var follows := _queued and _index + 1 < swings.size()
 	# A chained swing cuts the recovery of the one before it short.
-	if _swing_time < swing.startup + swing.active + swing.recovery * (0.45 if follows else 1.0):
+	if _swing_time < swing.startup + swing.active + swing.recovery * (CHAIN if follows else 1.0):
 		return
 	if follows:
 		_index += 1

@@ -14,7 +14,7 @@ func _ready() -> void:
 	add_child(scene)
 	var presses := {}
 	for entry: String in (options["press"] as String).split(",", false):
-		presses[int(entry.get_slice(":", 0))] = entry.get_slice(":", 1)
+		presses[int(entry.get_slice(":", 0))] = entry.substr(entry.find(":") + 1)
 	var frame := 0
 	var wanted := Array((options["at"] as String).split(",")).map(func(text: String) -> int: return int(text))
 	while frame <= wanted.max():
