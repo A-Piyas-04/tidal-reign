@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/environments/industrial/keycard.res" id="1_0pes4"]
 
-[node name="Keycard" type="Node3D" unique_id=1792729425]
+[node name="Keycard" type="Node3D" unique_id=94036652]
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1328785576]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=709658779]
 mesh = ExtResource("1_0pes4")

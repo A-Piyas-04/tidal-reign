@@ -1,11 +1,17 @@
 class_name AirState
 extends MovementState
 
+const VORTEX_FALL_SPEED := 1.5
+## How long after a wave threw the rider up a jump still counts as timed on it.
+const CREST_JUMP_TIME := 0.5
+
 var _coyote_left: float = 0.0
+var _crest_left: float = 0.0
 
 
 func _init(owner: Player) -> void:
 	super(owner, Id.AIR)
+	player.crested.connect(func() -> void: _crest_left = CREST_JUMP_TIME)
 
 
 func enter(previous: Id) -> void:
@@ -16,11 +22,13 @@ func enter(previous: Id) -> void:
 
 
 func next_state() -> Id:
+	if player.input.descend_held and player.velocity.y < 0.0 and player.water_depth >= 0.3 and _can_dive():
+		return Id.UNDERWATER
 	if player.velocity.y <= 0.0:
 		if player.is_on_floor() and player.water_depth <= tuning.swim_start_depth:
 			player.landed.emit(-player.approach_velocity.y)
 			return Id.GROUND
-		if player.water_depth >= 0.0 and _wants_surf():
+		if player.water_depth >= 0.0 and not player.input.descend_held and _wants_surf():
 			return Id.SURF
 		if player.water_depth >= tuning.float_depth:
 			var plunging := player.velocity.y < -tuning.plunge_speed
@@ -30,11 +38,17 @@ func next_state() -> Id:
 		_coyote_left = 0.0
 		player.velocity.y = tuning.jump_velocity
 		player.jumped.emit()
+	if _crest_left > 0.0 and player.input.consume_jump():
+		_crest_left = 0.0
+		if player.stamina.spend(tuning.launch_cost):
+			player.velocity.y = tuning.crest_launch_velocity
+			player.launched.emit(true)
 	return id
 
 
 func physics_update(delta: float) -> void:
 	_coyote_left = maxf(_coyote_left - delta, 0.0)
+	_crest_left = maxf(_crest_left - delta, 0.0)
 	var direction := player.input.planar_direction()
 	var planar := _planar_velocity()
 	if direction == Vector3.ZERO:
@@ -47,5 +61,19 @@ func physics_update(delta: float) -> void:
 
 	var falling := player.velocity.y < 0.0
 	var pull := tuning.gravity * (tuning.fall_gravity_multiplier if falling else 1.0)
-	player.velocity.y = maxf(player.velocity.y - pull * delta, -tuning.maximum_fall_speed)
+	var fastest := tuning.maximum_fall_speed
+	if _over_water():
+		if player.stance != &"":
+			# The vortex carries its caster down slowly.
+			fastest = VORTEX_FALL_SPEED
+		elif player.input.descend_held:
+			player.is_diving = true
+			pull *= tuning.dive_gravity_multiplier
+		elif player.velocity.y < -tuning.high_dive_speed and not player.input.sprint_held:
+			player.is_diving = true
+	player.velocity.y = maxf(player.velocity.y - pull * delta, -fastest)
 	player.turn_towards(direction, tuning.air_turn_speed, delta)
+
+
+func _over_water() -> bool:
+	return player.water_depth > -INF and player.has_water_below()

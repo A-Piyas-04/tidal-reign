@@ -28,5 +28,6 @@ void vertex() {
 void fragment() {
 	float shape = smoothstep(0.0, 0.3, UV.y) * smoothstep(1.0, 0.7, UV.y) * (1.0 - abs(UV.x * 2.0 - 1.0));
 	ALBEDO = rain_color * brightness;
-	ALPHA = shape * fade * 0.4;
+	// Under anti-aliasing the edges reach past the quad, where the shape turns negative.
+	ALPHA = clamp(shape * fade, 0.0, 1.0) * 0.4;
 }

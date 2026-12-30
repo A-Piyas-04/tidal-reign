@@ -6,6 +6,9 @@ extends Node3D
 
 signal event(name: StringName)
 
+## A whole-body pose to hold instead of the usual movement: vortex, dive or none.
+var stance: StringName = &""
+
 
 ## Called every physics tick with what the body is doing.
 func set_motion(_state: MovementState.Id, _velocity: Vector3, _sprinting: bool, _delta: float) -> void:

@@ -31,6 +31,9 @@ func _init() -> void:
 		theme.set_constant("shadow_offset_x", kind, 0)
 		theme.set_constant("shadow_offset_y", kind, 2)
 		theme.set_constant("shadow_outline_size", kind, 6)
+	# Spoken lines sit on a dark band that fades at its ends, so they read over a bright sea.
+	for kind in ["SubtitleLabel", "SpeakerLabel"]:
+		theme.set_stylebox("normal", kind, _band(kind == "SpeakerLabel"))
 
 	theme.set_font("font", "Button", strong)
 	theme.set_font_size("font_size", "Button", 26)
@@ -88,3 +91,19 @@ func _line(edge: Color, fill: Color) -> StyleBoxFlat:
 	var box := _box(fill, edge, 0, 2, 24, 9)
 	box.border_width_left = 3
 	return box
+
+
+func _band(is_top: bool) -> StyleBoxTexture:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.3, 0.7, 1.0])
+	gradient.colors = PackedColorArray([Color(NAVY, 0.0), Color(NAVY, 0.6), Color(NAVY, 0.6), Color(NAVY, 0.0)])
+	var texture := GradientTexture1D.new()
+	texture.gradient = gradient
+	texture.width = 512
+	var band := StyleBoxTexture.new()
+	band.texture = texture
+	band.content_margin_left = 40
+	band.content_margin_right = 40
+	band.content_margin_top = 8 if is_top else 0
+	band.content_margin_bottom = 0 if is_top else 10
+	return band

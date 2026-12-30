@@ -2,7 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/environments/props/life_jacket.res" id="1_ipvjj"]
 
-[node name="LifeJacket" type="Node3D" unique_id=1852769659]
+[node name="LifeJacket" type="Node3D" unique_id=854105619]
+metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2003446311]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1330231204]
 mesh = ExtResource("1_ipvjj")

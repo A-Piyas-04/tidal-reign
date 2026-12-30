@@ -19,9 +19,9 @@ G = 9.8
 # lean: degrees from upright (min, max). tilt: how far the camera looks down.
 # extent: width of the picture in metres. ground: drops stop at the surface.
 SHOTS = {
-    "spray_crown": dict(jets=420, drops=420, lean=(14, 58), speed=(2.2, 5.6), start=0.42, seconds=1.15, extent=3.6, tilt=14, ground=True, lump=9),
-    "spray_column": dict(jets=420, drops=460, lean=(1, 17), speed=(3.0, 8.2), start=0.26, seconds=1.45, extent=3.7, tilt=8, ground=True, lump=6),
-    "spray_burst": dict(jets=520, drops=320, lean=(0, 180), speed=(1.2, 7.5), start=0.04, seconds=0.62, extent=3.4, tilt=0, ground=False, lump=12),
+    "spray_crown": dict(jets=150, drops=1000, lean=(14, 58), speed=(2.2, 5.6), start=0.42, seconds=1.15, extent=3.6, tilt=14, ground=True, lump=9),
+    "spray_column": dict(jets=130, drops=1200, lean=(1, 17), speed=(3.0, 8.2), start=0.26, seconds=1.45, extent=3.7, tilt=8, ground=True, lump=6),
+    "spray_burst": dict(jets=170, drops=800, lean=(0, 180), speed=(1.2, 7.5), start=0.04, seconds=0.62, extent=3.4, tilt=0, ground=False, lump=12),
 }
 
 
@@ -47,7 +47,7 @@ def simulate(name, jets, drops, lean, speed, start, seconds, extent, tilt, groun
     phase = rng.uniform(0, 6.28, 3)
     fingers = sum(np.sin(turn * k + p) * w for k, p, w in zip((lump, lump * 2 + 1, 3), phase, (0.5, 0.3, 0.35)))
     turn += np.cos(turn * lump + phase[0]) * 0.55 / lump
-    fast = np.clip(0.5 + fingers * 0.42 + rng.normal(0, 0.20, jets), 0.02, 1.15)
+    fast = np.clip(0.5 + fingers * 0.5 + rng.normal(0, 0.26, jets), 0.02, 1.15)
     angle = np.radians(rng.uniform(*lean, jets)) if ground else np.arccos(rng.uniform(-1, 1, jets))
     direction = np.stack([np.sin(angle) * np.cos(turn), np.cos(angle), np.sin(angle) * np.sin(turn)], 1)
     jet_speed = speed[0] + (speed[1] - speed[0]) * fast
@@ -58,7 +58,7 @@ def simulate(name, jets, drops, lean, speed, start, seconds, extent, tilt, groun
     velocity = direction[ids] * (jet_speed[ids] * (0.18 + 0.82 * along))[:, None]
     # Sideways break-up: a slow wobble shared by neighbours plus random scatter.
     wobble = np.stack([np.sin(along * k + ids * s) for k, s in ((23, 1.7), (17, 2.9), (29, 0.7))], 1)
-    velocity += (wobble * 0.06 + rng.normal(0, 0.055, (total, 3))) * jet_speed[ids][:, None]
+    velocity += (wobble * 0.05 + rng.normal(0, 0.035, (total, 3))) * jet_speed[ids][:, None]
     rim = direction * np.array([1, 0, 1])
     rim /= np.linalg.norm(rim, axis=1, keepdims=True) + 1e-6
     position = rim[ids] * start * rng.uniform(0.75, 1.1, (total, 1)) + rng.normal(0, 0.012, (total, 3))
@@ -101,8 +101,10 @@ def simulate(name, jets, drops, lean, speed, start, seconds, extent, tilt, groun
         shade = np.where(density > 1e-4, light / np.maximum(density, 1e-6), 0.8)
         # Spray shades the spray under it.
         above = np.cumsum(blur(density, 3), 0) / 60
-        shade = shade * (0.62 + 0.38 * np.exp(-above))
-        alpha = (1 - np.exp(-(density + veil * 0.55) * 1.15)) * border
+        shade = shade * (0.8 + 0.2 * np.exp(-above))
+        # Nothing may pop out at the last frame.
+        fade = np.clip((1 - now / seconds) * 3.5, 0, 1)
+        alpha = fade * (1 - np.exp(-(density * 0.5 + veil * 0.17))) * border
         a = half(alpha)
         c = np.where(a > 0.004, half(shade * alpha) / np.maximum(a, 1e-4), 0.8)
         out.append(np.dstack([np.clip(c * 1.15, 0, 1)] * 3 + [a]))

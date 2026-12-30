@@ -11,18 +11,18 @@ points = PackedVector3Array(1.5, 3.799628, 0.15, 1.2, 3.799628, 0.15, 1.5, 0, 0.
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_brfji"]
 points = PackedVector3Array(1.6, 3.7749999, 0.15, 1.6, 3.7749999, -0.15, -1.6, 3.7749999, 0.15, 1.6, 3.425, 0.15, 1.6, 3.425, -0.15, -1.6, 3.7749999, -0.15, -1.6, 3.425, 0.15, -1.6, 3.425, -0.15)
 
-[node name="GantryLeg" type="StaticBody3D" unique_id=434810952]
+[node name="GantryLeg" type="StaticBody3D" unique_id=2023122052]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1714798260]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=174508906]
 mesh = ExtResource("1_j5aqu")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1886879251]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=880687101]
 shape = SubResource("ConvexPolygonShape3D_hjxe1")
 
-[node name="Collision2" type="CollisionShape3D" parent="." unique_id=1219197113]
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=1531421657]
 shape = SubResource("ConvexPolygonShape3D_ycslm")
 
-[node name="Collision3" type="CollisionShape3D" parent="." unique_id=590132310]
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=621847398]
 shape = SubResource("ConvexPolygonShape3D_brfji")

@@ -87,6 +87,7 @@ objective = "Follow the song down to the reef"
 targets = Array[NodePath]([NodePath("Zones/ReefEntrance")])
 checkpoint = &"stack_c"
 music = &"mus_underwater"
+ambience = &"amb_underwater_reef"
 
 [sub_resource type="Resource" id="wreck"]
 script = ExtResource("step")
@@ -95,7 +96,7 @@ kind = 0
 objective = "Swim through the wreck"
 targets = Array[NodePath]([NodePath("Zones/WreckExit")])
 start_lines = Array[StringName]([&"dive"])
-hint = "Dash with {dash}. A dash slips through attacks"
+hint = "Dodge with {dash} and a direction: forward, back or to either side. Attacks miss you meanwhile"
 
 [sub_resource type="Resource" id="shrine"]
 script = ExtResource("step")
@@ -126,7 +127,7 @@ checkpoint = &"reef_fight"
 start_lines = Array[StringName]([&"razorfins"])
 end_lines = Array[StringName]([&"razorfins_done"])
 end_calls = Array[String](["Reef/CaveGate:open"])
-hint = "Its glow means it is about to charge. Dash with {dash}"
+hint = "Its glow means it is about to charge. Dodge sideways with {dash}"
 
 [sub_resource type="Resource" id="cave"]
 script = ExtResource("step")
@@ -135,6 +136,7 @@ kind = 0
 objective = "Follow the cave"
 targets = Array[NodePath]([NodePath("Zones/Lagoon")])
 music = &"mus_underwater"
+ambience = &"amb_cave"
 
 [sub_resource type="Resource" id="lagoon"]
 script = ExtResource("step")

@@ -8,7 +8,7 @@ uniform vec3 edge_color : source_color = vec3(0.55, 0.97, 1.0);
 uniform vec3 body_color : source_color = vec3(0.01, 0.12, 0.2);
 uniform float energy = 1.7;
 uniform sampler2D noise_texture : filter_linear_mipmap, repeat_enable;
-instance uniform float charge = 1.0;
+instance uniform float charge : instance_index(4) = 1.0;
 varying vec3 object_position;
 varying vec3 object_view;
 

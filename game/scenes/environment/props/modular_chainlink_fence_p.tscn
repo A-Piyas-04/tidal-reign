@@ -5,12 +5,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_mqalj"]
 size = Vector3(0.14599597, 0.05, 0.08014965)
 
-[node name="ModularChainlinkFenceP" type="StaticBody3D" unique_id=358655178]
+[node name="ModularChainlinkFenceP" type="StaticBody3D" unique_id=1128079406]
 collision_mask = 0
+metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=642486814]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=554523269]
 mesh = ExtResource("1_ocgu0")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1013906683]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1109466078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.012025893, 0)
 shape = SubResource("BoxShape3D_mqalj")

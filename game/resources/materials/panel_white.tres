@@ -8,7 +8,7 @@
 
 [resource]
 shader = ExtResource("1")
-shader_parameter/paint_color = Color(0.6, 0.62, 0.61, 1)
+shader_parameter/paint_color = Color(0.66, 0.68, 0.67, 1)
 shader_parameter/detail_albedo = ExtResource("2")
 shader_parameter/detail_normal = ExtResource("3")
 shader_parameter/detail_arm = ExtResource("4")
@@ -16,7 +16,7 @@ shader_parameter/detail_level = 0.062
 shader_parameter/noise_texture = ExtResource("5")
 shader_parameter/detail_strength = 0.12
 shader_parameter/roughness = 0.42
-shader_parameter/rust_amount = 0.05
+shader_parameter/rust_amount = 0.0
 shader_parameter/grime_amount = 0.42
 shader_parameter/streak_amount = 0.5
 shader_parameter/edge_wear = 0.35

@@ -105,7 +105,7 @@ class Piece:
         bmesh.ops.create_cone(bm, cap_ends=caps, segments=sides, radius1=radius, radius2=radius if top is None else top, depth=height)
         return self.take(bm, mat, Matrix.Translation(at) @ (rot or Matrix()), bevel)
 
-    def lathe(self, profile, at, mat, sides=32, rot=None, shape=None):
+    def lathe(self, profile, at, mat, sides=32, rot=None, shape=None, caps=True):
         """profile: (radius, height) pairs from bottom to top. shape(angle, z) scales the radius."""
         bm = bmesh.new()
         rings = []
@@ -120,9 +120,9 @@ class Piece:
             for i in range(sides):
                 j = (i + 1) % sides
                 bm.faces.new((low[i], low[j], high[j], high[i]))
-        if profile[0][0] > 0.001:
+        if caps and profile[0][0] > 0.001:
             bm.faces.new(list(reversed(rings[0])))
-        if profile[-1][0] > 0.001:
+        if caps and profile[-1][0] > 0.001:
             bm.faces.new(rings[-1])
         return self.take(bm, mat, Matrix.Translation(at) @ (rot or Matrix()))
 
@@ -266,6 +266,13 @@ class Piece:
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, segments=sides, radius1=radius, radius2=radius, depth=height)
         bm.transform(Matrix.Translation(at) @ (rot or Matrix()))
+        self._solid(bm)
+
+    def solid_hull(self, points):
+        """A convex block round the points."""
+        bm = bmesh.new()
+        verts = [bm.verts.new(p) for p in points]
+        bmesh.ops.convex_hull(bm, input=verts)
         self._solid(bm)
 
     def _solid(self, bm):
@@ -482,6 +489,14 @@ def rock_shape(name, blobs, voxel, target, seed=0.0, strata=0.25, rough=0.5, chu
             vertex.co.z = max(vertex.co.z, floor)
     obj.name = name
     return obj
+
+
+def variant(name, of, **extra):
+    """A second scene that shares the mesh and collision of a finished piece."""
+    source = next(entry for entry in _done if entry["name"] == of)
+    entry = {key: value for key, value in source.items() if key != "children"}
+    entry.update(name=name, uses=of, **extra)
+    _done.append(entry)
 
 
 # --- Output ---

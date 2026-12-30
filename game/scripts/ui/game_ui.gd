@@ -26,6 +26,7 @@ var _hint_text: String = ""
 var _hint_tween: Tween
 var _card_tween: Tween
 var _subtitle_tween: Tween
+var _costume: Button
 
 
 func _ready() -> void:
@@ -47,7 +48,9 @@ func _ready() -> void:
 			_set_paused(true))
 	_add_button("Resume", _set_paused.bind(false))
 	_add_button("Restart from checkpoint", Game.reload_checkpoint)
-	_add_button("Settings", _open_settings)
+	_add_button("Controls", _open_settings.bind(true))
+	_add_button("Settings", _open_settings.bind(false))
+	_costume = _add_button("Costume", _change_costume)
 	_add_button("Quit to menu", Game.quit_to_menu)
 	hud.attach.call_deferred(player)
 	fade_in(1.2)
@@ -89,12 +92,16 @@ func _set_paused(on: bool) -> void:
 	Audio.play(&"ui_pause")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
 	if on:
+		_name_costume()
 		(_pause_buttons.get_child(0) as Button).grab_focus()
 
 
-func _open_settings() -> void:
+func _open_settings(at_controls: bool) -> void:
 	_pause_buttons.hide()
-	_settings.open()
+	if at_controls:
+		_settings.open_controls()
+	else:
+		_settings.open()
 
 
 func _close_settings() -> void:
@@ -103,8 +110,20 @@ func _close_settings() -> void:
 	(_pause_buttons.get_child(2) as Button).grab_focus()
 
 
-func _add_button(text: String, action: Callable) -> void:
-	MenuButtons.add(_pause_buttons, text, action)
+func _add_button(text: String, action: Callable) -> Button:
+	return MenuButtons.add(_pause_buttons, text, action)
+
+
+func _change_costume() -> void:
+	Game.wear_next(Game.protagonist_id)
+	_name_costume()
+
+
+func _name_costume() -> void:
+	var worn := Game.costume(Game.protagonist_id)
+	_costume.visible = worn != null and Game.profile(Game.protagonist_id).costumes.size() > 1
+	if worn:
+		_costume.text = "Costume: %s" % worn.display_name
 
 
 func _show_line(speaker_id: StringName, text: String, seconds: float) -> void:

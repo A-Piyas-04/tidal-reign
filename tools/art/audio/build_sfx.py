@@ -155,7 +155,7 @@ def takes(key, numbers=(1, 2, 3, 4), **options):
 
 # --- Recipes: id -> list of variants ----------------------------------------
 
-def footstep_sand(): return steps("footstep_sand", 8, 90, 9000)
+def footstep_sand(): return steps("footstep_sand_b", 8, 80, 10000)
 def footstep_rock(): return steps("footstep_rock", 8, 90, 11000, 0.34)
 def footstep_metal(): return steps("footstep_metal", 8, 80, 12000, 0.45)
 def footstep_wood(): return steps("footstep_wood", 8, 70, 9000, 0.36)
@@ -163,7 +163,7 @@ def footstep_wade(): return steps("footstep_wade", 8, 110, 12000, 0.55, 0.3)
 
 
 def jump(): return [layer((even(a), 0, 0), (even(thump(80, 0.12)), -16, 0)) for a in takes("jump", most=0.5)]
-def land_soft(): return [layer((even(a), 0, 0), (even(s), -7, 0.004)) for a, s in zip(takes("land_soft", most=0.6), steps("footstep_sand", 4))]
+def land_soft(): return [layer((even(a), 0, 0), (even(s), -7, 0.004)) for a, s in zip(takes("land_soft", most=0.6), steps("footstep_sand_b", 4))]
 def land_hard(): return [layer((even(a), 0, 0), (even(thump(58, 0.3)), -7, 0)) for a in takes("land_hard")]
 def water_enter_light(): return vary(takes("water_enter_light"), 5)
 
@@ -173,7 +173,7 @@ def water_enter_heavy():
 
 
 def water_exit(): return takes("water_exit", stereo=True)
-def surf_start(): return takes("surf_start", (1, 2, 4), stereo=True)
+def surf_start(): return takes("surf_start", (2, 3, 4), stereo=True)
 def surf_loop(): return [chain("surf_loop", (1, 3, 4), 1.6, True)]
 def swim_stroke(): return vary([dsp.highpass(a, 60) for a in takes("swim_stroke", tail=-36)], 6)
 
@@ -238,7 +238,7 @@ def hydro_shot_fire():
 
 def hydro_shot_impact():
     splash = takes("water_enter_light", (1, 2, 3, 4), most=0.6)
-    return [layer((even(a), 0, 0), (even(s), -7, 0.012), (even(thump(75, 0.2)), -6, 0)) for a, s in zip(takes("hydro_shot_impact", (1, 4, 3, 1)), splash)]
+    return [layer((even(a), 0, 0), (even(s), -3, 0.012), (even(thump(75, 0.2)), -7, 0)) for a, s in zip(takes("hydro_shot_impact", (1, 4, 3, 1)), splash)]
 
 
 def hydro_shot_impact_armor():
@@ -266,9 +266,8 @@ def blade_hit_armor():
 
 def shield_up():
     """A curtain of water pulled tight until it hums on the hero's note, D."""
-    hum = play.glass(50, 0.9, 0.35, 0.7) + play.glass(62, 0.9, 0.45, 0.7) * 0.5
-    return [layer((even(dsp.shelf(cut("shield_up", n, stereo=True), 1500, 5)), 0, 0), (even(hum), -8, 0.05),
-                  (even(dsp.highpass(cut("water_exit", n, most=0.5, stereo=True), 700)), -10, 0)) for n in (3, 4)]
+    hum = play.glass(38, 0.9, 0.35, 0.7) + play.glass(50, 0.9, 0.45, 0.7) * 0.7
+    return [layer((even(cut("shield_up_b", n, stereo=True)), 0, 0), (even(dsp.shelf(cut("shield_up", 3, stereo=True), 1500, 4)), -8, 0), (even(hum), -8, 0.05)) for n in (1, 2, 3)]
 
 
 def shield_loop():
@@ -295,10 +294,10 @@ def shield_block():
 
 def shield_break(): return [layer((even(a), 0, 0), (even(thump(60, 0.4)), -6, 0), (even(s), -7, 0.02)) for a, s in
                             zip(takes("shield_break", (2, 3, 4), stereo=True), takes("water_enter_heavy", (1, 2, 3), stereo=True, most=1.2))]
-def shield_down(): return [dsp.shelf(dsp.lowpass(even(a), 7500), 900, 3, False) for a in takes("shield_down", (2, 3), stereo=True)]
+def shield_down(): return takes("shield_down_b", (1, 3, 2), stereo=True)
 def vortex_cast(): return [layer((even(a), 0, 0), (even(grit(a)), -9, 0)) for a in takes("vortex_cast", (1, 2, 3), stereo=True)]
 def vortex_loop(): return [looped(chain("vortex_loop", (1, 2, 3), 1.6), lambda a: layer((dsp.highpass(a, 40), 0, 0), (grit(a, 3, 250, 3000), -10, 0)))]
-def vortex_end(): return takes("vortex_end", (1, 2, 3))
+def vortex_end(): return [layer((even(a), 0, 0), (even(s), -3, 0.04)) for a, s in zip(takes("vortex_end", (1, 2, 3)), takes("water_enter_heavy", (2, 3, 4), most=1.4))]
 def grasp_cast(): return takes("grasp_cast", (1, 2, 3))
 def grasp_loop(): return [looped(chain("grasp_loop", (1, 2, 3), 1.2), lambda a: layer((dsp.highpass(a, 60), 0, 0), (grit(a, 3, 300, 3000), -10, 0)))]
 def grasp_throw(): return [layer((even(a), 0, 0), (even(thump(70, 0.3)), -7, 0)) for a in takes("grasp_throw", (1, 2, 3))]
@@ -319,7 +318,7 @@ def ability_unlock():
 
 
 # Enemies.
-def razorfin_idle(): return [dsp.highpass(a, 120) for a in takes("razorfin_idle", (1, 2, 3, 4), tail=-30)]
+def razorfin_idle(): return takes("razorfin_idle_b")
 def razorfin_charge(): return [layer((even(a), 0, 0), (even(s), -8, 0)) for a, s in zip(takes("razorfin_charge"), takes("swim_stroke"))]
 
 
@@ -351,7 +350,16 @@ def operative_death(): return takes("operative_death")
 
 
 def drone_hum_loop():
-    return [looped(chain("drone_hum_loop", (1, 3), 1.0), lambda a: layer((a, 0, 0), (even(dsp.lowpass(dsp.pitch(np.concatenate([a, a[:len(a) // 3]]), 0), 500), -30), 0, 0)))]
+    """Four rotors that beat against each other, over the recorded hover."""
+    hover = chain("drone_hum_loop_b", (1, 2), 1.0)
+    time = np.arange(len(hover)) / len(hover)
+    rotors = np.zeros(len(hover))
+    for number, speed in enumerate((88.0, 91.0, 93.5, 97.0)):
+        cycles = round(speed * len(hover) / RATE)
+        for harmonic in range(1, 13):
+            rotors += harmonic ** -0.9 * np.sin(2 * np.pi * cycles * harmonic * time + number * harmonic * 1.7)
+    rotors = looped(rotors[:, None], lambda a: dsp.lowpass(a, 1500))
+    return [layer((even(hover, -26), 0, 0), (even(rotors, -28), 0, 0))]
 
 
 def drone_alert(): return [dsp.shelf(a, 4500, -5) for a in takes("drone_alert")]
@@ -431,6 +439,10 @@ def pickup_stamina():
 def pickup_collectible():
     return [layer((even(notes((74, 0, 0.6), (81, 0.16, 0.65), (84, 0.32, 0.55), (83, 0.42, 0.55), (81, 0.54, 0.6), wet=0.5)), 0, 0),
                   (even(notes((86, 0.0, 0.4), (93, 0.54, 0.45), instrument="glock", wet=0.5)), -9, 0), (drops((698, 0.06, -12, 0),), 0, 0))]
+
+
+def thunder():
+    return [dsp.fade(even(a), 0.005, 2.5) for a in takes("thunder")]
 
 
 def explosion():

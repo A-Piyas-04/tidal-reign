@@ -24,6 +24,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Hit-stop can halt time completely.
+	if delta <= 0.0:
+		return
 	var moved := global_position - _last
 	_last = global_position
 	if strength <= 0.0 or moved.length() > 4.0:

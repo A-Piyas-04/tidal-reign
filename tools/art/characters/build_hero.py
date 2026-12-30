@@ -1,65 +1,78 @@
-"""Step 2: dress a hero and write <name>_raw.glb plus data for the texture step.
+"""Step 2: dress a hero and write the build data for the texture, occlusion and export steps.
 
-    python build_hero.py <work_dir> hero_female|hero_male
+    python build_hero.py <work_dir> hero_female|hero_female_tide|hero_male
+
+Hero holds the steps every hero shares and his costume; heroine.py holds hers.
 """
 import sys, os, pickle
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import meshlib as ml
-from rig import Body, unit, smooth, laplace
+from rig import Body, unit, smooth, laplace, fair
 from forms import *
 
 INTERP = lambda x, *kv: np.interp(x, [k for k, _ in kv], [v for _, v in kv])
 
 
 class Hero:
+    BODY, female, LID = "hero_male", False, 0.84
+    LOWER_LASH = 0.8
+    BRACER_TOP = [(-180, .30), (-120, .27), (-60, .14), (-22, -.02), (0, -.115), (22, -.02), (60, .13), (120, .26), (180, .30)]
+    BRACER_FIT = (0.0065, 0.007, 0.004)  # play, flare at the elbow and at the wrist
+    CHEST_FROM = staticmethod(lambda crotch: (crotch + 0.22, crotch + 0.30))
+
     def __init__(self, work, name):
-        self.name, self.b = name, Body(work, name)
-        self.female = name == "hero_female"
+        self.name, self.b = name, Body(work, self.BODY)
         self.parts, self.lines, self.glow_lines = [], [], []
         b = self.b
         mid = (np.abs(b.v[:, 0]) < 1e-4) & (b.w[:, b.i("pelvis")] > 0.3)
         self.crotch = b.v[mid, 2].min()
         self.neck = b.p("neck_01")[2]
         self.k = b.v[:, 2].max() / (1.776 if self.female else 1.85)
+        self.shape_body()
         seat_brows(b)
-        self.suit()
+        self.suit(); first = len(self.parts)
         self.gloves()
         self.boots()
         self.bracers()
-        (self.trim_female if self.female else self.trim_male)()
+        for p in self.parts[first:]:
+            p["gear"] = True  # stiff pieces, a mesh of their own without corrective shapes
+        self.trim()
         from hair import Hair
-        self.parts += Hair(b, self.female).parts
+        hair = Hair(b, self.female).parts; self.parts += hair
+        for p in hair:
+            p["gear"] = True
+        import face
+        self.lids = face.lids(b, b.parts["eyes"]["v"], self.LID)
         self.skin()
         self.face_parts()
+
+    def shape_body(self):
+        """Sculpting that the body generator cannot do."""
 
     # -- cloth ---------------------------------------------------------------
     def field(self, v):
         """Positive inside the suit."""
         x, y, z = v.T; k = self.k
-        if self.female:
-            line = INTERP(x, (-0.30, 1.20), (-0.17, 1.283), (-0.13, 1.308), (-0.07, 1.348), (0.0, 1.393), (0.035, 1.43),
-                          (0.052, 1.47), (0.06, 1.53), (0.08, 1.75)) * k
-            f = (line - z) * 0.8
-            xb = INTERP(z, (1.18, 0.24), (1.245, 0.19), (1.275, 0.152), (1.31, 0.126), (1.37, 0.108), (1.43, 0.112), (1.6, 0.12))
-            f = np.minimum(f, xb - np.abs(x))
-            hem = 0.838 + 0.55 * np.clip(x, 0, 0.3) + 0.02 * smooth(-0.02, 0.08, y)
-            f = np.minimum(f, z - hem + 20 * np.maximum(0.004 - x, 0))
-        else:
-            ang = np.degrees(np.arctan2(np.abs(x), -(y - 0.02)))
-            col = INTERP(ang, (0, 1.50), (6, 1.545), (24, 1.648), (60, 1.655), (180, 1.672))
-            f = col - z
-            xb = INTERP(z, (1.18, 0.30), (1.31, 0.225), (1.345, 0.196), (1.42, 0.158), (1.49, 0.146), (1.55, 0.165), (1.7, 0.19))
-            f = np.minimum(f, xb - np.abs(x))
+        ang = np.degrees(np.arctan2(np.abs(x), -(y - 0.02)))
+        col = INTERP(ang, (0, 1.50), (6, 1.545), (24, 1.648), (60, 1.655), (180, 1.672))
+        f = col - z
+        xb = INTERP(z, (1.18, 0.30), (1.31, 0.225), (1.345, 0.196), (1.42, 0.158), (1.49, 0.146), (1.55, 0.165), (1.7, 0.19))
+        f = np.minimum(f, xb - np.abs(x))
         f = np.minimum(f, z - 0.075)
         return f
 
-    def greave_field(self, v):
-        a = b0 = None
-        th = self.leg_angle(v, "l")
-        top = INTERP(th, (-180, .350), (-150, .338), (-90, .362), (-55, .368), (-12, .288), (12, .288), (50, .372), (100, .425), (150, .385), (180, .350))
-        f = np.minimum(top - v[:, 2], v[:, 2] - 0.075)
-        return np.where(v[:, 0] > 0, f, -0.1)
+    def covered(self, v):
+        """Positive where cloth or a boot hides the skin."""
+        return self.field(v)
+
+    def always_covered(self, v):
+        """The same for every costume of this body, for the shared skin texture."""
+        return self.covered(v)
+
+    def near(self, v):
+        """The part of the body that raised pieces may sit on."""
+        return self.field(v) > -0.05
 
     def leg_angle(self, v, s):
         c = self.b.p("calf_" + s); a = self.b.p("foot_" + s); t = ((v[:, 2] - c[2]) / (a[2] - c[2]))[:, None]
@@ -69,63 +82,75 @@ class Hero:
     def suit(self):
         b = self.b
         v0 = b.v.copy(); z = v0[:, 2]
-        chest = smooth(self.crotch + 0.22, self.crotch + 0.30, z) * smooth(self.neck - 0.10, self.neck - 0.17, z)
+        chest = smooth(*self.CHEST_FROM(self.crotch), z) * smooth(self.neck - 0.10, self.neck - 0.17, z)
         chest *= smooth(0.02, -0.05, v0[:, 1]) * smooth(0.2, 0.15, np.abs(v0[:, 0]))
         low = smooth(self.crotch - 0.05, self.crotch - 0.01, z) * smooth(self.crotch + 0.14, self.crotch + 0.09, z) * smooth(0.09, 0.05, np.abs(v0[:, 0]))
-        v0 = laplace(v0, b.f, chest, 10 if self.female else 4, 0.5)
+        if self.female:
+            v0 = self.bust_cloth(v0)
+        else:
+            v0 = laplace(v0, b.f, chest, 4, 0.5)
         v0 = laplace(v0, b.f, low, 14, 0.6)
-        if self.female:  # even cloth across the bust
-            for sx in (1, -1):
-                m = np.where((v0[:, 0] * sx > 0.04) & (v0[:, 0] * sx < 0.13) & (chest > 0.8))[0]
-                apex = v0[m[v0[m, 1].argmin()]]
-                v0 = laplace(v0, b.f, smooth(0.055, 0.03, np.linalg.norm(v0 - apex, axis=1)), 60, 0.7)
+        if self.female and not self.name.endswith("_tide"):  # and over the navel
+            v0 = laplace(v0, b.f, np.exp(-((v0[:, 0] / .045) ** 2 + ((z - self.crotch - .258) / .06) ** 2) ** 2) * (v0[:, 1] < -.03), 14, 0.6)
         b.v = v0
         v, f, uv, w = b.subdivided()
         t, u = ml.quads_to_tris(f, uv)
-        near = self.field(v) > -0.05
-        if self.female:
-            near |= self.greave_field(v) > -0.05
+        near = self.near(v)
         head = b.weight("head", w=w) > 0.5
         t0 = near[t].all(1) & ~head[t].any(1); t, u = t[t0], u[t0]
         t, (v, w), _ = ml.compact(t, v, w)
         n = ml.normals(v, t)
         self.cloth = ml.Surface(v + n * 0.0035, t, w)  # everything raised sits on this
         bt, _ = ml.quads_to_tris(b.f, b.uv); self.basesurf = ml.Surface(b.v, bt)
-        fields = [self.field] + ([self.greave_field] if self.female else [])
-        shells = []
-        for fn in fields:
-            fv = fn(v)
-            v2, t2, u2, (w2, n2), f2 = ml.cut(v, t, u, fv, (w, n))
-            keep = (f2[t2] >= -1e-9).all(1) & (f2[t2].max(1) > 0)
-            t2, u2 = t2[keep], u2[keep]
-            n2 = unit(n2)
-            off = 0.0035 + 0.0
-            if not self.female:  # the collar stands off the neck
-                off = 0.0035 + 0.0085 * smooth(self.neck - 0.045, self.neck + 0.06, v2[:, 2])[:, None]
-                n2 = unit(n2 * [1, 1, np.where(True, 1, 1)])
-            p = v2 + n2 * off
-            tri, ba, q = self.basesurf.closest(p)
-            sn = self.basesurf.normal_at(tri, ba); gap = ((p - q) * sn).sum(1)
-            p = p + sn * np.clip(0.0026 - gap, 0, 0.01)[:, None]
-            # Weights near a cut hem stay as sampled; normals come from the uncut cloth.
-            t3, uv3, (p, n2, w2), _ = ml.split_uv(t2, u2, p, n2, w2)
-            # Ease the cut edge into a clean curve; the lip and piping follow it.
-            for l, c in self.weld_loops(p, t3):
-                if c and len(l) > 12:
-                    old = p[np.array(l)]; new = smooth_loop(old, 10); d = new - old
-                    d *= np.minimum(1, 0.004 / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9))
-                    from scipy.spatial import cKDTree
-                    dd, k = cKDTree(old).query(p, distance_upper_bound=1e-6); m = np.isfinite(dd); p[m] += d[k[m]]
-            shells.append((p, t3, uv3, n2, w2))
-        for i, (p, t2, u2, n2, w2) in enumerate(shells):
-            welded = self.weld(p, t2)
-            self.hems = getattr(self, "hems", []) + [(p[np.array(l)], n2[np.array(l)]) for l, c in self.weld_loops(p, t2) if c and len(l) > 12]
-            self.parts.append(part(p, t2, u2, "suit", w=w2, n=n2))
-            hp, hn, hw = self.lip(p, t2, n2, w2)
-            self.parts += [part(q, qf, np.zeros((len(q), 2)) + 0.002, "suit_lining", w=qw) for q, qf, qw in zip(hp, hn, hw)]
-        allv = np.concatenate([s[0] for s in shells]); off = np.cumsum([0] + [len(s[0]) for s in shells[:-1]])
-        self.suitsurf = ml.Surface(allv, np.concatenate([s[1] + o for s, o in zip(shells, off)]), np.concatenate([s[4] for s in shells]),
-                                   np.concatenate([s[3] for s in shells]))
+        self.suit_shells(v, t, u, w, n)
+
+    def suit_shells(self, v, t, u, w, n):
+        """Cuts the visible cloth and remembers the surface the trim lies on."""
+        shell = self.shell_of(self.field, v, t, u, w, n)
+        self.show_shell(shell); self.suitsurf = ml.Surface(shell[0], shell[1], shell[4], shell[3])
+
+    def shell_of(self, fn, v, t, u, w, n):
+        fv = fn(v)
+        v2, t2, u2, (w2, n2), f2 = ml.cut(v, t, u, fv, (w, n))
+        keep = (f2[t2] >= -1e-9).all(1) & (f2[t2].max(1) > 0)
+        t2, u2 = t2[keep], u2[keep]
+        n2 = unit(n2); off = self.cloth_lift(v2)
+        p = v2 + n2 * off
+        tri, ba, q = self.basesurf.closest(p)
+        sn = self.basesurf.normal_at(tri, ba); gap = ((p - q) * sn).sum(1)
+        p = p + sn * np.clip(0.0026 - gap, 0, 0.01)[:, None]
+        # Weights near a cut hem stay as sampled; normals come from the uncut cloth.
+        t3, uv3, (p, n2, w2), _ = ml.split_uv(t2, u2, p, n2, w2)
+        # Ease the cut edge into a clean curve; the lip and piping follow it.
+        for l, c in self.weld_loops(p, t3):
+            if c and len(l) > 12:
+                old = p[np.array(l)]; new = smooth_loop(old, 10); d = new - old
+                d *= np.minimum(1, 0.004 / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9))
+                from scipy.spatial import cKDTree
+                reach = .014 if self.female else 1e-6  # her cloth follows the eased edge, so no triangle folds over
+                dd, k = cKDTree(old).query(p, distance_upper_bound=reach); m = np.isfinite(dd); p[m] += d[k[m]] * np.clip(1 - dd[m] / reach, 0, 1)[:, None] ** 2
+        return p, t3, uv3, n2, w2
+
+    def cloth_lift(self, v):  # the collar stands off the neck
+        return 0.0035 + 0.0085 * smooth(self.neck - 0.045, self.neck + 0.06, v[:, 2])[:, None]
+
+    def show_shell(self, shell):
+        p, t2, u2, n2, w2 = shell
+        self.hems = getattr(self, "hems", []) + [(p[np.array(l)], n2[np.array(l)]) for l, c in self.weld_loops(p, t2) if c and len(l) > 12]
+        self.parts.append(part(p, t2, u2, "suit", w=w2, n=n2))
+        if self.female:
+            self.parts[-1]["color"] = self.stretch(p, t2, u2)
+        hp, hn, hw = self.lip(p, t2, n2, w2)
+        self.parts += [part(q, qf, np.zeros((len(q), 2)) + 0.002, "suit_lining", w=qw) for q, qf, qw in zip(hp, hn, hw)]
+
+    def stretch(self, p, t, u):
+        """Vertex green: 1 where the cloth has its usual size on the map, .5 at twice, 0 at four times."""
+        a = np.linalg.norm(np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]]), axis=1); e, f = u[t[:, 1]] - u[t[:, 0]], u[t[:, 2]] - u[t[:, 0]]; c = np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0])
+        first, tw = self.weld(p, t); A, C = (np.bincount(tw.ravel(), np.repeat(q, 3), len(first)) for q in (a, c))
+        for _ in range(10):  # an even change from place to place
+            A, C = (np.bincount(tw.ravel(), np.repeat(q[tw].mean(1), 3), len(first)) / np.maximum(np.bincount(tw.ravel(), minlength=len(first)), 1) for q in (A, C))
+        s = np.sqrt(A / np.maximum(C, 1e-12)); s = np.log2(s / np.percentile(s, 30)); g = np.ones((len(p), 4)); inv = np.zeros(len(p), int); inv[t.ravel()] = tw.ravel()
+        g[:, 1] = 1 - np.clip(s[inv], 0, 1.99) / 2; print("cloth stretch, powers of two:", np.percentile(s, [1, 30, 70, 99]).round(2)); return g
 
     @staticmethod
     def weld(p, t):
@@ -249,11 +274,11 @@ class Hero:
         rows = np.array(rows); rows[1:-1] = (rows[:-2] + 2 * rows[1:-1] + rows[2:]) / 4
         self.shell(rows, "leather", 0.0022, lambda v: self._ankle_weights(v, s))
         # cuff
-        nt = 64; th = np.linspace(-180, 180, nt, endpoint=False)
+        nt = 44; th = np.linspace(-180, 180, nt, endpoint=False)
         top = INTERP(th, (-180, .222), (-150, .180), (-100, .160), (-50, .170), (-20, .137), (0, .128), (25, .150), (70, .200), (95, .226), (120, .195), (150, .180), (180, .222))
         bot = INTERP(th, (-180, .118), (-140, .140), (-90, .125), (-40, .110), (0, .074), (30, .108), (80, .140), (130, .128), (180, .118))
         rows = []
-        nr = 7
+        nr = 6
         for i in range(nr):
             k = i / (nr - 1); z = top * (1 - k) + bot * k
             t = zt(np.maximum(z, 0.098)); p = L.at(th, t); c, d = L.ray(th, t)
@@ -307,7 +332,7 @@ class Hero:
             nt = 44; th = np.linspace(-180, 180, nt, endpoint=False)
             # t in the limb: 1 = elbow, 2 = wrist (the end segments are shorter, see tt)
             tt = lambda x: np.where(x < 0, 1 + x / 0.25, np.where(x > 1, 2 + (x - 1) / 0.3, 1 + x))
-            top = INTERP(th, (-180, .30), (-120, .27), (-60, .14), (-22, -.02), (0, -.115), (22, -.02), (60, .13), (120, .26), (180, .30))
+            top = INTERP(th, *self.BRACER_TOP)
             bot = INTERP(th, (-180, .985), (-90, .985), (-35, 1.03), (0, 1.10), (35, 1.03), (90, .985), (180, .985))
             rows = []; nr = 15
             for i in range(nr):
@@ -321,7 +346,7 @@ class Hero:
             G = []
             for i, (c, d, r, x) in enumerate(rows):
                 k = i / (nr - 1)
-                off = 0.0065 + 0.007 * (1 - k) ** 4 + 0.011 * np.maximum(0.05 - x, 0) / 0.16 + 0.004 * smooth(0.86, 1, k)
+                off = self.BRACER_FIT[0] + self.BRACER_FIT[1] * (1 - k) ** 4 + 0.011 * np.maximum(0.05 - x, 0) / 0.16 + self.BRACER_FIT[2] * smooth(0.86, 1, k)
                 q = c + d * (R[i] + off)[:, None]
                 q += axd * ((x - np.clip(x, 0.02, 1.0)) * L0)[:, None]
                 G.append(q)
@@ -398,82 +423,7 @@ class Hero:
             if q[:, 2].mean() > 0.12:
                 self.pipe(q, n, self.suitsurf, r)
 
-    def trim_female(self):
-        self.limbs(); T, B = self.torso, self.band
-        ys = [90, 165, 250, 330, 400, 480, 540, 600, 660, 700, 780, 850, 920, 1000, 1100]
-        cs = [555, 548, 545, 542, 550, 555, 545, 535, 530, 525, 530, 540, 535, 540, 540]
-        hs = [265, 262, 260, 260, 255, 214, 188, 172, 184, 203, 248, 278, 308, 328, 335]
-        def px(x, y):
-            s = (x - np.interp(y, ys, cs)) / np.interp(y, ys, hs)
-            return T.at(np.degrees(np.arcsin(np.clip(s, -0.995, 0.995))), np.clip((1190 - y) * 0.000505 / (self.neck - self.crotch), 0.02, 0.9))
-        F = lambda *p: finite([px(*q) for q in p])
-        D = lambda *p: T.pts(*p)
-        # neckline companion band
-        B(F((752, 128), (700, 168), (610, 200), (490, 222), (380, 268), (318, 312)), [(0, .012), (.15, .030), (.45, .017), (.75, .008), (1, .002)], .004)
-        # great swirl: glowing water in a silver cradle
-        B(F((735, 212), (712, 280), (640, 330), (530, 372), (455, 450), (432, 560), (418, 660), (370, 745), (312, 800)),
-          [(0, .006), (.10, .040), (.22, .050), (.36, .036), (.52, .019), (.7, .008), (1, .001)], .0030, "glow_swirl", section=WIDE, step=.009)
-        B(F((612, 212), (648, 232), (636, 272), (540, 320), (446, 392), (408, 480), (414, 570), (426, 640)),
-          [(0, .001), (.12, .008), (.3, .013), (.5, .011), (.75, .007), (1, .001)], .0038)
-        B(F((708, 176), (752, 235), (752, 312), (680, 372), (572, 402), (490, 478), (452, 580), (424, 672), (372, 748), (300, 812)),
-          [(0, .001), (.12, .018), (.24, .034), (.36, .020), (.5, .008), (.7, .007), (1, .003)], .0046)
-        # under-chest wave
-        B(F((785, 372), (770, 438), (700, 474), (600, 490), (528, 545), (476, 640), (410, 735), (300, 838), (228, 960)),
-          [(0, .002), (.10, .026), (.24, .032), (.36, .016), (.55, .008), (.8, .006), (1, .001)], .0044)
-        B(F((342, 486), (384, 536), (412, 600), (426, 660)), [(0, .010), (.4, .011), (1, .001)], .003)
-        # hip sweep running down the outside of her right thigh
-        R = self.leg["r"]
-        hip = np.concatenate([F((585, 668), (520, 762), (440, 852), (330, 930), (258, 1005)), R.pts((62, .22), (88, .42), (112, .62))])
-        B(hip, [(0, .001), (.15, .014), (.32, .036), (.5, .022), (.7, .011), (1, .001)], .0046)
-        B(np.concatenate([D((128, .43), (105, .455)), F((715, 660), (640, 712), (584, 800), (558, 900), (551, 1000))]), [(0, .001), (.3, .014), (.55, .011), (.8, .006), (1, .001)], .0034)
-        hipl = np.concatenate([D((150, .30), (118, .34), (92, .335)), F((762, 838), (706, 915), (664, 1030), (638, 1115))])
-        B(hipl, [(0, .001), (.2, .018), (.42, .036), (.6, .022), (.8, .009), (1, .001)], .0042)
-        # back
-        B(D((158, .93), (168, .85), (183, .76), (205, .68), (232, .62), (255, .60)), [(0, .010), (.25, .042), (.5, .030), (.8, .012), (1, .001)], .0042)
-        B(D((112, .74), (138, .69), (158, .58), (172, .46), (190, .35), (215, .27), (240, .17)), [(0, .001), (.2, .017), (.45, .013), (.75, .012), (1, .001)], .0036)
-        B(D((100, .50), (128, .42), (156, .35), (185, .31), (212, .26)), [(0, .001), (.3, .012), (.7, .007), (1, .001)], .003)
-        B(D((172, .52), (180, .62), (178, .74)), [(0, .001), (.5, .003), (1, .001)], .0014, "glow")
-        # right leg
-        ly = [60, 130, 200, 300, 400, 500, 600, 680, 760, 820, 900, 1000, 1100, 1200, 1300]
-        ll = [172, 160, 155, 163, 173, 190, 203, 210, 185, 165, 135, 133, 140, 147, 148]
-        lr = [410, 410, 408, 402, 385, 380, 370, 355, 330, 322, 320, 300, 270, 250, 238]
-        def lp(x, y):
-            a, c = np.interp(y, ly, ll), np.interp(y, ly, lr); s = np.clip(-(2 * x - a - c) / (c - a), -.995, .995)
-            return R.at(np.degrees(np.arcsin(s)), (y - 73) / 646 if y < 719 else 1 + (y - 719) / 670)
-        G = lambda *p: np.array([lp(*q) for q in p])
-        B(G((172, 192), (220, 275), (296, 368), (345, 460), (372, 590)), [(0, .001), (.4, .024), (.7, .020), (1, .001)], .004)
-        B(np.concatenate([R.pts((205, .80), (170, .62), (135, .48), (105, .42)), G((186, 352), (262, 402), (326, 470), (368, 612))]),
-          [(0, .001), (.2, .022), (.55, .028), (.8, .016), (1, .001)], .0044)
-        B(G((205, 300), (232, 345), (268, 390)), [(0, .001), (.5, .012), (1, .001)], .0014, "glow")
-        B(G((258, 420), (277, 490), (250, 590), (213, 668), (216, 760), (206, 860), (210, 955)), [(0, .001), (.2, .0065), (.5, .005), (.8, .004), (1, .001)], .0018, "glow")
-        B(np.concatenate([R.pts((140, 1.02), (110, 1.12)), G((152, 872), (182, 945), (228, 1020), (254, 1100), (256, 1180))]),
-          [(0, .001), (.3, .016), (.55, .025), (.8, .012), (1, .001)], .004)
-        B(G((135, 955), (152, 1055), (192, 1138), (215, 1210), (226, 1300)), [(0, .001), (.45, .013), (.62, .013), (1, .001)], .002, "glow")
-        B(R.pts((108, 1.18), (136, 1.32), (160, 1.48), (172, 1.70)), [(0, .001), (.4, .017), (1, .001)], .0036)
-        # greave on her left leg
-        Lg = self.leg["l"]; kz, az = self.b.p("calf_l")[2], self.b.p("foot_l")[2]; z = lambda h: 1 + (kz - h) / (kz - az)
-        B(Lg.pts((-58, z(.352)), (-30, z(.318)), (-4, z(.276)), (4, z(.20)), (3, z(.12))), [(0, .012), (.35, .021), (.55, .014), (1, .002)], .004)
-        B(Lg.pts((62, z(.372)), (36, z(.330)), (10, z(.276)), (5, z(.20)), (4, z(.13))), [(0, .013), (.35, .018), (.55, .010), (1, .001)], .004)
-        B(Lg.pts((-75, z(.300)), (-46, z(.260)), (-22, z(.205)), (-12, z(.14))), [(0, .001), (.4, .009), (1, .001)], .003)
-        B(Lg.pts((96, z(.400)), (118, z(.33)), (142, z(.25)), (160, z(.16))), [(0, .010), (.35, .020), (1, .001)], .004)
-        B(Lg.pts((84, z(.30)), (70, z(.24)), (58, z(.17))), [(0, .001), (.5, .006), (1, .001)], .0016, "glow")
-        self.hem_pipes()
-        # stitched panel lines
-        S = self.seam
-        S(F((770, 480), (700, 520), (640, 590), (580, 690), (440, 900), (380, 960)))
-        S(F((700, 690), (672, 800), (690, 930)))
-        S(F((410, 910), (440, 1000), (520, 1120)))
-        S(np.concatenate([F((365, 950),), G((300, 130), (330, 260), (375, 390))]))
-        S(G((375, 400), (372, 520), (345, 690), (270, 800), (232, 930), (228, 1080)))
-        S(G((190, 420), (230, 520), (208, 640)))
-        S(F((560, 430), (640, 390), (720, 380)), width=.7)
-        S(D((180, .30), (180, .16), (180, .04)))
-        S(D((120, .55), (150, .30), (150, .05)))
-        S(D((-120, .55), (-150, .30), (-150, .05)))
-        S(D((-105, .72), (-98, .5), (-104, .3)))
-        S(R.pts((180, .35), (176, .9), (180, 1.4), (178, 1.8)))
-
-    def trim_male(self):
+    def trim(self):
         self.limbs(); T = self.torso; M = self.mirrored
         ys = [130, 250, 320, 400, 500, 600, 720, 860, 950, 1050, 1150]
         cs = [487, 487, 487, 487, 487, 491, 496, 507, 517, 532, 550]
@@ -535,9 +485,7 @@ class Hero:
     # -- skin ----------------------------------------------------------------
     def skin(self):
         b = self.b; t, u = ml.quads_to_tris(b.f, b.uv); n = ml.normals(b.v, t)
-        inside = self.field(b.v) > 0
-        if self.female:
-            inside |= self.greave_field(b.v) > 0
+        cover = self.covered(b.v); inside = cover > 0; self.cover = self.always_covered(b.v)
         inside &= b.weight("head") < 0.3  # ears and jaw are never covered
         inside |= self.glove_f > 0
         edge = np.concatenate([q for q, _ in self.hems + self.glove_hems])
@@ -548,16 +496,33 @@ class Hero:
             el, wr = b.p("lowerarm_" + s), b.p("hand_" + s); d = unit(wr - el); L = np.linalg.norm(wr - el)
             x = (b.v - el) @ d / L; m = ((b.v[:, 0] > 0) == (s == "l")) & (b.weight("lowerarm", "hand") > 0.5)
             depth = np.where(m & (x < 1.10) & (x > 0.34), 0.05, depth)
-        depth = np.where(b.v[:, 2] < 0.09, 1.0, depth)
+        depth = np.where(self.hidden(b.v), 1.0, depth)
         keep = ~(depth[t] > 0.014).all(1); t, u = t[keep], u[keep]
+        self.base = (b.v.copy(), b.f, b.w)
         b.v = b.v - n * (0.005 * smooth(0.001, 0.012, depth))[:, None]  # tuck covered skin under the cloth
         for name, sel in (("skin_head", self.head_tris(t, u)),):
             for nm, ss in ((name, sel), ("skin_body", ~sel)):
-                t2, (v2, n2, w2), _ = ml.compact(t[ss], b.v, n, b.w)
-                t3, u3, (v3, n3, w3), _ = ml.split_uv(t2, u[ss], v2, n2, w2)
+                t2, (v2, n2, w2, m2), _ = ml.compact(t[ss], b.v, n, b.w, self.lids)
+                t3, u3, (v3, n3, w3, m3), _ = ml.split_uv(t2, u[ss], v2, n2, w2, m2)
                 if nm == "skin_head":
                     u3 = self.head_uv(u3)
-                self.parts.append(part(v3, t3, u3, nm, w=w3, n=n3))
+                p = part(v3, t3, u3, nm, w=w3, n=n3)
+                if nm == "skin_head":
+                    p["morph"] = np.stack([m3, m3 * 0, m3 * 0], 1)
+                    p = self.refine_head(p, n) or p
+                else:
+                    p = self.refine_body(p, n, depth > 0.014) or p
+                self.parts.append(p)
+
+    def refine_head(self, p, n):
+        """A chance to replace the head surface."""
+
+    def refine_body(self, p, n, gone):
+        """The same for the body; gone marks skin nobody sees."""
+
+    def hidden(self, v):
+        """Skin that is always inside a boot."""
+        return v[:, 2] < 0.09
 
     HEAD_BOX = (np.array([0.635, 0.135]), 0.70)
 
@@ -569,8 +534,9 @@ class Hero:
         return (u - self.HEAD_BOX[0]) / self.HEAD_BOX[1]
 
     def face_parts(self):
+        import face
         b = self.b
-        for tag in ("eyes", "eyebrows", "eyelashes"):
+        for tag in ("eyes", "eyelashes"):  # brows are painted into the skin
             p = b.parts[tag]; t, u = ml.quads_to_tris(p["f"], p["uv"]); n = ml.normals(p["v"], t)
             if tag == "eyes":
                 for s in (1, -1):
@@ -579,7 +545,28 @@ class Hero:
             else:
                 w = np.zeros_like(p["w"]); w[:, b.i("head")] = 1
             t2, u2, (v2, n2, w2), _ = ml.split_uv(t, u, p["v"], n, w)
-            self.parts.append(part(v2, t2, u2, tag, w=w2, n=n2))
+            if tag == "eyelashes":
+                v2, shut = face.lashes(v2, t2, b, self.lids, self.LOWER_LASH)
+            q = part(v2, t2, u2, tag, w=w2, n=n2); q["morph"] = np.zeros((len(v2), 3, 3))
+            if tag == "eyes":
+                q["morph"][:, 1:] = face.gaze(v2)
+            else:
+                q["morph"][:, 0] = shut
+            self.parts.append(q)
+
+
+def _span(v, apex, inner=0.040, outer=0.060, ring=0.095):
+    """Stretches cloth over a spot: the surface around it is fitted and carried across, so nothing below shows."""
+    d = v - apex; r = np.linalg.norm(d, axis=1); front = d[:, 1] < 0.06
+    def terms(q):
+        x, z = q[:, 0] / ring, q[:, 2] / ring
+        return np.stack([np.ones_like(x), x, z, x * x, x * z, z * z, x ** 3, x * x * z, x * z * z, z ** 3, x ** 4, x * x * z * z, z ** 4], 1)
+    m = (r > inner * 0.85) & (r < ring) & front
+    c = np.linalg.lstsq(terms(d[m]), d[m, 1], rcond=1e-4)[0]
+    k = np.where(r < outer)[0]; t = smooth(outer, inner, r[k]); out = v.copy()
+    out[k, 1] += (terms(d[k]) @ c - d[k, 1]) * t
+    print("cloth spans", len(k), "vertices at", apex.round(3), "moved up to", round(float(np.abs(out[k, 1] - v[k, 1]).max()) * 1000, 1), "mm")
+    return out
 
 
 def _circ_smooth(r, passes):
@@ -611,16 +598,19 @@ def _grid_at(G, th, deg, k):
     return r(i) * (1 - c) + r(i + 1) * c
 
 
+# Shape error allowed per material, in metres.
+SLIM = dict(suit=0.0005, leather=0.0004, leather_arm=0.0004, silver=0.0005, skin_body=0.0004, suit_lining=0.0004, sole=0.0005, hair_cap=0.0006)
+
 if __name__ == "__main__":
-    from glb import Glb, to_godot, AXES
+    from slim import slim
     work, name = sys.argv[1:3]
+    if name.startswith("hero_female"):
+        from heroine import Heroine as Hero
     h = Hero(work, name); b = h.b
-    g = Glb()
-    g.skeleton(b.names, b.parents, np.array([AXES @ r for r in b.rot]), to_godot(b.pos))
-    surfaces = merge(h.parts)
-    for s in surfaces:
-        print("%-14s %6d tris" % (s["material"], len(s["f"])))
+    soft = [p for p in h.parts if not p.get("gear")] if h.female else h.parts; stiff = [p for p in h.parts if p.get("gear")] if h.female else []
+    surfaces = merge(soft) + [dict(s, gear=True) for s in merge(stiff)]; full = surfaces; surfaces = []
+    for s in full:
+        q = slim(s, SLIM[s["material"]]) if s["material"] in SLIM else s; surfaces.append(q)
+        print("%-14s %6d tris, was %6d" % (s["material"], len(q["f"]), len(s["f"])))
     print("total", sum(len(s["f"]) for s in surfaces))
-    g.mesh("Body", surfaces)
-    g.save(f"{work}/{name}_raw.glb")
-    pickle.dump(dict(names=b.names, parents=b.parents, rot=b.rot, pos=b.pos, lines=h.lines, head_box=h.HEAD_BOX, surfaces=surfaces, suit=(h.suitsurf.v, h.suitsurf.t)), open(f"{work}/{name}_build.pkl", "wb"))
+    pickle.dump(dict(base=h.base, cover=h.cover, names=b.names, parents=b.parents, rot=b.rot, pos=b.pos, lines=h.lines, head_box=h.HEAD_BOX, shapes=("blink", "look_x", "look_y"), surfaces=surfaces, suit=(h.suitsurf.v, h.suitsurf.t)), open(f"{work}/{name}_build.pkl", "wb"))

@@ -1,6 +1,6 @@
 # TIDAL REIGN — Project Documentation Pack
 
-**Project status:** Pre-production / concept definition  
+**Project status:** All four levels, the boss and the ending are built and playable (December 2026)  
 **Working title:** Tidal Reign (not trademark-cleared)  
 **Target:** Windows PC, single-player, third-person action-adventure  
 **Engine:** Godot 4.x, GDScript initially  
@@ -9,7 +9,7 @@
 
 ## Purpose
 
-This pack is the project's current source of truth for design intent, technical direction, art direction, audio, gameplay systems, production, and testing. It is a planning baseline, not a claim that the game is already implemented.
+This pack is the project's current source of truth for design intent, technical direction, art direction, audio, gameplay systems, production, and testing. Documents 01-10 are the plan. Documents 11 and 12 describe what was built, and win where they differ.
 
 Read these documents in order:
 
@@ -22,6 +22,9 @@ Read these documents in order:
 7. `07_PRODUCTION_ROADMAP.md`
 8. `08_QUALITY_ASSURANCE.md`
 9. `09_AI_AGENT_WORKING_RULES.md`
+10. `10_STORY_AND_MISSIONS.md`
+11. `11_IMPLEMENTATION_CONTRACTS.md`
+12. `12_LEVEL_LAYOUTS.md`
 
 ## Locked decisions
 

@@ -12,22 +12,22 @@ points = PackedVector3Array(0.54, 0.66, 0.21, 0.54, 0.66, -0.21, -0.54, 0.66, 0.
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mqtmb"]
 points = PackedVector3Array(0, 1.01, -0.36, -0.18, 1.01, -0.31179327, 0, 1.1099999, -0.36, 0.18, 1.01, -0.31179327, -0.18, 1.1099999, -0.31179327, -0.31179327, 1.01, -0.18, 0.18, 1.1099999, -0.31179327, 0.31172276, 1.01, -0.18, -0.31179327, 1.1099999, -0.18, -0.36, 1.01, 0, 0.31172276, 1.1099999, -0.18, 0.36, 1.01, 0, -0.36, 1.1099999, 0, -0.31179327, 1.01, 0.18, 0.36, 1.1099999, 0, 0.31172276, 1.01, 0.18, -0.31179327, 1.1099999, 0.18, -0.18, 1.01, 0.31172276, 0.31172276, 1.1099999, 0.18, 0.18, 1.01, 0.31172276, -0.18, 1.1099999, 0.31172276, 0, 1.01, 0.36, 0.18, 1.1099999, 0.31172276, 0, 1.1099999, 0.36)
 
-[node name="ValveWheel" type="StaticBody3D" unique_id=1634212670]
+[node name="ValveWheel" type="StaticBody3D" unique_id=1312413920]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=666749283]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1925653805]
 mesh = ExtResource("1_wjm7y")
 
-[node name="Wheel" type="MeshInstance3D" parent="." unique_id=1691762909]
+[node name="Wheel" type="MeshInstance3D" parent="." unique_id=1609147203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
 mesh = ExtResource("2_h6eao")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=37838660]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1050391173]
 shape = SubResource("ConvexPolygonShape3D_wnh71")
 
-[node name="Collision2" type="CollisionShape3D" parent="." unique_id=1854260652]
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=2113245971]
 shape = SubResource("ConvexPolygonShape3D_nn2dk")
 
-[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1471714250]
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1604282277]
 shape = SubResource("ConvexPolygonShape3D_mqtmb")

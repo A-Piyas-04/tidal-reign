@@ -5,11 +5,18 @@ uniform ivec2 sheet = ivec2(1, 1);
 uniform int facing_mode = 1;
 // Whether the sheet plays through over a particle's life, or each picks one frame.
 uniform bool play_sheet = true;
+// Pictures of water standing on a surface: how far down that surface lies (0 is off).
+// The sea is not in the depth texture, so the foot is faded here instead.
+uniform float foot : hint_range(0.0, 1.0) = 0.0;
 instance uniform float size_scale = 1.0;
 varying vec2 frame_a;
 varying vec2 frame_b;
 varying float frame_mix;
 varying float turn;
+
+float foot_fade(vec2 frame) {
+	return foot > 0.0 ? smoothstep(0.0, 0.17, foot - fract(frame.y * float(sheet.y))) : 1.0;
+}
 
 mat4 face_camera(mat4 view, mat4 inv_view, mat4 model, float angle) {
 	mat4 result = view * model;

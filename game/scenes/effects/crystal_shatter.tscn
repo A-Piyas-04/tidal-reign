@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/effects/one_shot_effect.gd" id="1_mvpit"]
 [ext_resource type="Material" path="res://resources/materials/effects/crystal_shard.tres" id="2_t0b6u"]
@@ -46,8 +46,15 @@ scale_curve = SubResource("CurveTexture_r4svb")
 color_ramp = SubResource("GradientTexture1D_ighxu")
 anim_offset_max = 1.0
 
-[sub_resource type="PrismMesh" id="PrismMesh_bceq0"]
-size = Vector3(0.09, 0.24, 0.07)
+[sub_resource type="ArrayMesh" id="ArrayMesh_bceq0"]
+_surfaces = [{
+"aabb": AABB(-0.045, -0.12, -0.035, 0.09, 0.24, 0.07),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("7FE4vTEIrL1CYOU7vXSTvL10kz0pXA897FE4PaabxLwyCKw87FE4PaabxLwyCKw8vXSTvL10kz0pXA897FG4PI/C9T1CYOW77FG4PI/C9T1CYOW7vXSTvL10kz0pXA89JQYBvb10Ez0pXA+9JQYBvb10Ez0pXA+9vXSTvL10kz0pXA897FE4vTEIrL1CYOU77FE4vTEIrL1CYOU77FE4PaabxLwyCKw8vXQTPI/C9b1CYOW8vXQTPI/C9b1CYOW87FE4PaabxLwyCKw87FG4PI/C9T1CYOW7vXQTPI/C9b1CYOW87FG4PI/C9T1CYOW7JQYBvb10Ez0pXA+9vXQTPI/C9b1CYOW8JQYBvb10Ez0pXA+97FE4vTEIrL1CYOU7t3vMbcqTloC3e8xtypOWgLd7zG3Kk5aA9qttk6VVJ6r2q22TpVUnqvarbZOlVSeq7y9YuwZbeavvL1i7Blt5q+8vWLsGW3mr+BpojyeJrbf4GmiPJ4mtt/gaaI8nia23DJFFVug/9ZAMkUVW6D/1kAyRRVboP/WQSv9ot9qpfbBK/2i32ql9sEr/aLfaqX2wevrT22mjeJZ6+tPbaaN4lnr609tpo3iW4A+DMnJUn6zgD4MyclSfrOAPgzJyVJ+s")
+}]
 
 [sub_resource type="Gradient" id="Gradient_1sngo"]
 offsets = PackedFloat32Array(0, 0.001, 0.5, 1)
@@ -140,11 +147,11 @@ anim_offset_max = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_a3iw7"]
 
-[node name="CrystalShatter" type="Node3D" unique_id=229809590]
+[node name="CrystalShatter" type="Node3D" unique_id=2136379471]
 script = ExtResource("1_mvpit")
 duration = 1.9
 
-[node name="Shards" type="GPUParticles3D" parent="." unique_id=1757901137]
+[node name="Shards" type="GPUParticles3D" parent="." unique_id=194090376]
 material_override = ExtResource("2_t0b6u")
 cast_shadow = 0
 emitting = false
@@ -156,9 +163,9 @@ randomness = 0.3
 fixed_fps = 60
 visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_vg8el")
-draw_pass_1 = SubResource("PrismMesh_bceq0")
+draw_pass_1 = SubResource("ArrayMesh_bceq0")
 
-[node name="Glints" type="GPUParticles3D" parent="." unique_id=541770007]
+[node name="Glints" type="GPUParticles3D" parent="." unique_id=1839824812]
 material_override = ExtResource("3_l5q6n")
 cast_shadow = 0
 emitting = false
@@ -172,7 +179,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_66qii")
 draw_pass_1 = SubResource("QuadMesh_e6vxh")
 
-[node name="Dust" type="GPUParticles3D" parent="." unique_id=101699850]
+[node name="Dust" type="GPUParticles3D" parent="." unique_id=156532851]
 material_override = ExtResource("4_mn8ci")
 cast_shadow = 0
 emitting = false
@@ -185,7 +192,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_j60j0")
 draw_pass_1 = SubResource("QuadMesh_wscxa")
 
-[node name="Shock" type="MeshInstance3D" parent="." unique_id=1216543448]
+[node name="Shock" type="MeshInstance3D" parent="." unique_id=1246005039]
 visible = false
 material_override = ExtResource("5_clbpb")
 cast_shadow = 0
@@ -193,7 +200,7 @@ mesh = SubResource("QuadMesh_qvbgg")
 script = ExtResource("6_vslaq")
 life = 0.35
 
-[node name="Core" type="GPUParticles3D" parent="." unique_id=567072770]
+[node name="Core" type="GPUParticles3D" parent="." unique_id=1501283842]
 material_override = ExtResource("3_l5q6n")
 cast_shadow = 0
 emitting = false
@@ -207,7 +214,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_pismm")
 draw_pass_1 = SubResource("QuadMesh_a3iw7")
 
-[node name="Flash" type="OmniLight3D" parent="." unique_id=1054639178]
+[node name="Flash" type="OmniLight3D" parent="." unique_id=1976141062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 visible = false
 light_color = Color(0.25, 0.85, 1, 1)

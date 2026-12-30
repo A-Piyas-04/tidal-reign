@@ -77,7 +77,7 @@ class Glb:
         self.arm = arm
         return arm
 
-    def mesh(self, name, surfaces):
+    def mesh(self, name, surfaces, shapes=()):
         """surfaces: dicts with v, n, uv, f (tri), material and optional uv2, color, w, tan."""
         prims = []
         for s in surfaces:
@@ -96,9 +96,13 @@ class Glb:
                 ww = np.take_along_axis(w, idx, 1); ww[ww < 0.004] = 0; ww /= ww.sum(1, keepdims=True)
                 at["JOINTS_0"] = self._acc(np.where(ww > 0, idx, 0), 5123, "VEC4", 34962)
                 at["WEIGHTS_0"] = self._acc(ww, 5126, "VEC4", 34962)
-            prims.append(dict(attributes=at, material=self.material(s["material"]),
+            targets = {}
+            if s.get("morph") is not None:  # verts x shapes x 3; normals follow in s["morph_n"]
+                targets = dict(targets=[dict(POSITION=self._acc(to_godot(s["morph"][:, k]), 5126, "VEC3", 34962, True),
+                                             NORMAL=self._acc(to_godot(s["morph_n"][:, k]), 5126, "VEC3", 34962)) for k in range(s["morph"].shape[1])])
+            prims.append(dict(**targets, attributes=at, material=self.material(s["material"]),
                               indices=self._acc(np.asarray(s["f"]).reshape(-1), 5125, "SCALAR", 34963)))
-        self.j["meshes"].append(dict(name=name, primitives=prims))
+        self.j["meshes"].append(dict(name=name, primitives=prims, **(dict(weights=[0.0] * len(shapes), extras=dict(targetNames=list(shapes))) if shapes else {})))
         kw = dict(name=name, mesh=len(self.j["meshes"]) - 1)
         if "skins" in self.j and surfaces[0].get("w") is not None:
             kw["skin"] = 0

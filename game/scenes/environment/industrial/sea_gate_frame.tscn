@@ -11,14 +11,14 @@ points = PackedVector3Array(4.5, 9.7, 1.3, 3, 9.7, 1.3, 4.5, 0, 1.3, 4.5, 9.7, -
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5772o"]
 points = PackedVector3Array(4.5, 9.75, 1.3, 4.5, 9.75, -1.3, -4.5, 9.75, 1.3, 4.5, 7.0499997, 1.3, 4.5, 7.0499997, -1.3, -4.5, 9.75, -1.3, -4.5, 7.0499997, 1.3, -4.5, 7.0499997, -1.3)
 
-[node name="SeaGateFrame" type="StaticBody3D" unique_id=1753437051]
+[node name="SeaGateFrame" type="StaticBody3D" unique_id=1117052860]
 collision_mask = 0
 metadata/surface = "rock"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=781281740]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1239953262]
 mesh = ExtResource("1_ai4wu")
 
-[node name="LightLeft" type="OmniLight3D" parent="." unique_id=479059599]
+[node name="LightLeft" type="OmniLight3D" parent="." unique_id=2045694115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4.4, -1.7)
 light_color = Color(1, 0.55, 0.2, 1)
 light_energy = 1.4
@@ -28,7 +28,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 15.0
 omni_range = 7.0
 
-[node name="LightRight" type="OmniLight3D" parent="." unique_id=572995381]
+[node name="LightRight" type="OmniLight3D" parent="." unique_id=1386569488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 4.4, -1.7)
 light_color = Color(1, 0.55, 0.2, 1)
 light_energy = 1.4
@@ -38,11 +38,11 @@ distance_fade_begin = 45.0
 distance_fade_length = 15.0
 omni_range = 7.0
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=381813012]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1354751085]
 shape = SubResource("ConvexPolygonShape3D_dln7b")
 
-[node name="Collision2" type="CollisionShape3D" parent="." unique_id=2073669370]
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=2084944421]
 shape = SubResource("ConvexPolygonShape3D_xytw4")
 
-[node name="Collision3" type="CollisionShape3D" parent="." unique_id=397472137]
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1824541100]
 shape = SubResource("ConvexPolygonShape3D_5772o")

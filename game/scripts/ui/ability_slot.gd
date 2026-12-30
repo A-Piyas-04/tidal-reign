@@ -49,6 +49,9 @@ func _process(delta: float) -> void:
 	# Very short cooldowns would only flicker, so they always show as ready.
 	if definition.cooldown < 1.0:
 		ready = 1.0
+	if _ability is Vortex and _ability.is_active:
+		# Runs down while the whirlpool lasts.
+		ready = (_ability as Vortex).time_left() / definition.duration
 	if ready >= 1.0 and not _was_ready:
 		flash()
 	_was_ready = ready >= 1.0

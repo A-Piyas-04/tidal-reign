@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://resources/materials/effects/fall_marker.tres" id="1_tdx83"]
+[ext_resource type="Material" path="res://resources/materials/effects/fall_shaft.tres" id="2_oup3l"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1tlnx"]
+size = Vector2(4.012, 4.012)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wv70w"]
+top_radius = 1.55
+bottom_radius = 1.55
+height = 27.0
+radial_segments = 32
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="DebrisMarker" type="Node3D" unique_id=1130497789]
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=1278109434]
+material_override = ExtResource("1_tdx83")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_1tlnx")
+
+[node name="Shaft" type="MeshInstance3D" parent="." unique_id=170944597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+material_override = ExtResource("2_oup3l")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_wv70w")

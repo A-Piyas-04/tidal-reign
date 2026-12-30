@@ -44,6 +44,13 @@ func animate(beat: float, power: float, turn: float, delta: float) -> void:
 		mesh.set_instance_shader_parameter(&"life", _life)
 
 
+## Fins laid back from 0 to 1, and the bend of the body (one over its radius).
+func set_shape(fold: float, curl: float) -> void:
+	for mesh in _meshes:
+		mesh.set_instance_shader_parameter(&"fold", fold)
+		mesh.set_instance_shader_parameter(&"curl", curl)
+
+
 func set_telegraph(amount: float) -> void:
 	for mesh in _meshes:
 		mesh.set_instance_shader_parameter(&"telegraph", amount)

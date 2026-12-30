@@ -5,14 +5,14 @@
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hxkrq"]
 points = PackedVector3Array(-0.33, 0, -0.2, -0.33, 0.34, -0.2, 0.33, 0, -0.2, -0.33, 0, 0.2, -0.33, 0.34, 0.2, 0.33, 0.34, -0.2, 0.33, 0, 0.2, 0.33, 0.34, 0.2)
 
-[node name="RadioSet" type="StaticBody3D" unique_id=254748131]
+[node name="RadioSet" type="StaticBody3D" unique_id=359424277]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1852450907]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1251450653]
 mesh = ExtResource("1_on6w4")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=911544831]
+[node name="Light" type="OmniLight3D" parent="." unique_id=945856356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.3, -0.4)
 light_color = Color(0.25, 0.85, 1, 1)
 light_energy = 0.35
@@ -22,5 +22,5 @@ distance_fade_begin = 45.0
 distance_fade_length = 15.0
 omni_range = 1.6
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=226725206]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=2105361188]
 shape = SubResource("ConvexPolygonShape3D_hxkrq")

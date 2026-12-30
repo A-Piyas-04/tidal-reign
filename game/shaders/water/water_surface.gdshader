@@ -29,6 +29,8 @@ group_uniforms reflection;
 uniform bool screen_reflections = true;
 
 group_uniforms underside;
+// Set by UnderwaterView: what the ceiling dissolves into when it is far overhead.
+uniform vec3 deep_color : source_color = vec3(0.06, 0.24, 0.36);
 uniform sampler2D sky_panorama : source_color, filter_linear_mipmap, repeat_enable, hint_default_black;
 uniform bool has_panorama = false;
 uniform float sky_rotation = 0.0;
@@ -183,7 +185,8 @@ void fragment() {
 			vec4 centre = textureLod(wake_map, uv, 0.0);
 			float right = textureLod(wake_map, uv + vec2(texel.x, 0.0), 0.0).g;
 			float below = textureLod(wake_map, uv + vec2(0.0, texel.y), 0.0).g;
-			wake_foam = centre.r * fade;
+			// Many patches overlap behind a fast mover: keep the lace visible.
+			wake_foam = centre.r / (1.0 + centre.r * 0.6) * fade;
 			slope += clamp(vec2(right - centre.g, below - centre.g) * 5.0, -0.7, 0.7) * fade;
 		}
 	}
@@ -220,7 +223,7 @@ void fragment() {
 		vec3 through = exp(-absorption * path);
 		vec3 behind = textureLod(screen_texture, bent_uv, 0.0).rgb;
 		float floor_depth = max(still_height - floor_world.y, 0.0);
-		if (floor_depth < 14.0 && distance_to_eye < 90.0) {
+		if (floor_depth < 14.0 && path < 24.0 && distance_to_eye < 90.0) {
 			vec2 projected = floor_world.xz + sun_direction.xz / max(sun_direction.y, 0.25) * floor_depth;
 			float pattern = caustics(projected, distance_to_eye * 0.05);
 			behind *= 1.0 + (pattern - 0.35) * smoothstep(0.05, 0.6, floor_depth) * exp(-floor_depth * 0.16) * 1.5 * min(dot(sun_color, vec3(0.33)), 1.0);
@@ -233,15 +236,20 @@ void fragment() {
 		vec3 lace_far = texture(foam_texture, point * 0.071 - vec2(0.0, wave_time * 0.004)).rgb;
 		float swash = sin(shallow * 7.0 / max(shore_foam_width, 0.05) + wave_time * 1.1 + lace_far.b * 7.0) * 0.5 + 0.5;
 		float edge = 1.0 - smoothstep(0.0, shore_foam_width * (0.35 + gusts + lace_far.b * 0.5), shallow);
-		float shore = max(edge * edge * 0.85, (1.0 - smoothstep(0.0, shore_foam_width * 2.2, shallow)) * swash * 0.8);
+		float shore = max(edge * edge * (0.44 + 0.22 * swash), (1.0 - smoothstep(0.0, shore_foam_width * 2.2, shallow)) * swash * 0.62);
+		// On flat sand the last centimetres are a clear film behind a bright, ragged lip.
+		float uneven = shallow + (lace_near.b - 0.5) * 0.05 + (lace_far.b - 0.5) * 0.07;
+		float film = smoothstep(0.0, 0.06, min(uneven, shallow * 3.0));
+		shore = max(shore, (1.0 - smoothstep(0.0, 0.07, abs(uneven - 0.08))) * 0.8);
 		shore *= 1.0 - smoothstep(120.0, 400.0, distance_to_eye);
-		float breaking = crest_foam * smoothstep(0.22, 0.75, crest + (gusts - 0.5) * 0.9 + broad.z * 0.25);
-		float streaks = crest_foam * smoothstep(0.55, 0.95, gusts) * 0.45;
+		float breaking = crest_foam * smoothstep(0.42, 1.0, crest + (gusts - 0.5) * 0.7 + (lace_far.r - 0.5) * 0.45 + broad.z * 0.2);
+		breaking *= 0.45 + 0.4 * lace_far.b;
+		float streaks = crest_foam * smoothstep(0.5, 0.95, gusts) * 0.42;
 		float amount = clamp(max(max(shore, wake_foam), max(breaking, streaks)), 0.0, 1.0);
 		float pattern = max(lace_near.r * 0.75 + lace_near.g * 0.35, lace_far.r * 0.7);
 		pattern = mix(pattern, 0.45, smoothstep(0.03, 0.4, footprint));
 		float foam = smoothstep(1.0 - amount, 1.6 - amount, pattern + amount * 0.42) * smoothstep(0.0, 0.08, amount);
-		foam = clamp(foam + amount * amount * 0.3 * lace_near.g, 0.0, 0.94);
+		foam = clamp(foam + amount * amount * 0.3 * lace_near.g, 0.0, 0.94) * film;
 
 		// Light through the crests, strongest when looking towards the sun.
 		float towards_sun = pow(clamp(dot(-world_view, normalize(sun_direction + up_normal * 0.35)), 0.0, 1.0), 3.0);
@@ -263,7 +271,9 @@ void fragment() {
 		EMISSION = (behind * through + glow * (1.0 - through.r)) * (1.0 - fresnel) * (1.0 - foam);
 		EMISSION += mirrored.rgb * fresnel * mirrored.a * (1.0 - foam);
 		ROUGHNESS = mix(clamp(sqrt(0.0035 + lost * 1.4), 0.05, 0.42), 0.75, foam);
-		SPECULAR = 0.36 * (1.0 - mirrored.a) * (1.0 - foam * 0.6);
+		SPECULAR = 0.36 * (1.0 - mirrored.a) * (1.0 - foam * 0.6) * film;
+		ALBEDO *= film;
+		EMISSION = mix(textureLod(screen_texture, SCREEN_UV, 0.0).rgb, EMISSION, film);
 	} else {
 		// From below: a bright window overhead, a mirror of the deep around it.
 		vec3 down_normal = -normalize(vec3(-slope.x * 0.75, 1.0, -slope.y * 0.75));
@@ -299,5 +309,9 @@ void fragment() {
 		METALLIC = 1.0;
 		ROUGHNESS = 0.12;
 		EMISSION = filtered * (1.0 - mirror) + veil * mirror + mirrored.rgb * mirrored.a * mirror * vec3(0.55, 0.9, 1.0);
+		// Seen from the deep, the ceiling is only a paler colour overhead.
+		float lost_above = smoothstep(26.0, 70.0, world_position.y - CAMERA_POSITION_WORLD.y);
+		ALBEDO *= 1.0 - lost_above;
+		EMISSION = mix(EMISSION, deep_color, lost_above);
 	}
 }

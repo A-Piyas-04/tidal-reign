@@ -5,22 +5,12 @@
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ch4bq"]
 points = PackedVector3Array(-2, 0, -2, -2, 0.4, -2, 2, 0, -2, -2, 0, 2, -2, 0.4, 2, 2, 0.4, -2, 2, 0, 2, 2, 0.4, 2)
 
-[node name="Ceiling4x4" type="StaticBody3D" unique_id=817294186]
+[node name="Ceiling4x4" type="StaticBody3D" unique_id=1127384289]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1937971446]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=695225222]
 mesh = ExtResource("1_2lvom")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=1329852845]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
-light_color = Color(0.82, 0.93, 1, 1)
-light_energy = 1.6
-light_specular = 0.25
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 15.0
-omni_range = 7.5
-
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1101134266]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1275302014]
 shape = SubResource("ConvexPolygonShape3D_ch4bq")

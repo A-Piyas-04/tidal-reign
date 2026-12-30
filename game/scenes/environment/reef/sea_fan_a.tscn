@@ -2,7 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/environments/reef/sea_fan_a.res" id="1_j7b1h"]
 
-[node name="SeaFanA" type="Node3D" unique_id=566127035]
+[node name="SeaFanA" type="Node3D" unique_id=430492955]
+metadata/surface = "rock"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1400552525]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=173866297]
 mesh = ExtResource("1_j7b1h")

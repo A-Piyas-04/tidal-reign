@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://resources/materials/effects/maelstrom.tres" id="1_dmuc6"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effect_tube.res" id="2_k1mex"]
+[ext_resource type="Material" path="res://resources/materials/effects/bubble.tres" id="3_n4xmg"]
+
+[sub_resource type="Gradient" id="Gradient_e6itu"]
+offsets = PackedFloat32Array(0, 0.1, 0.7, 1)
+colors = PackedColorArray(0.85, 0.95, 1, 0, 0.85, 0.95, 1, 0.8, 0.85, 0.95, 1, 0.8, 0.85, 0.95, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_entqw"]
+gradient = SubResource("Gradient_e6itu")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rsi2h"]
+lifetime_randomness = 0.35
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 14.0
+emission_ring_radius = 9.0
+emission_ring_inner_radius = 6.75
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 0.4
+initial_velocity_max = 1.0
+gravity = Vector3(0, 1.6, 0)
+tangential_accel_min = 6.3
+tangential_accel_max = 9.0
+scale_min = 0.06
+scale_max = 0.22
+color_ramp = SubResource("GradientTexture1D_entqw")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_gd0xi"]
+
+[node name="Maelstrom" type="Node3D" unique_id=900297354]
+
+[node name="Sheet1" type="MeshInstance3D" parent="." unique_id=1498887129]
+material_override = ExtResource("1_dmuc6")
+cast_shadow = 0
+custom_aabb = AABB(-24, 0, -24, 48, 32, 48)
+instance_shader_parameters/seed = 0.0
+mesh = ExtResource("2_k1mex")
+
+[node name="Sheet2" type="MeshInstance3D" parent="." unique_id=2130104331]
+material_override = ExtResource("1_dmuc6")
+cast_shadow = 0
+custom_aabb = AABB(-24, 0, -24, 48, 32, 48)
+instance_shader_parameters/seed = 0.5
+mesh = ExtResource("2_k1mex")
+
+[node name="Sheet3" type="MeshInstance3D" parent="." unique_id=82571177]
+material_override = ExtResource("1_dmuc6")
+cast_shadow = 0
+custom_aabb = AABB(-24, 0, -24, 48, 32, 48)
+instance_shader_parameters/seed = 1.0
+mesh = ExtResource("2_k1mex")
+
+[node name="Bubbles" type="GPUParticles3D" parent="." unique_id=75870978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+material_override = ExtResource("3_n4xmg")
+cast_shadow = 0
+amount = 260
+lifetime = 3.0
+randomness = 0.6
+fixed_fps = 60
+visibility_aabb = AABB(-30, -10, -30, 60, 50, 60)
+process_material = SubResource("ParticleProcessMaterial_rsi2h")
+draw_pass_1 = SubResource("QuadMesh_gd0xi")

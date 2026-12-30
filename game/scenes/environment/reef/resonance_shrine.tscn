@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/resonance_shrine.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/environment/reef/resonance_shrine_base.tscn" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/reef/resonance_crystal.res" id="3"]
+
+[node name="ResonanceShrine" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Base" parent="." instance=ExtResource("2")]
+
+[node name="Crystal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = ExtResource("3")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 4.0
+light_specular = 0.3
+omni_range = 9.0

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/shock.gdshader" id="1_hy7su"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hy7su")
+shader_parameter/tint = Color(1, 0.75, 0.5, 1)
+shader_parameter/strength = 0.05
+shader_parameter/glow = 1.6
+shader_parameter/cover = 0.45

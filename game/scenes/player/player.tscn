@@ -24,6 +24,8 @@
 [ext_resource type="Resource" path="res://resources/abilities/blade_swing_1.tres" id="41"]
 [ext_resource type="Resource" path="res://resources/abilities/blade_swing_2.tres" id="42"]
 [ext_resource type="Resource" path="res://resources/abilities/blade_swing_3.tres" id="43"]
+[ext_resource type="Resource" path="res://resources/abilities/blade_swing_4.tres" id="44"]
+[ext_resource type="Resource" path="res://resources/abilities/blade_swing_5.tres" id="45"]
 [ext_resource type="Script" path="res://scripts/interaction/interactor.gd" id="13"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
@@ -68,7 +70,7 @@ definition = ExtResource("21")
 [node name="TidalBlade" type="Node" parent="Abilities"]
 script = ExtResource("22")
 definition = ExtResource("23")
-swings = Array[ExtResource("40")]([ExtResource("41"), ExtResource("42"), ExtResource("43")])
+swings = Array[ExtResource("40")]([ExtResource("41"), ExtResource("42"), ExtResource("43"), ExtResource("44"), ExtResource("45")])
 
 [node name="HydroShield" type="Node" parent="Abilities"]
 script = ExtResource("24")

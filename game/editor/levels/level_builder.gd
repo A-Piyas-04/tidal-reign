@@ -96,6 +96,115 @@ func light(parent: Node, at: Vector3, color: Color, energy: float, reach: float,
 	return made
 
 
+## Points down unless [param direction] says otherwise.
+func spot(parent: Node, at: Vector3, color: Color, energy: float, reach: float, angle: float, shadow: bool = false, direction: Vector3 = Vector3.DOWN) -> SpotLight3D:
+	var made := SpotLight3D.new()
+	made.light_color = color
+	made.light_energy = energy
+	made.spot_range = reach
+	made.spot_angle = angle
+	made.spot_attenuation = 1.0
+	made.shadow_enabled = shadow
+	made.basis = Basis.looking_at(direction, Vector3.RIGHT if absf(direction.y) > 0.9 else Vector3.UP)
+	made.position = at
+	add(made, parent, "Spot")
+	return made
+
+
+func tiles(parent: Node, tiles_name: String) -> LevelTiles:
+	return LevelTiles.new(self, parent, tiles_name)
+
+
+## A flat wall with a round hole, for tunnels that open into square rooms.
+func plate(parent: Node, center: Vector3, size: Vector2, hole: float, material: Material, file: String, yaw: float = 0.0, hole_at: Vector2 = Vector2.ZERO) -> void:
+	var angles: Array[float] = []
+	for i in 48:
+		angles.append(TAU * i / 48.0)
+	for corner: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1), Vector2(1, -1)]:
+		angles.append(fposmod((corner * size * 0.5 - hole_at).angle(), TAU))
+	angles.sort()
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in angles.size():
+		var corners: Array[Vector2] = []
+		for angle: float in [angles[i], angles[(i + 1) % angles.size()]]:
+			var way := Vector2.from_angle(angle)
+			var far := INF
+			for axis in 2:
+				if absf(way[axis]) > 0.0001:
+					far = minf(far, (signf(way[axis]) * size[axis] * 0.5 - hole_at[axis]) / way[axis])
+			corners.append(hole_at + way * hole)
+			corners.append(hole_at + way * far)
+		for side: float in [-1.0, 1.0]:
+			var order := [0, 1, 2, 2, 1, 3] if side < 0.0 else [0, 2, 1, 2, 3, 1]
+			for index: int in order:
+				tool.set_color(Color(1, 0, 0))
+				tool.set_normal(Vector3(0, 0, side))
+				tool.set_uv(corners[index])
+				tool.add_vertex(Vector3(corners[index].x, corners[index].y, side * 0.05))
+	_solid(parent, tool, material, file, center, yaw, "Plate")
+
+
+## A flat ring, seen from above, or from below when [param ceiling] is set.
+func ring(parent: Node, center: Vector3, inner: float, outer: float, ceiling: bool, material: Material, file: String) -> void:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var steps := maxi(int((outer - inner) / 2.0), 1)
+	for i in 96:
+		for s in steps:
+			var corners: Array[Vector3] = []
+			for a: int in [i, i + 1]:
+				for r: int in [s, s + 1]:
+					var way := Vector2.from_angle(TAU * a / 96.0) * lerpf(inner, outer, float(r) / steps)
+					corners.append(Vector3(way.x, 0.0, way.y))
+			for index: int in ([0, 1, 2, 2, 1, 3] if not ceiling else [0, 2, 1, 2, 3, 1]):
+				tool.set_color(Color(1, 0, 0))
+				tool.set_normal(Vector3.DOWN if ceiling else Vector3.UP)
+				tool.set_uv(Vector2(corners[index].x, corners[index].z))
+				tool.add_vertex(corners[index])
+	_solid(parent, tool, material, file, center, 0.0, "Ceiling" if ceiling else "Floor")
+
+
+func column(parent: Node, center: Vector3, radius: float, height: float, material: Material) -> void:
+	var body := StaticBody3D.new()
+	body.position = center
+	body.set_meta(&"surface", "rock")
+	add(body, parent, "Column")
+	var view := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius * 1.06
+	mesh.height = height
+	view.mesh = mesh
+	view.material_override = material
+	add(view, body, "Mesh")
+	var collision := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = height
+	collision.shape = shape
+	add(collision, body, "Shape")
+
+
+func _solid(parent: Node, tool: SurfaceTool, material: Material, file: String, center: Vector3, yaw: float, node_name: String) -> void:
+	tool.index()
+	tool.generate_tangents()
+	var body := StaticBody3D.new()
+	body.position = center
+	body.rotation.y = deg_to_rad(yaw)
+	body.set_meta(&"surface", "metal")
+	add(body, parent, node_name)
+	var view := MeshInstance3D.new()
+	view.mesh = save_resource(tool.commit(), file)
+	view.material_override = material
+	add(view, body, "Mesh")
+	var collision := CollisionShape3D.new()
+	var shape := view.mesh.create_trimesh_shape()
+	shape.backface_collision = true
+	collision.shape = shape
+	add(collision, body, "Shape")
+
+
 ## A fight: waves of [scene path, position, delay].
 func encounter(path: String, at: Vector3, waves: Array, music: StringName = &"mus_combat", after: StringName = &"") -> Encounter:
 	var made := Encounter.new()
@@ -201,12 +310,15 @@ func cave(parent: Node, rings: Array, material: Material, file: String, sides: i
 
 
 ## Lets marines find their way inside [param area], over all fixed collision there.
-func navigation(area: AABB, path: String) -> void:
+## With [param carrier], over that moving body instead, and the paths move with it.
+func navigation(area: AABB, path: String, carrier: Node3D = null) -> void:
 	var source := NavigationMeshSourceGeometryData3D.new()
 	for node in root.find_children("*", "CollisionShape3D", true, false):
 		var collision := node as CollisionShape3D
 		var body := collision.get_parent()
-		if not body is StaticBody3D or body is AnimatableBody3D or body is BreakableTarget:
+		if carrier and body != carrier:
+			continue
+		if not carrier and (not body is StaticBody3D or body is BreakableTarget or _is_moving(body)):
 			continue
 		var place := Transform3D.IDENTITY
 		var up: Node = collision
@@ -234,7 +346,16 @@ func navigation(area: AABB, path: String) -> void:
 	print("navigation polygons ", mesh.get_polygon_count())
 	var region := NavigationRegion3D.new()
 	region.navigation_mesh = save_resource(mesh, path)
-	add(region, root, "Navigation")
+	add(region, carrier if carrier else root, "Navigation")
+
+
+## Doors and gates, and whatever hangs on them.
+func _is_moving(node: Node) -> bool:
+	while node and node != root:
+		if node is AnimatableBody3D:
+			return true
+		node = node.get_parent()
+	return false
 
 
 static func _bounds(faces: PackedVector3Array) -> AABB:
@@ -310,6 +431,7 @@ func save(path: String) -> void:
 	var packed := PackedScene.new()
 	var result := packed.pack(root)
 	if result == OK:
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
 		result = ResourceSaver.save(packed, path)
 	print("saved %s: %s" % [path, error_string(result)])
 

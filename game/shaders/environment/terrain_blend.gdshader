@@ -51,48 +51,91 @@ void vertex() {
 
 // Two offset copies blended by noise hide the repeat.
 vec3 varied(sampler2D map, vec2 uv, float mask) {
+	if (mask < 0.01) {
+		return texture(map, uv).rgb;
+	}
+	if (mask > 0.99) {
+		return texture(map, uv.yx * 0.83 + 0.41).rgb;
+	}
 	return mix(texture(map, uv).rgb, texture(map, uv.yx * 0.83 + 0.41).rgb, mask);
 }
 
 void fragment() {
 	vec3 normal = normalize(world_normal);
+	// Seen through this much water nothing is left of it but the water's own colour.
+	float eye_above = CAMERA_POSITION_WORLD.y - water_height;
+	float drop = water_height - world_position.y;
+	bool is_hidden = eye_above > 1.5 && drop > 2.0 && drop / (drop + eye_above) * length(VERTEX) > 34.0;
+	if (is_hidden) {
+		ALBEDO = sand_tint * 0.12;
+		ROUGHNESS = 1.0;
+	} else {
 	vec3 weights = pow(abs(normal), vec3(5.0));
 	weights /= weights.x + weights.y + weights.z;
 	float broad = texture(noise_texture, world_position.xz * 0.019).b;
 	float medium = texture(noise_texture, world_position.xz * 0.11).b;
 	float patches = smoothstep(0.42, 0.58, broad);
 
-	vec2 top = world_position.xz;
-	vec3 sand = varied(sand_albedo, top * sand_scale, patches) * sand_tint;
-	vec3 sand_bump = varied(sand_normal, top * sand_scale, patches);
-	vec3 sand_surface = varied(sand_arm, top * sand_scale, patches);
+	// Each layer is read only where it shows: most of the ground is one or the other.
+	float slope = 1.0 - normal.y + (medium - 0.5) * 0.12;
+	float painted = COLOR.r * step(COLOR.r, 0.999);
+	float most_rock = clamp(smoothstep(rock_start, rock_full, slope + 0.06) + painted, 0.0, 1.0);
+	float least_rock = clamp(smoothstep(rock_start, rock_full, slope - 0.06) + painted, 0.0, 1.0);
 
+	vec3 rock = vec3(0.0);
+	vec3 rock_surface = vec3(0.5, 0.8, 0.0);
+	vec3 rock_bump = vec3(0.0);
+	if (most_rock > 0.004) {
+		// From afar a much larger copy takes over, which hides the repeat.
+		float far = smoothstep(14.0, 70.0, length(VERTEX));
+		vec3 p = world_position * rock_scale;
+		vec3 q = p * 0.17;
+		vec3 used = step(vec3(0.03), weights) * weights;
+		used /= used.x + used.y + used.z;
+		rock_surface = vec3(0.0);
+		vec3 large = vec3(0.0);
+		if (used.x > 0.0) {
+			rock += texture(rock_albedo, p.zy).rgb * used.x;
+			rock_surface += texture(rock_arm, p.zy).rgb * used.x;
+			large += texture(rock_albedo, q.zy + 0.37).rgb * used.x;
+			vec3 n = mix(texture(rock_normal, p.zy).rgb * 2.0 - 1.0, (texture(rock_normal, q.zy + 0.37).rgb * 2.0 - 1.0) * vec3(1.3, 1.3, 1.0), far * 0.85);
+			rock_bump += vec3(0.0, n.yx) * used.x;
+		}
+		if (used.y > 0.0) {
+			rock += texture(rock_albedo, p.xz).rgb * used.y;
+			rock_surface += texture(rock_arm, p.xz).rgb * used.y;
+			large += texture(rock_albedo, q.xz).rgb * used.y;
+			vec2 n = texture(rock_normal, p.xz).rg * 2.0 - 1.0;
+			rock_bump += vec3(n.x, 0.0, -n.y) * used.y;
+		}
+		if (used.z > 0.0) {
+			rock += texture(rock_albedo, p.xy).rgb * used.z;
+			rock_surface += texture(rock_arm, p.xy).rgb * used.z;
+			large += texture(rock_albedo, q.xy + 0.61).rgb * used.z;
+			vec3 n = mix(texture(rock_normal, p.xy).rgb * 2.0 - 1.0, (texture(rock_normal, q.xy + 0.61).rgb * 2.0 - 1.0) * vec3(1.3, 1.3, 1.0), far * 0.85);
+			rock_bump += vec3(n.xy, 0.0) * used.z;
+		}
+		rock = mix(rock, large * 1.05, 0.3 + far * 0.6) * rock_tint * mix(0.8, 1.15, broad);
+	}
+	float rockiness = clamp(smoothstep(rock_start, rock_full, slope + (rock_surface.r - 0.5) * 0.12) + painted, 0.0, 1.0);
+
+	vec2 top = world_position.xz;
 	float under = smoothstep(0.1, -1.2, world_position.y - water_height + (medium - 0.5) * 0.5);
-	if (under > 0.01) {
-		sand = mix(sand, varied(seabed_albedo, top * seabed_scale, patches) * seabed_tint, under);
-		sand_bump = mix(sand_bump, varied(seabed_normal, top * seabed_scale, patches), under);
+	vec3 sand = vec3(0.0);
+	vec3 sand_bump = vec3(0.5, 0.5, 1.0);
+	vec3 sand_surface = vec3(1.0, 0.8, 0.0);
+	if (least_rock < 0.996) {
+		sand_surface = texture(sand_arm, top * sand_scale).rgb;
+		if (under < 0.99) {
+			sand = varied(sand_albedo, top * sand_scale, patches) * sand_tint;
+			sand_bump = varied(sand_normal, top * sand_scale, patches);
+		}
+		if (under > 0.01) {
+			sand = mix(sand, varied(seabed_albedo, top * seabed_scale, patches) * seabed_tint, under);
+			sand_bump = mix(sand_bump, varied(seabed_normal, top * seabed_scale, patches), under);
+		}
 	}
 
-	vec3 p = world_position * rock_scale;
-	vec3 rock = texture(rock_albedo, p.zy).rgb * weights.x + texture(rock_albedo, p.xz).rgb * weights.y + texture(rock_albedo, p.xy).rgb * weights.z;
-	vec3 rock_surface = texture(rock_arm, p.zy).rgb * weights.x + texture(rock_arm, p.xz).rgb * weights.y + texture(rock_arm, p.xy).rgb * weights.z;
-	vec3 nx = texture(rock_normal, p.zy).rgb * 2.0 - 1.0;
-	vec3 ny = texture(rock_normal, p.xz).rgb * 2.0 - 1.0;
-	vec3 nz = texture(rock_normal, p.xy).rgb * 2.0 - 1.0;
-	// From afar a much larger copy takes over, which hides the repeat.
-	float far = smoothstep(14.0, 70.0, length(VERTEX));
-	vec3 q = world_position * rock_scale * 0.17;
-	vec3 large = texture(rock_albedo, q.zy + 0.37).rgb * weights.x + texture(rock_albedo, q.xz).rgb * weights.y + texture(rock_albedo, q.xy + 0.61).rgb * weights.z;
-	rock = mix(rock, large * 1.05, 0.3 + far * 0.6);
-	vec3 fx = texture(rock_normal, q.zy + 0.37).rgb * 2.0 - 1.0;
-	vec3 fz = texture(rock_normal, q.xy + 0.61).rgb * 2.0 - 1.0;
-	nx = mix(nx, fx * vec3(1.3, 1.3, 1.0), far * 0.85);
-	nz = mix(nz, fz * vec3(1.3, 1.3, 1.0), far * 0.85);
-	rock *= rock_tint * mix(0.8, 1.15, broad);
-
-	float slope = 1.0 - normal.y;
-	float rockiness = smoothstep(rock_start, rock_full, slope + (rock_surface.r - 0.5) * 0.12 + (medium - 0.5) * 0.12);
-	rockiness = clamp(rockiness + COLOR.r * step(COLOR.r, 0.999) , 0.0, 1.0);
 	float grassiness = smoothstep(0.0, grass_blend, world_position.y - grass_height + (medium - 0.5) * 2.5) * (1.0 - rockiness);
 	grassiness = clamp(grassiness * (1.0 - COLOR.b * step(COLOR.b, 0.999)), 0.0, 1.0);
 
@@ -115,8 +158,8 @@ void fragment() {
 	SPECULAR = 0.4;
 
 	// Whiteout blend of the tangent normals in world space.
-	vec3 rock_world = normalize(
-		vec3(0.0, nx.yx) * weights.x + vec3(ny.x, 0.0, -ny.y) * weights.y + vec3(nz.xy, 0.0) * weights.z + normal * 1.1);
+	vec3 rock_world = normalize(rock_bump + normal * 1.1);
 	vec3 sand_world = normalize(vec3(flat_bump.x, 0.0, -flat_bump.y) * mix(0.9, 0.35, wet) + normal);
 	NORMAL = normalize((VIEW_MATRIX * vec4(mix(sand_world, rock_world, rockiness), 0.0)).xyz);
+}
 }

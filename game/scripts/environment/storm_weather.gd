@@ -47,7 +47,9 @@ func strike(heading_degrees: float = randf_range(-180.0, 180.0)) -> void:
 	var sky := _sky()
 	if sky:
 		sky.set_shader_parameter(&"flash_direction", _flash_light.global_basis.z)
-	struck.emit(randf_range(0.4, 2.4))
+	var delay := randf_range(0.4, 2.4)
+	struck.emit(delay)
+	get_tree().create_timer(delay, false).timeout.connect(func() -> void: Audio.play(&"thunder"))
 
 
 func _process(delta: float) -> void:

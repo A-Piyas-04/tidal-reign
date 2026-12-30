@@ -4,10 +4,12 @@
 [ext_resource type="Texture2D" path="res://assets/textures/effects/soft_dot.png" id="2_klaqj"]
 
 [resource]
-render_priority = 0
+render_priority = 1
 shader = ExtResource("1_iriwo")
 shader_parameter/sheet = null
 shader_parameter/facing_mode = null
 shader_parameter/play_sheet = null
+shader_parameter/foot = null
 shader_parameter/albedo_texture = ExtResource("2_klaqj")
 shader_parameter/energy = 3.0
+shader_parameter/tint = null

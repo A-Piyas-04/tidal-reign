@@ -28,6 +28,10 @@ func _ready() -> void:
 	collision_layer = 0b1000001
 	if broken:
 		broken.hide()
+	if intact:
+		# The model's own bodies would swallow the hits, and stay behind once it is broken.
+		for body: CollisionObject3D in intact.find_children("*", "CollisionObject3D", true, false):
+			body.collision_layer = 0
 	if armored:
 		add_to_group(&"armored")
 	set_enabled(enabled)

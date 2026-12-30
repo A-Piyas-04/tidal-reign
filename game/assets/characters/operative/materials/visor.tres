@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/visor.gdshader" id="1_dmwu2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_dmwu2")
+shader_parameter/glass_color = Color(0.3, 0.115, 0.02, 1)
+shader_parameter/light_color = null
+shader_parameter/brightness = 0.5
+shader_parameter/warning_brightness = null
+shader_parameter/edge_light = null

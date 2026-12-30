@@ -3,17 +3,38 @@ extends SceneTree
 ##
 ##   python tools/gd.py headless --script <project>/tools/art/environment/build_kits.gd -- [kit or file name ...]
 ##
+## With "materials" as the first word it only writes the plants' materials again.
+## Leaf textures must have been packed by pack_foliage.py and imported before.
+##
 ## For every piece it saves assets/environments/<kit>/<piece>.res (with LODs) and
 ## scenes/environment/<kit>/<piece>.tscn. Downloaded materials are generated;
 ## modelled pieces name a material in resources/materials/.
 
 const BUILT := "/../temp/env_built/"
 
+## How each plant looks and stands, for foliage_wind.gdshader:
+## tint, crown centre height, how round it shades, wind, height of full bend.
+const PLANTS: Dictionary[String, Dictionary] = {
+	"grass_medium_01": {"tint": Color(1.15, 1.25, 0.95), "crown": -0.35, "rounded": 0.85, "crown_radius": 0.75, "wind": 0.05, "stiff": 0.32, "dry": 0.4},
+	"grass_medium_02": {"tint": Color(0.82, 0.98, 0.62), "crown": -0.35, "rounded": 0.85, "crown_radius": 0.75, "wind": 0.06, "stiff": 0.38, "dry": 0.45},
+	"fern_02": {"tint": Color(1.24, 1.26, 1.0), "crown": -0.1, "rounded": 0.7, "crown_radius": 0.55, "wind": 0.04, "stiff": 0.5, "dry": 0.12},
+	"shrub_02": {"tint": Color(1.02, 1.2, 0.86), "crown": 0.35, "rounded": 0.75, "crown_radius": 0.95, "wind": 0.05, "stiff": 1.2, "dry": 0.15, "depth": 0.35, "glow": 0.4},
+	"shrub_03": {"tint": Color(0.85, 1.0, 0.8), "crown": 0.0, "rounded": 0.7, "crown_radius": 0.3, "wind": 0.03, "stiff": 0.35, "dry": 0.1},
+	"shrub_04": {"tint": Color(1.0, 1.25, 0.8), "crown": 0.0, "rounded": 0.7, "crown_radius": 0.35, "wind": 0.03, "stiff": 0.35, "dry": 0.15},
+	"shrub_sorrel_01": {"tint": Color(1.1, 1.3, 1.0), "crown": -0.05, "rounded": 0.8, "crown_radius": 0.09, "wind": 0.01, "stiff": 0.06, "dry": 0.05},
+	"island_tree_01_leaves": {"tint": Color(1.12, 1.28, 1.05), "crown": 2.9, "rounded": 0.8, "crown_radius": 2.7, "wind": 0.05, "stiff": 3.5, "dry": 0.12},
+	"island_tree_02_leaves": {"tint": Color(1.12, 1.28, 1.05), "crown": 2.2, "rounded": 0.8, "crown_radius": 2.2, "wind": 0.05, "stiff": 3.0, "dry": 0.12},
+}
+
 var _materials: Dictionary[String, Material] = {}
 
 
 func _initialize() -> void:
 	var wanted := OS.get_cmdline_user_args()
+	if wanted.has("materials"):
+		_write_foliage()
+		quit()
+		return
 	var root_folder := ProjectSettings.globalize_path("res://").trim_suffix("/") + BUILT
 	for kit in DirAccess.get_directories_at(root_folder):
 		for file in DirAccess.get_files_at(root_folder + kit):
@@ -43,11 +64,14 @@ func _build(path: String) -> void:
 	var saved: Dictionary[String, ArrayMesh] = {}
 	for piece: Dictionary in info.pieces:
 		var piece_name: String = piece.name
+		if piece.has("uses"):
+			continue
 		if not meshes.has(piece_name):
 			push_error("no mesh called %s in %s: %s" % [piece_name, path, meshes.keys()])
 			continue
 		var source := meshes[piece_name]
-		if source.get_surface_count() > 0:
+		# Simplifying loose leaves only removes them, so plants would stand bare at a distance.
+		if source.get_surface_count() > 0 and not _has_leaves(source):
 			source.generate_lods(60.0, 25.0, [])
 		var mesh := source.get_mesh()
 		for i in mesh.get_surface_count():
@@ -58,13 +82,22 @@ func _build(path: String) -> void:
 		mesh.take_over_path(mesh_path)
 		saved[piece_name] = mesh
 	for piece: Dictionary in info.pieces:
-		if piece.get("scene", true) and saved.has(piece.name):
-			_save_scene(kit, piece, saved[piece.name], meshes)
+		var source_name: String = piece.get("uses", piece.name)
+		if piece.get("scene", true) and saved.has(source_name):
+			_save_scene(kit, piece, saved[source_name], meshes)
 	print("built ", kit, "/", path.get_file(), "  pieces ", info.pieces.size())
+
+
+func _has_leaves(source: ImporterMesh) -> bool:
+	for i in source.get_surface_count():
+		if source.get_surface_material(i) and PLANTS.has(source.get_surface_material(i).resource_name.get_slice(".", 0)):
+			return true
+	return false
 
 
 func _save_scene(kit: String, piece: Dictionary, mesh: ArrayMesh, meshes: Dictionary[String, ImporterMesh]) -> void:
 	var piece_name: String = piece.name
+	var mesh_name: String = piece.get("uses", piece_name)
 	var collision: String = piece.collision
 	var holder: Node3D
 	if collision == "none":
@@ -91,11 +124,11 @@ func _save_scene(kit: String, piece: Dictionary, mesh: ArrayMesh, meshes: Dictio
 		"hull":
 			shapes.append(mesh.create_convex_shape(true, true))
 		"mesh":
-			shapes.append(meshes[piece_name + "__col"].get_mesh().create_trimesh_shape())
+			shapes.append(meshes[mesh_name + "__col"].get_mesh().create_trimesh_shape())
 		"hulls":
 			# One hull for every collision object the modelling script added.
 			for other: String in meshes:
-				if other.begins_with(piece_name + "__col"):
+				if other.begins_with(mesh_name + "__col"):
 					shapes.append(meshes[other].get_mesh().create_convex_shape(true, false))
 	holder.set_meta(&"surface", piece.get("surface", _surface_of(kit, piece_name)))
 	_add_children(kit, piece, holder)
@@ -121,6 +154,8 @@ func _add_children(kit: String, piece: Dictionary, holder: Node3D) -> void:
 			var visual := MeshInstance3D.new()
 			visual.mesh = load("res://assets/environments/%s/%s.res" % [kit, part.mesh])
 			child = visual
+		elif part.has("scene"):
+			child = (load(part.scene) as PackedScene).instantiate()
 		elif part.has("light"):
 			var light: Light3D
 			if part.light == "spot":
@@ -154,7 +189,7 @@ func _add_children(kit: String, piece: Dictionary, holder: Node3D) -> void:
 
 
 func _surface_of(kit: String, piece_name: String) -> String:
-	for word: String in ["wood", "tree", "trunk", "pier", "pinnace", "dutch"]:
+	for word: String in ["wood", "tree", "trunk", "pier", "pinnace", "dutch", "crate"]:
 		if piece_name.contains(word):
 			return "wood"
 	return "rock" if kit in ["coast", "reef", "abyss"] else "metal"
@@ -215,11 +250,28 @@ func _downloaded_material(material_name: String, info: Dictionary) -> Material:
 func _save_foliage(path: String, info: Dictionary) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = load("res://shaders/environment/foliage_wind.gdshader")
+	if (info.albedo as String).ends_with("_diff.jpg"):
+		push_error("%s has no leaf cut-out: run pack_foliage.py" % path)
 	material.set_shader_parameter(&"albedo_texture", load(info.albedo))
-	if info.normal:
+	var plant := path.get_file().get_basename()
+	if info.normal and not plant.begins_with("grass"):
 		material.set_shader_parameter(&"normal_texture", load(info.normal))
-	if info.arm:
-		material.set_shader_parameter(&"arm_texture", load(info.arm))
+	var looks: Dictionary = PLANTS.get(plant, {})
+	for entry: Array in [["tint", &"tint"], ["crown", &"crown_height"], ["rounded", &"rounded"], ["crown_radius", &"crown_radius"], ["wind", &"wind_strength"], ["stiff", &"stiffness_height"], ["dry", &"dryness"], ["depth", &"depth_shade"], ["glow", &"translucency"]]:
+		if looks.has(entry[0]):
+			material.set_shader_parameter(entry[1], looks[entry[0]])
 	ResourceSaver.save(material, path)
 	material.take_over_path(path)
 	return material
+
+
+func _write_foliage() -> void:
+	var folder := ProjectSettings.globalize_path("res://").trim_suffix("/") + BUILT + "coast/"
+	for file in DirAccess.get_files_at(folder):
+		if not file.ends_with(".json"):
+			continue
+		var described: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(folder + file)) as Dictionary).get("materials", {})
+		for material_name: String in described:
+			if PLANTS.has(material_name):
+				_save_foliage("res://resources/materials/props/%s.tres" % material_name, described[material_name])
+				print("plant material ", material_name)

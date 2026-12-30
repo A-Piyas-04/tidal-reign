@@ -60,6 +60,7 @@ EVENTS = {
     "door_open": ("World", -21, .02, 10, 80, 2, .1, 4), "door_close": ("World", -21, .02, 10, 80, 2, .1, 4),
     "valve_turn": ("World", -21, .02, 9, 60, 1, .1, 5), "lever_pull": ("World", -20, .03, 9, 60, 1, .1, 5),
     "pickup_health": ("World", -23, 0, 0, 0, 1, .05, 5), "pickup_stamina": ("World", -23, 0, 0, 0, 1, .05, 5), "pickup_collectible": ("World", -21, 0, 0, 0, 1, .1, 7),
+    "thunder": ("World", -20, .08, 0, 0, 2, .5, 2),
     "explosion": ("World", -14, .04, 18, 260, 4, .05, 8), "metal_groan": ("World", -24, .06, 16, 160, 2, .5, 1), "alarm_loop": ("World", -25, 0, 14, 130, 2, 0, 3),
     "crystal_shatter": ("World", -18, .02, 14, 120, 2, .08, 6), "console_beep": ("World", -28, .01, 7, 35, 2, .08, 1), "pump_loop": ("World", -25, 0, 12, 90, 3, 0, 2),
     "checkpoint": ("World", -23, 0, 0, 0, 1, .5, 6),

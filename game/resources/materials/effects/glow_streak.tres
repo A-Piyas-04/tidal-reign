@@ -4,10 +4,12 @@
 [ext_resource type="Texture2D" path="res://assets/textures/effects/streak.png" id="2_j1udk"]
 
 [resource]
-render_priority = 0
+render_priority = 1
 shader = ExtResource("1_m8qk8")
 shader_parameter/sheet = null
 shader_parameter/facing_mode = 0
 shader_parameter/play_sheet = null
+shader_parameter/foot = null
 shader_parameter/albedo_texture = ExtResource("2_j1udk")
 shader_parameter/energy = 4.0
+shader_parameter/tint = null

@@ -1,10 +1,24 @@
 [gd_resource type="Resource" script_class="CharacterProfile" format=3]
 
 [ext_resource type="Script" path="res://scripts/player/character_profile.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/player/prototype_visual.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/hero_female_visual.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/player/character_costume.gd" id="3"]
+
+[sub_resource type="Resource" id="guardian"]
+script = ExtResource("3")
+id = &"guardian"
+display_name = "Wave Guardian"
+scene_path = "res://scenes/player/hero_female_visual.tscn"
+
+[sub_resource type="Resource" id="riptide"]
+script = ExtResource("3")
+id = &"riptide"
+display_name = "Riptide"
+scene_path = "res://scenes/player/hero_female_tide_visual.tscn"
 
 [resource]
 script = ExtResource("1")
 id = &"protagonist_female"
 display_name = "Maris Vael"
 visual_scene = ExtResource("2")
+costumes = Array[ExtResource("3")]([SubResource("guardian"), SubResource("riptide")])

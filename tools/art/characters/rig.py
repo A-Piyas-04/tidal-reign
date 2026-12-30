@@ -49,7 +49,14 @@ def _load(work, name):
 
 
 def canonical(work):
-    """Mean bone directions of the two heroes, mirrored exactly."""
+    """Mean bone directions of the two heroes, mirrored exactly.
+
+    Frozen in rest_directions.npz: every clip and every body relies on them, so
+    reshaping one character must not turn the bones of the others.
+    """
+    frozen = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rest_directions.npz")
+    if os.path.exists(frozen):
+        d = np.load(frozen); return [str(x) for x in d["names"]], d["dirs"]
     a = _load(work, "hero_female"); b = _load(work, "hero_male")
     names = a[1]; m = unit(a[2] + b[2])
     out = m.copy()
@@ -192,6 +199,21 @@ def catmull(v, f, uv, w):
         F.append(np.stack([f[:, k], ei[k], fc, ei[(k + 3) % 4]], 1))
         U.append(np.stack([uv[:, k], eu[k], cu, eu[(k + 3) % 4]], 1))
     return V, np.concatenate(F), np.concatenate(U), W
+
+
+def fair(v, f, mask, hold):
+    """Stretched cloth: the surface with the least change of curvature that still follows the old one (hold, per vertex) and leaves unmasked vertices alone."""
+    from scipy.sparse import coo_matrix, diags
+    from scipy.sparse.linalg import splu
+    e = np.concatenate([f[:, [k, (k + 1) % f.shape[1]]] for k in range(f.shape[1])]); e = np.unique(np.sort(e, 1), axis=0); e = e[e[:, 0] != e[:, 1]]
+    near = np.zeros(len(v), bool); near[mask > 0] = True
+    for _ in range(3):
+        near[np.unique(e[near[e].any(1)])] = True
+    at = np.full(len(v), -1); at[near] = np.arange(near.sum()); e = at[e[near[e].all(1)]]; n = int(near.sum()); p = v[near]
+    k = np.ones(len(e))
+    A = coo_matrix((np.r_[k, k], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr(); L = diags(1 / np.asarray(A.sum(1)).ravel()) @ A - diags(np.ones(n))
+    m = np.clip(mask[near], 0, 1); w = np.where(m > 0, hold / np.maximum(m, 1e-3) ** 2, 1e6)
+    out = v.copy(); out[near] = splu((L.T @ L + diags(w)).tocsc()).solve(w[:, None] * p); return out
 
 
 def laplace(v, f, mask, iterations=5, strength=0.6):

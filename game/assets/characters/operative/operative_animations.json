@@ -1,0 +1,131 @@
+{
+ "clips": {
+  "rifle_idle": {
+   "loop": true,
+   "length": 5.0,
+   "events": []
+  },
+  "rifle_aim": {
+   "loop": true,
+   "length": 2.0,
+   "events": []
+  },
+  "rifle_fire": {
+   "loop": false,
+   "length": 0.1667,
+   "events": []
+  },
+  "rifle_alert": {
+   "loop": false,
+   "length": 0.5,
+   "events": []
+  },
+  "rifle_reload": {
+   "loop": false,
+   "length": 1.5,
+   "events": []
+  },
+  "rifle_melee": {
+   "loop": false,
+   "length": 0.7,
+   "events": []
+  },
+  "walk": {
+   "loop": true,
+   "length": 1.3333,
+   "events": [
+    [
+     0.0,
+     "footstep_l"
+    ],
+    [
+     0.6667,
+     "footstep_r"
+    ]
+   ]
+  },
+  "run": {
+   "loop": true,
+   "length": 0.9333,
+   "events": [
+    [
+     0.0,
+     "footstep_l"
+    ],
+    [
+     0.4667,
+     "footstep_r"
+    ]
+   ]
+  },
+  "walk_left": {
+   "loop": true,
+   "length": 1.3333,
+   "events": [
+    [
+     0.0,
+     "footstep_l"
+    ],
+    [
+     0.6667,
+     "footstep_r"
+    ]
+   ]
+  },
+  "walk_right": {
+   "loop": true,
+   "length": 1.3333,
+   "events": [
+    [
+     0.0,
+     "footstep_l"
+    ],
+    [
+     0.6667,
+     "footstep_r"
+    ]
+   ]
+  },
+  "walk_back": {
+   "loop": true,
+   "length": 1.3333,
+   "events": [
+    [
+     0.0,
+     "footstep_l"
+    ],
+    [
+     1.0667,
+     "footstep_r"
+    ]
+   ]
+  },
+  "stand": {
+   "loop": true,
+   "length": 0.0333,
+   "events": []
+  },
+  "hit": {
+   "loop": false,
+   "length": 0.4,
+   "events": []
+  },
+  "stagger": {
+   "loop": false,
+   "length": 1.0,
+   "events": []
+  },
+  "death": {
+   "loop": false,
+   "length": 2.4,
+   "events": []
+  }
+ },
+ "strides": {
+  "walk": 1.714,
+  "run": 6.228,
+  "walk_left": 0.801,
+  "walk_right": 0.822,
+  "walk_back": 0.25
+ }
+}

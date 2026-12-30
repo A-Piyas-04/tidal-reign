@@ -5,8 +5,8 @@ uniform vec3 color : source_color = vec3(0.1, 0.85, 1.0);
 uniform vec3 alert_color : source_color = vec3(1.0, 0.32, 0.08);
 uniform float energy = 1.5;
 // 0 is off, 1 is on. alert turns the display to the warning colour.
-instance uniform float power = 1.0;
-instance uniform float alert = 0.0;
+instance uniform float power : instance_index(2) = 1.0;
+instance uniform float alert : instance_index(3) = 0.0;
 
 float random(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);

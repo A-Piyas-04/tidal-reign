@@ -2,7 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/environments/coast/shrub_sorrel_01_a.res" id="1_iynct"]
 
-[node name="ShrubSorrel01A" type="Node3D" unique_id=643789101]
+[node name="ShrubSorrel01A" type="Node3D" unique_id=522127560]
+metadata/surface = "rock"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=193011545]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1820792098]
 mesh = ExtResource("1_iynct")

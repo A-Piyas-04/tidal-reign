@@ -35,12 +35,12 @@ void fragment() {
 	}
 	vec3 bent = normalize(sun_direction + vec3(0.0, 1.1, 0.0));
 	// Steps grow with distance: detail matters close to the eye.
-	const int STEPS = 16;
+	const int STEPS = 12;
 	float noise = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 	float total = 0.0;
 	float last = 0.0;
 	for (int i = 0; i < STEPS; i++) {
-		float share = (float(i) + 0.35 + noise * 0.25) / float(STEPS);
+		float share = (float(i) + 0.35 + noise * 0.16) / float(STEPS);
 		float reach = limit * share * share;
 		vec3 point = eye + ray * reach;
 		float depth = max(surface_height - point.y, 0.0);

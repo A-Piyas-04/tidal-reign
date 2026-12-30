@@ -1,13 +1,17 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/water/sea_state.gd" id="sea_state"]
 [ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="sea"]
-[ext_resource type="Resource" path="res://resources/environments/sea/calm.tres" id="state"]
 [ext_resource type="Environment" path="res://resources/environments/sunrise_clearing.tres" id="env"]
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="theme"]
 [ext_resource type="Script" path="res://scripts/menus/main_menu.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="settings"]
 [ext_resource type="Texture2D" path="res://assets/ui/logo_wave.svg" id="logo"]
-[ext_resource type="PackedScene" path="res://scenes/levels/greybox_block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/menus/skerry.tscn" id="rock"]
+
+[sub_resource type="Resource" id="state"]
+script = ExtResource("sea_state")
+shore_foam_width = 0.16
 
 [sub_resource type="Gradient" id="shade"]
 interpolation_mode = 2
@@ -35,13 +39,12 @@ shadow_enabled = true
 directional_shadow_max_distance = 80.0
 
 [node name="Sea" parent="." instance=ExtResource("sea")]
-sea_state = ExtResource("state")
+sea_state = SubResource("state")
 
 [node name="Set" type="Node3D" parent="."]
 
-[node name="Ledge" parent="Set" instance=ExtResource("block")]
-position = Vector3(0, 0.35, 0)
-size = Vector3(5.2, 0.9, 2.6)
+[node name="Ledge" parent="Set" instance=ExtResource("rock")]
+position = Vector3(0, 0.95, 0)
 
 [node name="Heroes" type="Node3D" parent="."]
 position = Vector3(0, 0.8, 0)
@@ -200,7 +203,7 @@ anchor_top = 1
 anchor_right = 0.5
 anchor_bottom = 1
 offset_left = -480
-offset_top = -150
+offset_top = -222
 offset_right = 480
 offset_bottom = -84
 theme_override_constants/separation = 60

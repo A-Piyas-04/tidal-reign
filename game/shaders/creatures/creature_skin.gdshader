@@ -30,6 +30,9 @@ uniform float wing_span = 9.0;
 instance uniform float swim_phase = 0.0;
 instance uniform float swim_power = 1.0;
 instance uniform float turn = 0.0;
+// Wings laid back along the body, and a bend of the whole body (one over its radius).
+instance uniform float fold = 0.0;
+instance uniform float curl = 0.0;
 instance uniform float telegraph = 0.0;
 instance uniform float hurt = 0.0;
 instance uniform float life = 1.0;
@@ -48,9 +51,18 @@ vec3 deform(vec3 p) {
 		p.x += wave + lean;
 	}
 	float out_wing = max(abs(p.x) - flap_root, 0.0) / wing_span;
-	float beat = sin(swim_phase - out_wing * 1.5 - 0.6) * flap * swim_power;
+	float beat = sin(swim_phase - out_wing * 1.5 - 0.6) * flap * swim_power * (1.0 - fold * 0.8);
 	p.y += beat * pow(out_wing, 1.25) * wing_span;
 	p.x -= sign(p.x) * abs(beat) * out_wing * out_wing * wing_span * 0.22;
+	float laid = max(abs(p.x) - flap_root, 0.0) * fold;
+	p += vec3(-sign(p.x) * 0.8, -0.3, 0.75) * laid;
+	float along = p.z - stiff_until;
+	if (along > 0.0 && abs(curl) > 0.0005) {
+		float angle = along * curl;
+		float s = sin(angle);
+		float c = cos(angle);
+		p = vec3((1.0 - c) / curl + p.x * c, p.y, stiff_until + s / curl - p.x * s);
+	}
 	return p;
 }
 

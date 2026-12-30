@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/namaqualand_boulder_03.tscn" id="namaqualand_boulder_03"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/namaqualand_boulder_04.tscn" id="namaqualand_boulder_04"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/rock_moss_set_01_b.tscn" id="rock_moss_set_01_b"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/rock_moss_set_01_a.tscn" id="rock_moss_set_01_a"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/rock_moss_set_01_e.tscn" id="rock_moss_set_01_e"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/rock_moss_set_01_d.tscn" id="rock_moss_set_01_d"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/rock_moss_set_02_e.tscn" id="rock_moss_set_02_e"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/rock_moss_set_02_g.tscn" id="rock_moss_set_02_g"]
+
+[node name="Skerry" type="Node3D"]
+
+[node name="Stand" parent="." instance=ExtResource("namaqualand_boulder_03")]
+transform = Transform3D(0.030225, 0.19737, 1.99, 0.30525, 1.9665, -0.19967, -1.9763, 0.30674, -0.00040531, 0, -2.62, 0)
+
+[node name="Shoulder" parent="." instance=ExtResource("namaqualand_boulder_04")]
+transform = Transform3D(1.2133, 0.24595, 0.84696, -0.298, 1.4701, 0, -0.83008, -0.16827, 1.238, -4.3, -3.1, -0.9)
+
+[node name="Low1" parent="." instance=ExtResource("rock_moss_set_01_b")]
+transform = Transform3D(1.3816, 0, 0.58413, 0, 1.5, 0, -0.58413, 0, 1.3816, 3.6, -2.0, -1.7)
+
+[node name="Low2" parent="." instance=ExtResource("rock_moss_set_01_a")]
+transform = Transform3D(-0.76123, 0.076378, 1.051, 0.12978, 1.2935, 0, -1.0458, 0.10493, -0.76505, 4.9, -1.95, 1.2)
+
+[node name="Low3" parent="." instance=ExtResource("rock_moss_set_01_e")]
+transform = Transform3D(0.58967, 0, 1.1586, 0, 1.3, 0, -1.1586, 0, 0.58967, -3.2, -1.9, 2.6)
+
+[node name="Low4" parent="." instance=ExtResource("rock_moss_set_01_d")]
+transform = Transform3D(-0.78437, 0, -0.90816, 0, 1.2, 0, 0.90816, 0, -0.78437, -6.6, -2.3, 1.4)
+
+[node name="Small1" parent="." instance=ExtResource("rock_moss_set_02_e")]
+transform = Transform3D(0.62161, 0, 0.78333, 0, 1, 0, -0.78333, 0, 0.62161, 1.9, -1.75, 3.2)
+
+[node name="Small2" parent="." instance=ExtResource("rock_moss_set_02_g")]
+transform = Transform3D(-0.97096, 0, 0.23925, 0, 1, 0, -0.23925, 0, -0.97096, 6.9, -1.6, -0.6)

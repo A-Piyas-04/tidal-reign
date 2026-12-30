@@ -10,18 +10,21 @@ signal freed
 
 enum State {
 	SLEEP, INTRO, CIRCLE, LUNGE_WARN, LUNGE, TAIL_WARN, TAIL, ORBS_WARN, ORBS,
-	WHIRL_WARN, WHIRL, BEAM_WARN, BEAM, STUNNED, RECOVER, PYLON_BREAK, FREED,
+	WHIRL_WARN, WHIRL, BEAM_WARN, BEAM, STUNNED, RECOVER, PYLON_BREAK, FREED, APPROACH,
 }
 
-const ORB: PackedScene = preload("res://scenes/enemies/boss/resonance_orb.tscn")
-const DEBRIS: PackedScene = preload("res://scenes/enemies/boss/falling_debris.tscn")
+const ORB := "res://scenes/enemies/boss/resonance_orb.tscn"
+const DEBRIS := "res://scenes/enemies/boss/falling_debris.tscn"
 const PILLAR_GROUP := &"boss_pillar"
+## It steers for a point this far ahead on its circle.
+const LOOK_AHEAD := 0.6
 
 @export var visual: SovereignVisual
 @export var health: HealthComponent
 @export var beam: ResonanceBeam
 @export var cable: LooseCable
 @export var crown: Node3D
+@export var tail: Node3D
 
 @export_group("Arena")
 ## Middle of the arena floor.
@@ -29,9 +32,11 @@ const PILLAR_GROUP := &"boss_pillar"
 @export var arena_radius: float = 34.0
 @export var cruise_height: float = 9.0
 @export var debris_height: float = 26.0
+## The cliffs: no part of the body goes farther out.
+@export var wall_radius: float = 44.5
 
 @export_group("Movement")
-@export var circle_radius: float = 21.0
+@export var circle_radius: float = 32.0
 @export var circle_speed: float = 9.0
 @export var turn_rate: float = 1.5
 @export var lunge_speed: float = 31.0
@@ -39,7 +44,7 @@ const PILLAR_GROUP := &"boss_pillar"
 @export_group("Damage")
 @export var bite_damage: float = 24.0
 @export var tail_damage: float = 20.0
-@export var whirl_damage: float = 8.0
+@export var whirl_damage: float = 7.0
 @export var bite_reach: float = 3.4
 @export var tail_reach: float = 11.0
 ## Extra damage taken while stunned.
@@ -47,14 +52,21 @@ const PILLAR_GROUP := &"boss_pillar"
 @export var stun_time: float = 5.0
 @export var overheat_time: float = 6.0
 
+var _orb_scene: PackedScene
+var _debris_scene: PackedScene
 var state: State = State.SLEEP
 var phase: int = 1
 var velocity: Vector3 = Vector3.ZERO
+var steering: SovereignSteering
 
 var _time: float = 0.0
 var _length: float = 0.0
 var _wait: float = 2.0
-var _last_attack: State = State.CIRCLE
+var _last_attack: State = State.CIRCLE:
+	set(value):
+		_attack_before = _last_attack
+		_last_attack = value
+var _attack_before: State = State.CIRCLE
 var _orbit_side: float = 1.0
 var _aim: Vector3 = Vector3.FORWARD
 var _has_hit: bool = false
@@ -63,10 +75,23 @@ var _next: float = 0.0
 var _beam_loop: int = 0
 var _said_low: bool = false
 var _cable_left: float = 0.0
-var _is_long_stun: bool = false
+var _planned: State = State.CIRCLE
+## Set while it would rather swim to where it can lunge than attack otherwise.
+var _seeks_lunge: bool = false
+var _last_yaw: float = 0.0
+var _coil: float = 0.0
+## Turned per tick.
+var _spin: float = 0.0
+## Moved out of the way of rock per tick.
+var _shove: Vector3 = Vector3.ZERO
+## How freely it can turn here, from 0 to 1.
+var _freedom: float = 1.0
 
 
 func _ready() -> void:
+	# Not preloaded: scenes and scripts that need each other can stall loading.
+	_orb_scene = load(ORB)
+	_debris_scene = load(DEBRIS)
 	health.died.connect(func(_hit: HitInfo) -> void: _break_pylon())
 	cable.pulled.connect(_on_cable_pulled)
 	beam.source = self
@@ -77,6 +102,9 @@ func _ready() -> void:
 ## Wakes the boss and starts the fight. A later phase can be set for tests.
 func begin(start_phase: int = 1) -> void:
 	phase = start_phase
+	steering = SovereignSteering.new(get_tree().get_nodes_in_group(PILLAR_GROUP), arena.global_position)
+	steering.wall = wall_radius
+	_last_yaw = global_rotation.y
 	health.reset()
 	if phase > 1:
 		health.current = _phase_floor(phase - 1)
@@ -194,6 +222,8 @@ func _physics_process(delta: float) -> void:
 				visual.set_exposed(false)
 				visual.play_action(&"recover")
 				_start_circling(1.0)
+		State.APPROACH:
+			_approach(delta)
 		State.RECOVER:
 			_swim_to(_point(0.0, 0.0, cruise_height), circle_speed * 0.7, delta)
 			if _time >= _length:
@@ -206,6 +236,8 @@ func _physics_process(delta: float) -> void:
 			_drive(Vector3.UP * 0.4, delta, 1.0)
 	global_position += velocity * delta
 	_stay_inside()
+	if steering:
+		_keep_clear(delta)
 	visual.set_motion(global_basis.inverse() * velocity, delta)
 
 
@@ -213,23 +245,73 @@ func _physics_process(delta: float) -> void:
 
 func _circle(delta: float) -> void:
 	var offset := global_position - arena.global_position
-	var ahead := atan2(offset.x, offset.z) + _orbit_side * 0.6
-	_swim_to(_point(ahead, circle_radius, cruise_height + sin(_time * 0.7) * 2.5), circle_speed * _pace(), delta)
-	if _time >= _wait and is_instance_valid(Game.player) and not Game.player.health.is_dead:
+	var ahead := atan2(offset.x, offset.z) + _orbit_side * LOOK_AHEAD
+	_swim_to(_point(ahead, circle_radius / cos(LOOK_AHEAD), cruise_height + sin(_time * 0.7) * 2.5), circle_speed * _pace(), delta)
+	if _time < _wait or not is_instance_valid(Game.player) or Game.player.health.is_dead:
+		return
+	# Not from between two pillars, unless it takes too long to get through.
+	if not steering.is_threading or _time > _wait + 3.0:
 		_choose_attack()
 
 
 func _choose_attack() -> void:
-	var options: Array[State] = [State.LUNGE_WARN, State.LUNGE_WARN, State.ORBS_WARN]
+	if _player_distance() < tail_reach and _last_attack != State.TAIL_WARN and steering.has_room(_flat(global_position), 12.5):
+		_last_attack = State.TAIL_WARN
+		_begin_attack(State.TAIL_WARN)
+		return
+	var options: Array[State] = [State.ORBS_WARN]
+	if _can_lunge():
+		options.append_array([State.LUNGE_WARN, State.LUNGE_WARN])
+	elif _seeks_lunge:
+		# Out here the cliff is in the way of the tail. In the middle it can turn.
+		_last_attack = State.LUNGE_WARN
+		_planned = State.LUNGE_WARN
+		_enter(State.APPROACH, 7.0)
+		return
 	if phase >= 2:
 		options.append(State.WHIRL_WARN)
 	if phase >= 3:
 		options.append_array([State.BEAM_WARN, State.BEAM_WARN])
-	options = options.filter(func(option: State) -> bool: return option != _last_attack)
-	var next: State = options.pick_random()
-	if _player_distance() < tail_reach and _last_attack != State.TAIL_WARN:
-		next = State.TAIL_WARN
+	var fresh := options.filter(func(option: State) -> bool: return option != _last_attack)
+	if fresh.is_empty() and _time < _wait + 3.0:
+		return
+	# Three kinds in turn, where the phase has that many.
+	var freshest := fresh.filter(func(option: State) -> bool: return option != _attack_before)
+	if not freshest.is_empty():
+		fresh = freshest
+	var next: State = (options if fresh.is_empty() else fresh).pick_random()
 	_last_attack = next
+	# These two need the middle of the arena, where the whole body can turn.
+	if next in [State.WHIRL_WARN, State.BEAM_WARN]:
+		_planned = next
+		_enter(State.APPROACH, 6.0)
+	else:
+		_begin_attack(next)
+
+
+func _can_lunge() -> bool:
+	# Not from between two pillars. In the middle, the tail always lies near some.
+	if steering.is_threading and steering_place().length() > 7.0:
+		return false
+	if not steering.can_lunge(steering_place(), _flat(Game.player.global_position)):
+		return false
+	var way := Game.player.global_position - global_position
+	_coil = steering.coil_for(steering_place(), atan2(-way.x, -way.z))
+	return _coil != INF
+
+
+func _approach(delta: float) -> void:
+	_swim_to(_point(0.0, 0.0, cruise_height), circle_speed * 1.5, delta)
+	if _planned == State.LUNGE_WARN:
+		if _can_lunge():
+			_begin_attack(State.LUNGE_WARN)
+		elif _time >= _length:
+			_begin_attack(State.ORBS_WARN)
+	elif _flat(global_position).length() < 4.0 or _time >= _length:
+		_begin_attack(_planned)
+
+
+func _begin_attack(next: State) -> void:
 	match next:
 		State.LUNGE_WARN:
 			_start_warning(next, 1.15 / _pace(), &"boss_lunge_warn", &"lunge_warn")
@@ -263,6 +345,7 @@ func _warn(_delta: float) -> void:
 func _start_circling(wait: float) -> void:
 	_wait = wait
 	_orbit_side = -_orbit_side if randf() < 0.35 else _orbit_side
+	_seeks_lunge = _last_attack != State.LUNGE_WARN and randf() < 0.5
 	_enter(State.CIRCLE)
 
 
@@ -280,7 +363,7 @@ func _start_lunge() -> void:
 	_has_hit = false
 	Audio.play(&"boss_lunge", self)
 	visual.play_action(&"lunge")
-	_enter(State.LUNGE, 46.0 / lunge_speed)
+	_enter(State.LUNGE, SovereignSteering.LUNGE_LENGTH / lunge_speed)
 
 
 func _lunge(delta: float) -> void:
@@ -304,7 +387,7 @@ func _lunge(delta: float) -> void:
 			_stun(stun_time)
 		else:
 			_enter(State.RECOVER, 1.2)
-	elif _time >= _length or _is_outside(mouth):
+	elif _time >= _length or (_is_outside(mouth) and _flat(mouth).dot(_flat(_aim, false)) > 0.0):
 		_enter(State.RECOVER, 1.4)
 
 
@@ -332,7 +415,7 @@ func _fire_orbs(delta: float) -> void:
 		return
 	_count -= 1
 	_next = 0.45
-	var orb: ResonanceOrb = ORB.instantiate()
+	var orb: ResonanceOrb = _orb_scene.instantiate()
 	get_parent().add_child(orb)
 	var spread := Vector3(randf_range(-0.8, 0.8), randf_range(0.0, 0.7), randf_range(-0.8, 0.8))
 	orb.launch(visual.get_mouth(), _to_player() + spread, self)
@@ -361,7 +444,7 @@ func _whirl(delta: float) -> void:
 
 
 func _drop_debris(near: Vector3) -> void:
-	var debris: FallingDebris = DEBRIS.instantiate()
+	var debris: FallingDebris = _debris_scene.instantiate()
 	debris.floor_height = arena.global_position.y
 	debris.source = self
 	debris.position = get_parent_node_3d().to_local(Vector3(near.x, arena.global_position.y + debris_height, near.z))
@@ -476,10 +559,81 @@ func _drive(goal: Vector3, delta: float, rate: float) -> void:
 
 
 func _swim_to(goal: Vector3, speed: float, delta: float, face_travel: bool = true) -> void:
+	var way := steering.way_to(_flat(goal), _flat(global_position))
+	goal = Vector3(arena.global_position.x + way.x, goal.y, arena.global_position.z + way.y)
 	var offset := goal - global_position
-	_drive(offset.limit_length(1.0) * speed, delta, 1.6)
+	var hurry := 1.35 if steering.is_threading else 1.0
+	_drive(offset.limit_length(1.0) * speed * hurry, delta, 1.6)
 	if face_travel and velocity.length() > 1.0:
-		_face(velocity.normalized(), delta)
+		_face(velocity.normalized(), delta, turn_rate * (1.8 if steering.is_threading else 1.0))
+
+
+## Bends the body along its path, folds the wings where it is tight, and keeps every
+## part of it out of the rock.
+func _keep_clear(delta: float) -> void:
+	var place := _flat(global_position)
+	var yaw := global_rotation.y
+	if state != State.TAIL:
+		yaw = _turn_where_free(place, yaw)
+	var rate := clampf(_spin / delta, -4.0, 4.0)
+	var bend := clampf(-rate / maxf(velocity.length(), 9.0), -0.09, 0.09)
+	var wings := 0.0
+	match state:
+		State.LUNGE_WARN:
+			wings = smoothstep(0.1, 0.6, _time / _length)
+			bend = _coil
+		State.LUNGE:
+			wings = 1.0
+			bend = 0.0
+		State.TAIL_WARN:
+			bend = 0.1 * smoothstep(0.3, 1.0, _time / _length)
+		State.TAIL:
+			wings = 1.0
+			bend = -SovereignSteering.MAXIMUM_CURL
+	steering.curl = lerpf(steering.curl, bend, 1.0 - exp(-(9.0 if state == State.TAIL else 2.2) * delta))
+	steering.update_wings(place, yaw, place + _flat(velocity, false) * 0.5, wings, delta)
+	var change := steering.resolve(place, yaw, state in [State.LUNGE, State.STUNNED])
+	_shove = _shove.lerp(Vector3(change.x, 0.0, change.y).limit_length(0.1 + velocity.length() * delta), 0.4)
+	global_position += _shove
+	_stay_inside()
+	# So much body cannot change its turning at once, whatever aim and rock ask for.
+	var turn := angle_difference(_last_yaw, yaw) + clampf(change.z, -0.03, 0.03)
+	var is_braking := turn * _spin < 0.0 or absf(turn) < absf(_spin)
+	_spin = move_toward(_spin, lerpf(_spin, turn, 0.35), 0.04 if state == State.TAIL else (0.008 if is_braking else 0.004))
+	rotate_y(angle_difference(global_rotation.y, _last_yaw + _spin))
+	if _shove.length_squared() > 0.0000001:
+		var out := _shove.normalized()
+		velocity -= out * minf(velocity.dot(out), 0.0)
+	_last_yaw = global_rotation.y
+	visual.set_shape(steering.fold, steering.curl)
+	var along := 9.0 - SovereignSteering.NECK
+	tail.transform = Transform3D(Basis(Vector3.UP, along * steering.curl) * Basis(Vector3.RIGHT, PI * 0.5), SovereignSteering.deform(Vector3(0, 0, 9), 0.0, steering.curl))
+
+
+## Turns only as far as the body has room, so that it never pushes against rock.
+func _turn_where_free(place: Vector2, wish: float) -> float:
+	var turn := angle_difference(_last_yaw, wish)
+	var limit := maxf(steering.overlap(place, _last_yaw), -0.5)
+	var share := 0.0
+	for part: float in [1.0, 0.5, 0.2]:
+		if steering.overlap(place, _last_yaw + turn * part) <= limit:
+			share = part
+			break
+	_freedom = move_toward(_freedom, share, 0.07)
+	rotate_y(turn * (_freedom - 1.0))
+	return _last_yaw + turn * _freedom
+
+
+## Where the body is, for [SovereignSteering].
+func steering_place() -> Vector2:
+	return _flat(global_position)
+
+
+## Seen from above: a place measured from the middle of the arena, or a direction.
+func _flat(vector: Vector3, is_place: bool = true) -> Vector2:
+	if is_place:
+		vector -= arena.global_position
+	return Vector2(vector.x, vector.z)
 
 
 func _face(direction: Vector3, delta: float, rate: float = turn_rate) -> void:

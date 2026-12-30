@@ -1,18 +1,21 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/effects/water_sheet.gdshader" id="1_1smbl"]
-[ext_resource type="Texture2D" path="res://assets/textures/effects/flow.png" id="2_46cib"]
+[ext_resource type="Shader" path="res://shaders/effects/water_sheet.gdshader" id="1_46cib"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/flow.png" id="2_ayf4g"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="3_2ksqg"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_1smbl")
+shader = ExtResource("1_46cib")
 shader_parameter/water_tint = null
 shader_parameter/deep_tint = null
 shader_parameter/power_color = null
 shader_parameter/power = 0.7
 shader_parameter/churn = 0.4
 shader_parameter/bend = null
-shader_parameter/flow_texture = ExtResource("2_46cib")
+shader_parameter/murk = null
+shader_parameter/flow_texture = ExtResource("2_ayf4g")
+shader_parameter/foam_texture = ExtResource("3_2ksqg")
 shader_parameter/radius_start = 0.7
 shader_parameter/radius_end = 2.6
 shader_parameter/height = 2.4

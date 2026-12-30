@@ -72,6 +72,24 @@ Movement should be responsive but not weightless. Use acceleration curves and co
 - Clear landing or water-entry transition.
 - Avoid excessive floatiness unless deliberately tuned.
 
+### As built
+Numbers live in `movement_tuning.gd` and `resources/abilities/`.
+- **Steps:** edges up to 0.36 m are climbed without jumping. Swimming against a ledge up to 3 m above the feet climbs
+  out, also over rounded rocks.
+- **Dodge:** four ways, from the movement keys as seen by the camera. Without a key it goes back if an enemy is close
+  in front, otherwise forward. Hits miss for the first 0.28 s. Once per jump in the air; a barrel roll underwater; a
+  quick side-cut that keeps the speed while surfing.
+- **Surfing:** waves lift, tilt, speed up and slow the rider. Riding fast over a crest throws the rider into the air.
+  A jump on the crest, or up to 0.5 s after it, leaps much higher.
+- **Diving:** holding Dive in the air plunges head first. Swimming up fast leads back to surfing.
+- **Combo:** five full-body strikes with a step towards the target and a finisher that hits all around. A dodge breaks
+  off any strike.
+- **Hydro Shot:** alternating hands; every third shot is heavier. **Shield:** a perfect block throws attackers off.
+- **Vortex:** forms around the hero and follows them for 9 s, with a radius of 11 m. It drags enemies in, holds them
+  helpless, hurts them in pulses and ends in a burst; pressing the key again ends it early. It needs water beneath the
+  hero, at any distance. Terrain above the sea does not count, so level builders mark ground with `land` metadata. The
+  boss is hurt but not moved, and any blast counts once for each enemy, however many bodies it has.
+
 ## 3. Stamina
 
 Stamina is primarily a pacing and ability resource.
@@ -79,7 +97,7 @@ Stamina is primarily a pacing and ability resource.
 Potential costs:
 - Underwater sprint: continuous.
 - Surface sprint: continuous.
-- Dash: discrete.
+- Dodge: discrete.
 - Shield: continuous while active or per block.
 - Vortex: high discrete cost.
 - Water launch: moderate discrete cost.
@@ -160,6 +178,19 @@ Start with readable finite-state machines:
 - Defeated.
 
 Use telegraphed attacks and fair response windows. Keep AI simple enough to debug and test.
+
+### As built
+- **Facing is a promise.** An enemy attacks only where its body points, so its back is always a real opening.
+- **Razorfin:** swims along its nose with a limited turn rate. It lines up, coils and glows, charges, bites with the
+  jaws and peels off. A charge never arrives sooner than 0.36 s after the lunge begins, and a dodge during it always
+  beats it.
+- **Operative:** notices, then turns head, body and rifle in that order, aims with a visible beam and fires along the
+  barrel. He looks around when idle, investigates, searches and flanks.
+- **Drone:** turns to face the player before it charges a shot. It circles only where it keeps the player in view.
+  When cover hides the player, it flies the shortest free way to a place that sees them and stays there for 4 s. In a
+  fight its scanner finds the player again after 1.2 s, so cover buys a few seconds and never a hiding place.
+- **Difficulty:** damage x0.85 on Easy and Normal, x1.0 on Hard; pauses between attacks x1.5, x1.25 and x1.0; one, two
+  or three attackers at once.
 
 ## 8. Boss system
 

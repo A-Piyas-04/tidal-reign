@@ -4,6 +4,7 @@ render_mode cull_disabled, depth_draw_never, specular_schlick_ggx, shadows_disab
 
 #include "liquid.gdshaderinc"
 #include "sprite_vertex.gdshaderinc"
+uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
 uniform sampler2D shape_texture : filter_linear_mipmap, repeat_disable;
 
 void vertex() {
@@ -33,6 +34,12 @@ void fragment() {
 	ALBEDO = albedo;
 	EMISSION = emission;
 	ROUGHNESS = roughness;
+	// Froth lets light through from behind.
+	BACKLIGHT = albedo * 0.75;
 	SPECULAR = 0.6;
-	ALPHA = smoothstep(0.08, 0.6, shape.a) * COLOR.a;
+	ALPHA = smoothstep(0.08, 0.6, shape.a) * COLOR.a * foot_fade(frame_a) * smoothstep(0.35, 1.3, -VERTEX.z);
+	// Melt into the surface it stands on.
+	float raw = textureLod(depth_texture, SCREEN_UV, 0.0).r;
+	float behind = INV_PROJECTION_MATRIX[3][2] / (INV_PROJECTION_MATRIX[2][3] * raw + INV_PROJECTION_MATRIX[3][3]);
+	ALPHA *= raw > 0.0 ? clamp((VERTEX.z - behind) / 0.12, 0.0, 1.0) : 1.0;
 }

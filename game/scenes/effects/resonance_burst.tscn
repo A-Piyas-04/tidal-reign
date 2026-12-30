@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/one_shot_effect.gd" id="1_6r3fw"]
+[ext_resource type="Material" path="res://resources/materials/effects/pressure_ring.tres" id="2_oa4ep"]
+[ext_resource type="Script" path="res://scripts/effects/effect_shape.gd" id="3_bwpl1"]
+[ext_resource type="Material" path="res://resources/materials/effects/glow_dot.tres" id="4_bg03y"]
+[ext_resource type="Material" path="res://resources/materials/effects/glow_streak.tres" id="5_d35r3"]
+[ext_resource type="Material" path="res://resources/materials/effects/bubble.tres" id="6_3obkl"]
+[ext_resource type="Script" path="res://scripts/effects/effect_flash.gd" id="7_wyolq"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_m24o8"]
+size = Vector2(6.4, 6.4)
+
+[sub_resource type="Gradient" id="Gradient_ox4lc"]
+offsets = PackedFloat32Array(0, 0.001, 0.2, 1)
+colors = PackedColorArray(1, 0.7, 0.68, 0.8, 1, 0.7, 0.68, 0.8, 1, 0.7, 0.68, 0.8, 1, 0.7, 0.68, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1bmn6"]
+gradient = SubResource("Gradient_ox4lc")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x4u2r"]
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.6
+scale_max = 2.6
+color_ramp = SubResource("GradientTexture1D_1bmn6")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_fejox"]
+
+[sub_resource type="Gradient" id="Gradient_w8tat"]
+offsets = PackedFloat32Array(0, 0.001, 0.3, 1)
+colors = PackedColorArray(1, 0.34, 0.42, 1, 1, 0.34, 0.42, 1, 1, 0.34, 0.42, 1, 1, 0.34, 0.42, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jw2eq"]
+gradient = SubResource("Gradient_w8tat")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sakhh"]
+lifetime_randomness = 0.35
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 11.0
+gravity = Vector3(0, 0, 0)
+damping_min = 13.0
+damping_max = 16.9
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_jw2eq")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_22q0y"]
+size = Vector2(0.05, 0.8)
+
+[sub_resource type="Gradient" id="Gradient_8y5xy"]
+offsets = PackedFloat32Array(0, 0.001, 0.3, 1)
+colors = PackedColorArray(1, 0.4, 0.5, 1, 1, 0.4, 0.5, 1, 0.5, 0.25, 1, 1, 0.5, 0.25, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qbbgv"]
+gradient = SubResource("Gradient_8y5xy")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lf7lb"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.8
+initial_velocity_max = 3.4
+gravity = Vector3(0, 0, 0)
+damping_min = 3.0
+damping_max = 3.9
+scale_min = 0.05
+scale_max = 0.14
+color_ramp = SubResource("GradientTexture1D_qbbgv")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.8
+turbulence_noise_scale = 2.2
+turbulence_influence_max = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_bw2xj"]
+
+[sub_resource type="Gradient" id="Gradient_ou2xh"]
+offsets = PackedFloat32Array(0, 0.02, 0.7, 1)
+colors = PackedColorArray(0.9, 0.95, 1, 0, 0.9, 0.95, 1, 0.8, 0.9, 0.95, 1, 0.8, 0.9, 0.95, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_u88w2"]
+gradient = SubResource("Gradient_ou2xh")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hrmuh"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.8
+initial_velocity_max = 3.2
+gravity = Vector3(0, 1.9, 0)
+damping_min = 3.0
+damping_max = 3.9
+scale_min = 0.03
+scale_max = 0.1
+color_ramp = SubResource("GradientTexture1D_u88w2")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_ec1fm"]
+
+[node name="ResonanceBurst" type="Node3D" unique_id=1693074043]
+script = ExtResource("1_6r3fw")
+duration = 1.6
+
+[node name="Shock" type="MeshInstance3D" parent="." unique_id=2068567914]
+visible = false
+material_override = ExtResource("2_oa4ep")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_m24o8")
+script = ExtResource("3_bwpl1")
+life = 0.5
+
+[node name="Heart" type="GPUParticles3D" parent="." unique_id=106050635]
+material_override = ExtResource("4_bg03y")
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.18
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_x4u2r")
+draw_pass_1 = SubResource("QuadMesh_fejox")
+
+[node name="Rays" type="GPUParticles3D" parent="." unique_id=811559466]
+material_override = ExtResource("5_d35r3")
+cast_shadow = 0
+emitting = false
+amount = 34
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_sakhh")
+draw_pass_1 = SubResource("QuadMesh_22q0y")
+
+[node name="Motes" type="GPUParticles3D" parent="." unique_id=2097520501]
+material_override = ExtResource("4_bg03y")
+cast_shadow = 0
+emitting = false
+amount = 40
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_lf7lb")
+draw_pass_1 = SubResource("QuadMesh_bw2xj")
+
+[node name="Bubbles" type="GPUParticles3D" parent="." unique_id=2145554177]
+material_override = ExtResource("6_3obkl")
+cast_shadow = 0
+emitting = false
+amount = 50
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_hrmuh")
+draw_pass_1 = SubResource("QuadMesh_ec1fm")
+
+[node name="Flash" type="OmniLight3D" parent="." unique_id=346828059]
+visible = false
+light_color = Color(1, 0.34, 0.42, 1)
+light_specular = 0.6
+omni_range = 10.0
+script = ExtResource("7_wyolq")
+peak = 9.0
+life = 0.35

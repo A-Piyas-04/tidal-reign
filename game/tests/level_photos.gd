@@ -9,6 +9,9 @@ func _ready() -> void:
 		if pair.size() == 2:
 			options[pair[0]] = pair[1]
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if options.has("quality"):
+		Settings._values[&"quality"] = int(options.quality)
+		Display.apply()
 	var level := (load("res://scenes/levels/%s/%s.tscn" % [options.level, options.level]) as PackedScene).instantiate()
 	level.get_node("Mission").free()
 	level.set("mission", null)
@@ -30,6 +33,9 @@ func _ready() -> void:
 		camera.make_current()
 		for i in 50:
 			await get_tree().process_frame
+		for second in int(options.get("hold", "0")):
+			await get_tree().create_timer(1.0).timeout
+			print("view %d  second %d  fps %d  step %d  scale %.2f  gpu %.1f ms" % [number, second, Engine.get_frames_per_second(), Display._step, get_viewport().scaling_3d_scale, RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())])
 		var cost := 0.0
 		var draw_calls := 0
 		for i in 20:

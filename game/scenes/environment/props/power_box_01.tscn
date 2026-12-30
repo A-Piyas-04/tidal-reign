@@ -5,12 +5,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_gtrg0"]
 size = Vector3(0.46122885, 0.5029305, 0.3989851)
 
-[node name="PowerBox01" type="StaticBody3D" unique_id=325206315]
+[node name="PowerBox01" type="StaticBody3D" unique_id=1904907533]
 collision_mask = 0
+metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1387111376]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=897772190]
 mesh = ExtResource("1_rv8wp")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1256502525]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1593868836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25146526, 0)
 shape = SubResource("BoxShape3D_gtrg0")

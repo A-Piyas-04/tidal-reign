@@ -1,0 +1,345 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/lighting/abyss.tscn" id="1"]
+[ext_resource type="Resource" path="res://resources/environments/underwater/abyss.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/environment/showcase_ground.gd" id="4"]
+[ext_resource type="Material" path="res://resources/materials/terrain_abyss.tres" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/rock_pillar_a.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/rock_pillar_b.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/bowl_cliff_a.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/bowl_cliff_b.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/abyss_boulder.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/rubble_drift.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/glow_stalks_a.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/glow_stalks_b.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/vent_chimney_a.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/vent_chimney_b.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/giant_rib_b.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/giant_vertebra.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/giant_rib_a.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/giant_skull.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/ancient_column.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/environment/abyss/ancient_column_broken.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/ship_bow_wreck.tscn" id="22"]
+
+[node name="AbyssShowcase" type="Node3D"]
+
+[node name="Lighting" parent="." instance=ExtResource("1")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 0.000, 0.000, 0.000)
+
+[node name="Water" parent="." instance=ExtResource("3")]
+position = Vector3(0, 95, 0)
+size = Vector2(1000, 1000)
+depth = 200.0
+underwater_look = ExtResource("2")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+script = ExtResource("4")
+ground_material = ExtResource("5")
+shape = 1
+floor_height = -0.4
+
+
+[node name="RockPillarA2" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 4.918, 0.000, 18.353)
+
+[node name="RockPillarB3" parent="." instance=ExtResource("7")]
+transform = Transform3D(0.2250, 0.0000, 0.9744, 0.0000, 1.0000, -0.0000, -0.9744, 0.0000, 0.2250, 18.353, 0.000, 4.918)
+
+[node name="RockPillarA4" parent="." instance=ExtResource("6")]
+transform = Transform3D(-0.8988, 0.0000, 0.4384, 0.0000, 1.0000, -0.0000, -0.4384, -0.0000, -0.8988, 13.435, 0.000, -13.435)
+
+[node name="RockPillarB5" parent="." instance=ExtResource("7")]
+transform = Transform3D(-0.6293, -0.0000, -0.7771, 0.0000, 1.0000, -0.0000, 0.7771, -0.0000, -0.6293, -4.918, 0.000, -18.353)
+
+[node name="RockPillarA6" parent="." instance=ExtResource("6")]
+transform = Transform3D(0.6157, -0.0000, -0.7880, 0.0000, 1.0000, -0.0000, 0.7880, 0.0000, 0.6157, -18.353, 0.000, -4.918)
+
+[node name="RockPillarB7" parent="." instance=ExtResource("7")]
+transform = Transform3D(0.9063, 0.0000, 0.4226, 0.0000, 1.0000, -0.0000, -0.4226, 0.0000, 0.9063, -13.435, 0.000, 13.435)
+
+[node name="BowlCliffA8" parent="." instance=ExtResource("8")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 0.000, -1.000, 50.000)
+
+[node name="BowlCliffB9" parent="." instance=ExtResource("9")]
+transform = Transform3D(1.0625, 0.0000, 0.5577, 0.0000, 1.2000, -0.0000, -0.5577, 0.0000, 1.0625, 23.236, -1.000, 44.273)
+
+[node name="BowlCliffA10" parent="." instance=ExtResource("8")]
+transform = Transform3D(0.7953, 0.0000, 1.1522, 0.0000, 1.4000, -0.0000, -1.1522, 0.0000, 0.7953, 41.149, -1.000, 28.403)
+
+[node name="BowlCliffB11" parent="." instance=ExtResource("9")]
+transform = Transform3D(0.1205, 0.0000, 0.9927, 0.0000, 1.0000, -0.0000, -0.9927, 0.0000, 0.1205, 49.635, -1.000, 6.027)
+
+[node name="BowlCliffA12" parent="." instance=ExtResource("8")]
+transform = Transform3D(-0.4255, 0.0000, 1.1220, 0.0000, 1.2000, -0.0000, -1.1220, -0.0000, -0.4255, 46.751, -1.000, -17.730)
+
+[node name="BowlCliffB13" parent="." instance=ExtResource("9")]
+transform = Transform3D(-1.0479, 0.0000, 0.9284, 0.0000, 1.4000, -0.0000, -0.9284, -0.0000, -1.0479, 33.156, -1.000, -37.426)
+
+[node name="BowlCliffA14" parent="." instance=ExtResource("8")]
+transform = Transform3D(-0.9709, 0.0000, 0.2393, 0.0000, 1.0000, -0.0000, -0.2393, -0.0000, -0.9709, 11.966, -1.000, -48.547)
+
+[node name="BowlCliffB15" parent="." instance=ExtResource("9")]
+transform = Transform3D(-1.1651, -0.0000, -0.2872, 0.0000, 1.2000, -0.0000, 0.2872, -0.0000, -1.1651, -11.966, -1.000, -48.547)
+
+[node name="BowlCliffA16" parent="." instance=ExtResource("8")]
+transform = Transform3D(-1.0479, -0.0000, -0.9284, 0.0000, 1.4000, -0.0000, 0.9284, -0.0000, -1.0479, -33.156, -1.000, -37.426)
+
+[node name="BowlCliffB17" parent="." instance=ExtResource("9")]
+transform = Transform3D(-0.3546, -0.0000, -0.9350, 0.0000, 1.0000, -0.0000, 0.9350, -0.0000, -0.3546, -46.751, -1.000, -17.730)
+
+[node name="BowlCliffA18" parent="." instance=ExtResource("8")]
+transform = Transform3D(0.1446, -0.0000, -1.1913, 0.0000, 1.2000, -0.0000, 1.1913, 0.0000, 0.1446, -49.635, -1.000, 6.027)
+
+[node name="BowlCliffB19" parent="." instance=ExtResource("9")]
+transform = Transform3D(0.7953, -0.0000, -1.1522, 0.0000, 1.4000, -0.0000, 1.1522, 0.0000, 0.7953, -41.149, -1.000, 28.403)
+
+[node name="BowlCliffA20" parent="." instance=ExtResource("8")]
+transform = Transform3D(0.8855, -0.0000, -0.4647, 0.0000, 1.0000, -0.0000, 0.4647, 0.0000, 0.8855, -23.236, -1.000, 44.273)
+
+[node name="AbyssBoulder21" parent="." instance=ExtResource("10")]
+transform = Transform3D(0.7120, 0.0000, 0.2642, 0.0000, 0.7594, -0.0000, -0.2642, 0.0000, 0.7120, -11.069, 0.000, 39.044)
+
+[node name="RubbleDrift22" parent="." instance=ExtResource("11")]
+transform = Transform3D(-0.4425, -0.0000, -0.8017, 0.0000, 0.9157, -0.0000, 0.8017, -0.0000, -0.4425, -33.410, 0.000, 19.900)
+
+[node name="RubbleDrift23" parent="." instance=ExtResource("11")]
+transform = Transform3D(-0.7076, -0.0000, -0.3960, 0.0000, 0.8109, -0.0000, 0.3960, -0.0000, -0.7076, -23.378, 0.000, -29.773)
+
+[node name="AbyssBoulder24" parent="." instance=ExtResource("10")]
+transform = Transform3D(-0.2357, -0.0000, -1.3763, 0.0000, 1.3964, -0.0000, 1.3763, -0.0000, -0.2357, 15.253, 0.000, -32.772)
+
+[node name="RubbleDrift25" parent="." instance=ExtResource("11")]
+transform = Transform3D(-0.8350, 0.0000, 0.3015, 0.0000, 0.8878, -0.0000, -0.3015, -0.0000, -0.8350, -11.678, 0.000, 35.481)
+
+[node name="RubbleDrift26" parent="." instance=ExtResource("11")]
+transform = Transform3D(-0.9006, 0.0000, 0.2019, 0.0000, 0.9229, -0.0000, -0.2019, -0.0000, -0.9006, 7.435, 0.000, 32.377)
+
+[node name="AbyssBoulder27" parent="." instance=ExtResource("10")]
+transform = Transform3D(-1.0781, -0.0000, -0.1760, 0.0000, 1.0924, -0.0000, 0.1760, -0.0000, -1.0781, 27.471, 0.000, -29.259)
+
+[node name="RubbleDrift28" parent="." instance=ExtResource("11")]
+transform = Transform3D(-0.3619, 0.0000, 0.7086, 0.0000, 0.7957, -0.0000, -0.7086, -0.0000, -0.3619, 33.065, 0.000, 2.890)
+
+[node name="RubbleDrift29" parent="." instance=ExtResource("11")]
+transform = Transform3D(-0.3780, -0.0000, -0.7359, 0.0000, 0.8273, -0.0000, 0.7359, -0.0000, -0.3780, -2.631, 0.000, -40.905)
+
+[node name="AbyssBoulder30" parent="." instance=ExtResource("10")]
+transform = Transform3D(-0.1306, -0.0000, -1.3282, 0.0000, 1.3346, -0.0000, 1.3282, -0.0000, -0.1306, -24.411, 0.000, 30.894)
+
+[node name="RubbleDrift31" parent="." instance=ExtResource("11")]
+transform = Transform3D(-0.8415, 0.0000, 1.1021, 0.0000, 1.3867, -0.0000, -1.1021, -0.0000, -0.8415, -39.189, 0.000, 3.180)
+
+[node name="RubbleDrift32" parent="." instance=ExtResource("11")]
+transform = Transform3D(0.0302, -0.0000, -1.2002, 0.0000, 1.2006, -0.0000, 1.2002, 0.0000, 0.0302, -8.130, 0.000, 33.312)
+
+[node name="AbyssBoulder33" parent="." instance=ExtResource("10")]
+transform = Transform3D(-1.3447, 0.0000, 0.0845, 0.0000, 1.3474, -0.0000, -0.0845, -0.0000, -1.3447, 8.943, 0.000, -36.153)
+
+[node name="RubbleDrift34" parent="." instance=ExtResource("11")]
+transform = Transform3D(-0.8008, 0.0000, 1.0469, 0.0000, 1.3180, -0.0000, -1.0469, -0.0000, -0.8008, -0.210, 0.000, -39.652)
+
+[node name="RubbleDrift35" parent="." instance=ExtResource("11")]
+transform = Transform3D(-1.2244, -0.0000, -0.5547, 0.0000, 1.3442, -0.0000, 0.5547, -0.0000, -1.2244, -21.621, 0.000, 29.641)
+
+[node name="AbyssBoulder36" parent="." instance=ExtResource("10")]
+transform = Transform3D(0.1634, 0.0000, 0.9128, 0.0000, 0.9273, -0.0000, -0.9128, 0.0000, 0.1634, -36.393, 0.000, -6.052)
+
+[node name="RubbleDrift37" parent="." instance=ExtResource("11")]
+transform = Transform3D(0.7433, -0.0000, -0.4853, 0.0000, 0.8877, -0.0000, 0.4853, 0.0000, 0.7433, -32.620, 0.000, -10.696)
+
+[node name="RubbleDrift38" parent="." instance=ExtResource("11")]
+transform = Transform3D(1.1517, -0.0000, -0.3162, 0.0000, 1.1943, -0.0000, 0.3162, 0.0000, 1.1517, -18.749, 0.000, 30.117)
+
+[node name="AbyssBoulder39" parent="." instance=ExtResource("10")]
+transform = Transform3D(-0.6453, -0.0000, -0.9050, 0.0000, 1.1116, -0.0000, 0.9050, -0.0000, -0.6453, -0.991, 0.000, -37.129)
+
+[node name="RubbleDrift40" parent="." instance=ExtResource("11")]
+transform = Transform3D(-1.3501, -0.0000, -0.1011, 0.0000, 1.3539, -0.0000, 0.1011, -0.0000, -1.3501, 32.078, 0.000, -13.133)
+
+[node name="RubbleDrift41" parent="." instance=ExtResource("11")]
+transform = Transform3D(0.5172, -0.0000, -1.0919, 0.0000, 1.2082, -0.0000, 1.0919, 0.0000, 0.5172, -23.500, 0.000, -24.019)
+
+[node name="AbyssBoulder42" parent="." instance=ExtResource("10")]
+transform = Transform3D(-0.0243, -0.0000, -0.7407, 0.0000, 0.7411, -0.0000, 0.7407, -0.0000, -0.0243, -18.931, 0.000, 28.880)
+
+[node name="RubbleDrift43" parent="." instance=ExtResource("11")]
+transform = Transform3D(0.1922, 0.0000, 1.2987, 0.0000, 1.3128, -0.0000, -1.2987, 0.0000, 0.1922, -28.838, 0.000, -20.157)
+
+[node name="RubbleDrift44" parent="." instance=ExtResource("11")]
+transform = Transform3D(0.5295, -0.0000, -0.6921, 0.0000, 0.8714, -0.0000, 0.6921, 0.0000, 0.5295, 23.020, 0.000, 29.195)
+
+[node name="AbyssBoulder45" parent="." instance=ExtResource("10")]
+transform = Transform3D(-1.0636, 0.0000, 0.5596, 0.0000, 1.2019, -0.0000, -0.5596, -0.0000, -1.0636, 38.816, 0.000, 9.842)
+
+[node name="RubbleDrift46" parent="." instance=ExtResource("11")]
+transform = Transform3D(0.5519, 0.0000, 1.0327, 0.0000, 1.1709, -0.0000, -1.0327, 0.0000, 0.5519, 7.141, 0.000, 35.181)
+
+[node name="GlowStalksA47" parent="." instance=ExtResource("12")]
+transform = Transform3D(1.3393, 0.0000, 0.2151, 0.0000, 1.3565, -0.0000, -0.2151, 0.0000, 1.3393, 19.590, 0.000, 34.143)
+
+[node name="GlowStalksB48" parent="." instance=ExtResource("13")]
+transform = Transform3D(0.3262, -0.0000, -0.7756, 0.0000, 0.8414, -0.0000, 0.7756, 0.0000, 0.3262, 3.918, 0.000, 29.319)
+
+[node name="GlowStalksA49" parent="." instance=ExtResource("12")]
+transform = Transform3D(-0.5559, 0.0000, 0.4866, 0.0000, 0.7388, -0.0000, -0.4866, -0.0000, -0.5559, 32.633, 0.000, 14.430)
+
+[node name="GlowStalksB50" parent="." instance=ExtResource("13")]
+transform = Transform3D(0.9837, 0.0000, 0.2281, 0.0000, 1.0098, -0.0000, -0.2281, 0.0000, 0.9837, -1.765, 0.000, 28.064)
+
+[node name="GlowStalksA51" parent="." instance=ExtResource("12")]
+transform = Transform3D(0.7605, 0.0000, 0.6547, 0.0000, 1.0035, -0.0000, -0.6547, 0.0000, 0.7605, -24.109, 0.000, -27.264)
+
+[node name="GlowStalksB52" parent="." instance=ExtResource("13")]
+transform = Transform3D(0.1368, -0.0000, -1.3591, 0.0000, 1.3660, -0.0000, 1.3591, 0.0000, 0.1368, 6.210, 0.000, 31.678)
+
+[node name="GlowStalksA53" parent="." instance=ExtResource("12")]
+transform = Transform3D(0.8665, -0.0000, -1.0153, 0.0000, 1.3348, -0.0000, 1.0153, 0.0000, 0.8665, -21.123, 0.000, 29.864)
+
+[node name="GlowStalksB54" parent="." instance=ExtResource("13")]
+transform = Transform3D(-0.5233, -0.0000, -0.8341, 0.0000, 0.9847, -0.0000, 0.8341, -0.0000, -0.5233, 4.963, 0.000, -28.732)
+
+[node name="GlowStalksA55" parent="." instance=ExtResource("12")]
+transform = Transform3D(0.5753, -0.0000, -0.5770, 0.0000, 0.8148, -0.0000, 0.5770, 0.0000, 0.5753, 19.302, 0.000, 25.860)
+
+[node name="GlowStalksB56" parent="." instance=ExtResource("13")]
+transform = Transform3D(-0.8259, -0.0000, -0.0770, 0.0000, 0.8294, -0.0000, 0.0770, -0.0000, -0.8259, -16.028, 0.000, -27.119)
+
+[node name="GlowStalksA57" parent="." instance=ExtResource("12")]
+transform = Transform3D(-0.8471, -0.0000, -0.6663, 0.0000, 1.0778, -0.0000, 0.6663, -0.0000, -0.8471, -7.416, 0.000, 28.684)
+
+[node name="GlowStalksB58" parent="." instance=ExtResource("13")]
+transform = Transform3D(0.4767, 0.0000, 0.5804, 0.0000, 0.7511, -0.0000, -0.5804, 0.0000, 0.4767, 3.823, 0.000, 33.594)
+
+[node name="GlowStalksA59" parent="." instance=ExtResource("12")]
+transform = Transform3D(1.0478, 0.0000, 0.7205, 0.0000, 1.2716, -0.0000, -0.7205, 0.0000, 1.0478, 5.914, 0.000, 27.631)
+
+[node name="GlowStalksB60" parent="." instance=ExtResource("13")]
+transform = Transform3D(1.4604, -0.0000, -0.6415, 0.0000, 1.5951, -0.0000, 0.6415, 0.0000, 1.4604, -2.063, 0.000, -39.715)
+
+[node name="GlowStalksA61" parent="." instance=ExtResource("12")]
+transform = Transform3D(-0.0060, 0.0000, 1.2321, 0.0000, 1.2321, -0.0000, -1.2321, -0.0000, -0.0060, 32.031, 0.000, 3.542)
+
+[node name="GlowStalksB62" parent="." instance=ExtResource("13")]
+transform = Transform3D(-0.2344, -0.0000, -0.9010, 0.0000, 0.9309, -0.0000, 0.9010, -0.0000, -0.2344, -26.168, 0.000, -26.444)
+
+[node name="GlowStalksA63" parent="." instance=ExtResource("12")]
+transform = Transform3D(0.7316, 0.0000, 0.0222, 0.0000, 0.7319, -0.0000, -0.0222, 0.0000, 0.7316, 15.517, 0.000, -29.539)
+
+[node name="GlowStalksB64" parent="." instance=ExtResource("13")]
+transform = Transform3D(-0.1504, -0.0000, -0.9044, 0.0000, 0.9168, -0.0000, 0.9044, -0.0000, -0.1504, 14.951, 0.000, -23.148)
+
+[node name="GlowStalksA65" parent="." instance=ExtResource("12")]
+transform = Transform3D(0.1037, 0.0000, 0.8896, 0.0000, 0.8956, -0.0000, -0.8896, 0.0000, 0.1037, 16.745, 0.000, 23.117)
+
+[node name="GlowStalksB66" parent="." instance=ExtResource("13")]
+transform = Transform3D(-0.4683, 0.0000, 1.1887, 0.0000, 1.2776, -0.0000, -1.1887, -0.0000, -0.4683, -4.223, 0.000, -32.226)
+
+[node name="GlowStalksA67" parent="." instance=ExtResource("12")]
+transform = Transform3D(1.3198, -0.0000, -0.3114, 0.0000, 1.3560, -0.0000, 0.3114, 0.0000, 1.3198, 37.620, 0.000, 9.044)
+
+[node name="GlowStalksB68" parent="." instance=ExtResource("13")]
+transform = Transform3D(-0.6514, -0.0000, -0.3639, 0.0000, 0.7461, -0.0000, 0.3639, -0.0000, -0.6514, 13.412, 0.000, -30.328)
+
+[node name="GlowStalksA69" parent="." instance=ExtResource("12")]
+transform = Transform3D(0.3285, 0.0000, 0.7123, 0.0000, 0.7844, -0.0000, -0.7123, 0.0000, 0.3285, 16.430, 0.000, -29.023)
+
+[node name="GlowStalksB70" parent="." instance=ExtResource("13")]
+transform = Transform3D(-1.5182, -0.0000, -0.1841, 0.0000, 1.5293, -0.0000, 0.1841, -0.0000, -1.5182, -29.439, 0.000, 10.111)
+
+[node name="GlowStalksA71" parent="." instance=ExtResource("12")]
+transform = Transform3D(1.0295, -0.0000, -0.1070, 0.0000, 1.0350, -0.0000, 0.1070, 0.0000, 1.0295, -19.231, 0.000, -23.096)
+
+[node name="GlowStalksB72" parent="." instance=ExtResource("13")]
+transform = Transform3D(0.7849, 0.0000, 0.5790, 0.0000, 0.9753, -0.0000, -0.5790, 0.0000, 0.7849, 4.251, 0.000, 35.340)
+
+[node name="GlowStalksA73" parent="." instance=ExtResource("12")]
+transform = Transform3D(1.1009, 0.0000, 0.1091, 0.0000, 1.1063, -0.0000, -0.1091, 0.0000, 1.1009, -29.830, 0.000, 19.092)
+
+[node name="GlowStalksB74" parent="." instance=ExtResource("13")]
+transform = Transform3D(0.3190, 0.0000, 1.1878, 0.0000, 1.2299, -0.0000, -1.1878, 0.0000, 0.3190, 17.459, 0.000, -27.770)
+
+[node name="GlowStalksA75" parent="." instance=ExtResource("12")]
+transform = Transform3D(-1.0757, 0.0000, 1.1045, 0.0000, 1.5417, -0.0000, -1.1045, -0.0000, -1.0757, 13.408, 0.000, 26.816)
+
+[node name="GlowStalksB76" parent="." instance=ExtResource("13")]
+transform = Transform3D(0.4303, 0.0000, 1.1356, 0.0000, 1.2144, -0.0000, -1.1356, 0.0000, 0.4303, 16.919, 0.000, 32.421)
+
+[node name="VentChimneyA77" parent="." instance=ExtResource("14")]
+transform = Transform3D(1.2216, 0.0000, 0.4446, 0.0000, 1.3000, -0.0000, -0.4446, 0.0000, 1.2216, -13.000, 0.000, -26.000)
+
+[node name="VentChimneyB78" parent="." instance=ExtResource("15")]
+transform = Transform3D(0.2084, 0.0000, 1.1818, 0.0000, 1.2000, -0.0000, -1.1818, 0.0000, 0.2084, -16.500, 0.000, -24.000)
+
+[node name="VentChimneyA79" parent="." instance=ExtResource("14")]
+transform = Transform3D(-0.9397, -0.0000, -0.3420, 0.0000, 1.0000, -0.0000, 0.3420, -0.0000, -0.9397, 28.000, 0.000, 12.000)
+
+[node name="GiantRibB80" parent="." instance=ExtResource("16")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 4.600, 0.000, -20.000)
+
+[node name="GiantRibB81" parent="." instance=ExtResource("16")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, -0.0000, -1.0000, 15.400, 0.000, -20.000)
+
+[node name="GiantVertebra82" parent="." instance=ExtResource("17")]
+transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 0.9848, 0.1736, -0.0000, -0.1736, 0.9848, 10.000, -0.400, -20.000)
+
+[node name="GiantRibA83" parent="." instance=ExtResource("18")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 4.900, 0.000, -22.800)
+
+[node name="GiantRibA84" parent="." instance=ExtResource("18")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, -0.0000, -1.0000, 15.700, 0.000, -22.800)
+
+[node name="GiantVertebra85" parent="." instance=ExtResource("17")]
+transform = Transform3D(0.9962, 0.0000, 0.0872, 0.0000, 1.0000, -0.0000, -0.0872, 0.0000, 0.9962, 10.300, 0.200, -22.800)
+
+[node name="GiantRibA86" parent="." instance=ExtResource("18")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 5.200, 0.000, -25.600)
+
+[node name="GiantRibA87" parent="." instance=ExtResource("18")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, -0.0000, -1.0000, 16.000, 0.000, -25.600)
+
+[node name="GiantVertebra88" parent="." instance=ExtResource("17")]
+transform = Transform3D(0.9848, 0.0302, 0.1710, 0.0000, 0.9848, -0.1736, -0.1736, 0.1710, 0.9698, 10.600, -0.400, -25.600)
+
+[node name="GiantRibA89" parent="." instance=ExtResource("18")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 5.500, 0.000, -28.400)
+
+[node name="GiantRibA90" parent="." instance=ExtResource("18")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, -0.0000, -1.0000, 16.300, 0.000, -28.400)
+
+[node name="GiantVertebra91" parent="." instance=ExtResource("17")]
+transform = Transform3D(0.9659, -0.0449, 0.2549, 0.0000, 0.9848, 0.1736, -0.2588, -0.1677, 0.9513, 10.900, 0.200, -28.400)
+
+[node name="GiantRibB92" parent="." instance=ExtResource("16")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 5.800, 0.000, -31.200)
+
+[node name="GiantRibB93" parent="." instance=ExtResource("16")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, -0.0000, -1.0000, 16.600, 0.000, -31.200)
+
+[node name="GiantVertebra94" parent="." instance=ExtResource("17")]
+transform = Transform3D(0.9397, 0.0000, 0.3420, 0.0000, 1.0000, -0.0000, -0.3420, 0.0000, 0.9397, 11.200, -0.400, -31.200)
+
+[node name="GiantRibB95" parent="." instance=ExtResource("16")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 6.100, 0.000, -34.000)
+
+[node name="GiantRibB96" parent="." instance=ExtResource("16")]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, -0.0000, -1.0000, 16.900, 0.000, -34.000)
+
+[node name="GiantVertebra97" parent="." instance=ExtResource("17")]
+transform = Transform3D(0.9063, 0.0734, 0.4162, 0.0000, 0.9848, -0.1736, -0.4226, 0.1574, 0.8925, 11.500, 0.200, -34.000)
+
+[node name="GiantSkull98" parent="." instance=ExtResource("19")]
+transform = Transform3D(-1.1818, -0.0000, -0.2084, 0.0000, 1.2000, -0.0000, 0.2084, -0.0000, -1.1818, 9.500, -0.300, -13.500)
+
+[node name="AncientColumn99" parent="." instance=ExtResource("20")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -24.000, -0.500, -8.000)
+
+[node name="AncientColumn100" parent="." instance=ExtResource("20")]
+transform = Transform3D(0.9397, 0.0000, 0.3420, 0.0000, 1.0000, -0.0000, -0.3420, 0.0000, 0.9397, -27.000, -0.500, 2.000)
+
+[node name="AncientColumnBroken101" parent="." instance=ExtResource("21")]
+transform = Transform3D(0.5000, 0.0000, 0.8660, 0.0000, 1.0000, -0.0000, -0.8660, 0.0000, 0.5000, -25.000, -0.500, 11.000)
+
+[node name="Wreck" parent="." instance=ExtResource("22")]
+transform = Transform3D(-0.6157, -0.1368, 0.7760, 0.0000, 0.9848, 0.1736, -0.7880, 0.1069, -0.6063, 0.000, -1.400, -31.000)

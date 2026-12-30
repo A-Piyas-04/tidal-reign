@@ -20,6 +20,7 @@ var is_running: bool = false
 var _waves: Array[Node] = []
 var _wave: int = -1
 var _alive: Array[Node3D] = []
+var _reminder: float = 0.0
 
 
 func _ready() -> void:
@@ -41,6 +42,28 @@ func begin() -> void:
 
 func restore_completed() -> void:
 	is_running = false
+
+
+## Ends the fight at once: whatever still lives breaks down.
+func shut_down() -> void:
+	_wave = _waves.size()
+	for enemy in _alive.duplicate():
+		if is_instance_valid(enemy):
+			(enemy as Enemy).health.apply(HitInfo.create(9999.0, &"burst", enemy.global_position, Vector3.ZERO, Game.player))
+	is_running = false
+
+
+## Nobody forgets about a fight that is still on.
+func _physics_process(delta: float) -> void:
+	if not is_running:
+		return
+	_reminder += delta
+	if _reminder < 5.0:
+		return
+	_reminder = 0.0
+	for enemy in _alive:
+		if is_instance_valid(enemy) and enemy is Enemy and (enemy as Enemy).state == Enemy.State.IDLE:
+			(enemy as Enemy).alert()
 
 
 ## Where the objective marker should point: the nearest living enemy.

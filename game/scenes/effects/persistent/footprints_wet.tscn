@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/wet_footprints.gd" id="1_lkesv"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/footprint_albedo.png" id="2_xybs2"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/footprint_orm.png" id="3_5hhlx"]
+
+[node name="FootprintsWet" type="Node3D" unique_id=273255079]
+script = ExtResource("1_lkesv")
+albedo = ExtResource("2_xybs2")
+orm = ExtResource("3_5hhlx")

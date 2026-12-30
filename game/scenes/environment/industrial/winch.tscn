@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/winch.res" id="1_wltm5"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7jr1p"]
+points = PackedVector3Array(-1.3, 0, -0.75, -1.3, 1.399863, -0.75, 1.3, 0, -0.75, -1.3, 0, 0.75, -1.3, 1.399863, 0.75, 1.3, 1.399863, -0.75, 1.3, 0, 0.75, 1.3, 1.399863, 0.75)
+
+[node name="Winch" type="StaticBody3D" unique_id=1313494566]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=897835984]
+mesh = ExtResource("1_wltm5")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1861858779]
+shape = SubResource("ConvexPolygonShape3D_7jr1p")

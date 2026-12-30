@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/soft_sprite.gdshader" id="1_3elvn"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/spray_column.png" id="2_lasjb"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_3elvn")
+shader_parameter/sheet = Vector2i(8, 4)
+shader_parameter/facing_mode = 2
+shader_parameter/play_sheet = null
+shader_parameter/foot = 0.885
+shader_parameter/albedo_texture = ExtResource("2_lasjb")
+shader_parameter/soft_distance = 0.4
+shader_parameter/self_light = 0.3
+shader_parameter/near_fade = null

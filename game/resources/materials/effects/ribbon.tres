@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/water_arc.gdshader" id="1_m3n7h"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/flow.png" id="2_te8yi"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="3_mejy5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_m3n7h")
+shader_parameter/water_tint = null
+shader_parameter/deep_tint = null
+shader_parameter/power_color = null
+shader_parameter/power = 1.0
+shader_parameter/churn = 0.5
+shader_parameter/bend = 0.05
+shader_parameter/murk = null
+shader_parameter/flow_texture = ExtResource("2_te8yi")
+shader_parameter/foam_texture = ExtResource("3_mejy5")
+shader_parameter/tail = 0.8
+shader_parameter/opacity = null
+shader_parameter/taper = null

@@ -10,7 +10,7 @@ uniform vec3 base_color : source_color = vec3(0.42, 0.13, 0.12);
 uniform vec3 tip_color : source_color = vec3(0.95, 0.62, 0.42);
 uniform sampler2D palette : source_color, filter_linear, repeat_enable, hint_default_white;
 uniform bool use_palette = true;
-instance uniform float tint_shift : hint_range(0.0, 1.0) = 0.0;
+instance uniform float tint_shift : hint_range(0.0, 1.0), instance_index(5) = 0.0;
 uniform sampler2D detail_texture : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D detail_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float detail_scale = 1.6;

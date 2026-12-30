@@ -49,7 +49,7 @@ func tick(delta: float) -> void:
 	if not is_active:
 		return
 	_elapsed += delta
-	if not _has_released and _elapsed >= definition.startup:
+	if not _has_released and _elapsed >= _startup():
 		_has_released = true
 		_on_release()
 		released.emit()
@@ -70,7 +70,15 @@ func end() -> void:
 
 
 func _is_done() -> bool:
-	return _elapsed >= definition.startup + definition.active + definition.recovery
+	return _elapsed >= _startup() + definition.active + _recovery()
+
+
+func _startup() -> float:
+	return definition.startup
+
+
+func _recovery() -> float:
+	return definition.recovery
 
 
 func _on_start() -> void:

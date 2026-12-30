@@ -7,7 +7,7 @@
 script = ExtResource("event")
 streams = Array[AudioStream]([ExtResource("s1")])
 bus = &"Music"
-volume_db = -0.0
+volume_db = 0.0
 pitch_variation = 0.0
 looping = true
 positional = false

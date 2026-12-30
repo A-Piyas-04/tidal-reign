@@ -1005,5 +1005,65 @@
    "wozoBHLaUKU9ZxPuhve1",
    "TWtJOjnRJmsWsxoRiGSf"
   ]
+ },
+ "razorfin_idle_b": {
+  "prompt": "Small alien reptile creature chittering and gurgling, throaty clicks, snarl, loud, close up, no background",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "54s7jI0hvp7j4giqkQKQ",
+   "RCoLlulIITRtHsb8dwcc",
+   "p0aQ8zdUEgv5hUjt8NTW",
+   "zklLdax8bHzlGxNyF5v8"
+  ]
+ },
+ "shield_up_b": {
+  "prompt": "Loud splash of water rising and swirling around, wet rushing water, then a gurgle, close up",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "MRuN3ydBOxTy9o3dJnax",
+   "jAoRVBnBKF2OXVvlnXKz",
+   "JKfdndR4ndDd6jklhMxW",
+   "tCqD1LWQFGstHyCMxiar"
+  ]
+ },
+ "shield_down_b": {
+  "prompt": "Bucket of water poured out onto a stone floor, soft splash and dripping, close up",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "skYu0kOiXbY7RbCiI7lT",
+   "wHINIi7Ii5tjBHKGscpy",
+   "eQpKCs7NTbacU3mThhKU",
+   "lpzkKu3R07s3BRYEgTMM"
+  ]
+ },
+ "footstep_sand_b": {
+  "prompt": "Person walking on dry sand, crunchy gritty footsteps, loud foley recording, close up",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "okZ32nlGoWeWo8pkxiDD",
+   "JH0uDijMqwIvX1mEATp7",
+   "iG7QeQY2lBTM6yTGvkf0",
+   "HzkuQxbGH6mm2SWIqpVf"
+  ]
+ },
+ "drone_hum_loop_b": {
+  "prompt": "Quadcopter drone hovering in place, steady propeller buzz, close up, constant",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "ZTOQ5JskB4zZSmPOXZBG",
+   "U3tIsZ3PK1u4rsn32R6c",
+   "0crnP1YvTUtpbBBayzgC",
+   "d6F1vW9bHEBgPQgjB6iL"
+  ]
+ },
+ "thunder": {
+  "prompt": "Heavy thunder over open sea, sharp crack then long deep rolling rumble fading into the distance, no rain",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "naNYpiLRDghNiumz9UxD",
+   "AqNbf0VjVdtWWwkpVUV5",
+   "tSTjQ16w7htYOm5KroXD",
+   "cCw3c2g3Z4HrndiIDDKV"
+  ]
  }
 }

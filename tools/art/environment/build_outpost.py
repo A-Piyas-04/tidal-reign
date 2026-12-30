@@ -58,7 +58,8 @@ def container(name, paint, code, opened=False):
         p.box((L - 0.3, 0.08, 0.09), (0, sy * (y - 0.05), H - 0.055), paint, 0.01)
         corrugated(p, L - 0.3, H - 0.24, lambda u, v, o, s=sy: ((u - (L - 0.3) / 2) * -s, s * (y - 0.03 + o), 0.14 + v), paint)
         if opened:
-            corrugated(p, L - 0.3, H - 0.24, lambda u, v, o, s=sy: ((u - (L - 0.3) / 2) * s, s * (y - 0.09 + o), 0.14 + v), paint)
+            # The walls are single sheets, so the inside needs its own, facing in.
+            corrugated(p, L - 0.2, H - 0.24, lambda u, v, o, s=sy: ((u - (L - 0.2) / 2) * s, s * (y - 0.115 - o), 0.14 + v), paint)
         for i in range(2):
             p.box((0.3, 0.03, 0.10), ((-0.9, 0.9)[i], sy * (y + 0.001), 0.09), "rubber_black", 0)
     # Roof with shallow ribs, floor, blind end
@@ -69,6 +70,8 @@ def container(name, paint, code, opened=False):
     p.box((0.1, W - 0.3, 0.12), (-x + 0.06, 0, H - 0.07), paint, 0.01)
     p.box((0.1, W - 0.3, 0.14), (-x + 0.06, 0, 0.08), paint, 0.01)
     corrugated(p, W - 0.3, H - 0.26, lambda u, v, o: (-(x - 0.03 + o), u - (W - 0.3) / 2, 0.14 + v), paint, 0.25)
+    if opened:
+        corrugated(p, W - 0.2, H - 0.24, lambda u, v, o: (-(x - 0.11 - o), u - (W - 0.2) / 2, 0.14 + v), paint, 0.25)
     # Door frame and doors
     p.box((0.12, W - 0.3, 0.14), (x - 0.06, 0, H - 0.075), paint, 0.01)
     p.box((0.12, W - 0.3, 0.14), (x - 0.06, 0, 0.08), paint, 0.01)
@@ -98,13 +101,23 @@ def container(name, paint, code, opened=False):
     p.text("DEEPWORKS", 0.2, (0.35, -y + 0.012, 1.08), "lettering", BACK, spacing=1.6)
     p.text(code, 0.13, (-2.3, y - 0.012, 2.3), "lettering", FRONT)
     if opened:
+        # A tread plate over the sill, so that nobody trips over it or gets stuck.
+        run, wide = 0.72, W - 0.5
+        slope = turn(y=90) @ turn(z=90)
+        p.prism([(-wide / 2, 0.0), (wide / 2, 0.0), (wide / 2, 0.012), (-wide / 2, 0.012)], math.hypot(run, 0.168), (x - 0.03, 0, 0.168), "deck_plate",
+            rot=Matrix.Rotation(math.atan2(0.168, run), 4, "Y") @ slope)
+        for side in (-1, 1):
+            edge = side * (wide / 2 - 0.03)
+            p.bar((x - 0.02, edge, 0.13), (x + run - 0.12, edge, 0.012), "steel_dark", (0.06, 0.05))
+            p.bar((x - 0.02, edge, 0.176), (x + run - 0.05, edge, 0.017), "hazard_stripes", (0.05, 0.014))
+        p.solid_hull([(px, py * wide / 2, pz) for py in (-1, 1) for px, pz in ((x - 0.1, 0.17), (x - 0.1, -0.1), (x - 0.03, 0.17), (x + run, 0.0), (x + run, -0.1))])
         t = 0.1
         p.solid_box((L, W, 0.17), (0, 0, 0.085))
         p.solid_box((L, W, t), (0, 0, H - t / 2))
         for s in (-1, 1):
             p.solid_box((L, t, H), (0, s * (y - t / 2), H / 2))
         p.solid_box((t, W, H), (-x + t / 2, 0, H / 2))
-        extra = {"children": [{"name": "Light", "light": "omni", "at": gd(-1.2, 0, 2.2), "color": [0.7, 0.9, 1.0], "energy": 0.8, "reach": 4.5}]}
+        extra = {"children": [{"name": "Light", "light": "omni", "at": gd(-1.2, 0, 2.2), "color": [0.7, 0.9, 1.0], "energy": 1.6, "reach": 5.0, "shine": 0.03}]}
         p.box((0.9, 0.09, 0.05), (-1.2, 0, H - 0.1), "light_white", 0.01)
         p.box((1.0, 0.14, 0.03), (-1.2, 0, H - 0.07), "steel_dark", 0.005)
     else:

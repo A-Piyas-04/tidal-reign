@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://resources/materials/effects/resonance_beam_core.tres" id="1_064uc"]
+[ext_resource type="Material" path="res://resources/materials/effects/resonance_beam.tres" id="2_xrfjc"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vmwoc"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 1.0
+radial_segments = 20
+rings = 60
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sts85"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 28
+rings = 80
+cap_top = false
+cap_bottom = false
+
+[node name="BeamRay" type="MeshInstance3D" unique_id=691673340]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("1_064uc")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_vmwoc")
+
+[node name="Shell" type="MeshInstance3D" parent="." unique_id=1782555968]
+material_override = ExtResource("2_xrfjc")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_sts85")

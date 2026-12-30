@@ -1,19 +1,24 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_w7xe0"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_sorrel_01/shrub_sorrel_01_diff.jpg" id="2_culbm"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_sorrel_01/shrub_sorrel_01_arm.jpg" id="3_ahndq"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_sorrel_01/shrub_sorrel_01_nor.jpg" id="4_xpv1i"]
+[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_3c83n"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_sorrel_01/shrub_sorrel_01_leaf.png" id="2_w7xe0"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_sorrel_01/shrub_sorrel_01_nor.jpg" id="3_culbm"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_w7xe0")
-shader_parameter/albedo_texture = ExtResource("2_culbm")
-shader_parameter/normal_texture = ExtResource("4_xpv1i")
-shader_parameter/arm_texture = ExtResource("3_ahndq")
-shader_parameter/tint = null
+shader = ExtResource("1_3c83n")
+shader_parameter/albedo_texture = ExtResource("2_w7xe0")
+shader_parameter/normal_texture = ExtResource("3_culbm")
+shader_parameter/tint = Color(1.1, 1.3, 1, 1)
 shader_parameter/alpha_cut = null
-shader_parameter/wind_strength = null
+shader_parameter/crown_height = -0.05
+shader_parameter/crown_radius = 0.09
+shader_parameter/rounded = 0.8
+shader_parameter/translucency = null
+shader_parameter/dryness = 0.05
+shader_parameter/dry_color = null
+shader_parameter/depth_shade = null
+shader_parameter/wind_strength = 0.01
 shader_parameter/wind_speed = null
 shader_parameter/wind_direction = null
-shader_parameter/stiffness_height = null
+shader_parameter/stiffness_height = 0.06

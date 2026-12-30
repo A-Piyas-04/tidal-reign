@@ -88,11 +88,11 @@ anim_offset_max = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_5cjcr"]
 
-[node name="DroneSparks" type="Node3D" unique_id=227986949]
+[node name="DroneSparks" type="Node3D" unique_id=516267312]
 script = ExtResource("1_1cjwq")
 duration = 0.8
 
-[node name="Sparks" type="GPUParticles3D" parent="." unique_id=23878456]
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1277047065]
 material_override = ExtResource("2_g7op5")
 cast_shadow = 0
 emitting = false
@@ -107,7 +107,7 @@ transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_ot285")
 draw_pass_1 = SubResource("QuadMesh_uae10")
 
-[node name="Arc" type="GPUParticles3D" parent="." unique_id=1460080955]
+[node name="Arc" type="GPUParticles3D" parent="." unique_id=253766166]
 material_override = ExtResource("3_iaext")
 cast_shadow = 0
 emitting = false
@@ -121,7 +121,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_noq14")
 draw_pass_1 = SubResource("QuadMesh_2tgeh")
 
-[node name="Smoke" type="GPUParticles3D" parent="." unique_id=118151365]
+[node name="Smoke" type="GPUParticles3D" parent="." unique_id=945610845]
 material_override = ExtResource("4_mcae5")
 cast_shadow = 0
 emitting = false
@@ -135,7 +135,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_dmk7b")
 draw_pass_1 = SubResource("QuadMesh_5cjcr")
 
-[node name="Flash" type="OmniLight3D" parent="." unique_id=1834880692]
+[node name="Flash" type="OmniLight3D" parent="." unique_id=1645140070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 visible = false
 light_color = Color(0.6, 0.8, 1, 1)

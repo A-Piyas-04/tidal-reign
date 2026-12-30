@@ -25,6 +25,6 @@ void fragment() {
 	color = mix(color, hot_color, clamp(caustic * core * 0.62 + glow * core * 0.4, 0.0, 1.0));
 	ALBEDO = color * 0.35;
 	EMISSION = color * mix(idle_energy, active_energy, glow) * (0.75 + 0.5 * core);
-	ROUGHNESS = 0.12;
+	ROUGHNESS = 0.24;
 	SPECULAR = 0.6;
 }

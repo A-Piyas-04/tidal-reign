@@ -21,6 +21,8 @@ extends Node3D
 var _camera_goal: Marker3D
 var _sway: float = 0.0
 var _chosen: StringName = &""
+var _choices: Array[Button] = []
+var _outfits: Dictionary[StringName, Button] = {}
 
 
 func _ready() -> void:
@@ -28,14 +30,14 @@ func _ready() -> void:
 	_camera_goal = _title_view
 	_camera.global_transform = _title_view.global_transform
 	for id in _stands:
-		var profile := Game.profile(id)
-		var visual := profile.visual_scene.instantiate() as Node3D
-		_stands[id].add_child(visual)
-		visual.position = Vector3.UP * 0.9
-		_add_choice(id, profile)
+		_dress(id)
+		_add_choice(id, Game.profile(id))
+	Game.costume_changed.connect(_dress)
+	Game.costume_changed.connect(_name_outfit)
 	var resume := MenuButtons.add(_buttons, "Continue", Game.continue_game)
 	resume.visible = SaveSystem.has_save()
 	var fresh := MenuButtons.add(_buttons, "New game", _show_selection)
+	MenuButtons.add(_buttons, "Controls", func() -> void: _swap(_title, _settings); _settings.open_controls())
 	MenuButtons.add(_buttons, "Settings", func() -> void: _swap(_title, _settings); _settings.open())
 	MenuButtons.add(_buttons, "Credits", func() -> void: _swap(_title, _credits))
 	MenuButtons.add(_buttons, "Quit", get_tree().quit)
@@ -73,10 +75,35 @@ func _unhandled_input(event: InputEvent) -> void:
 				_swap(panel, _title)
 
 
+## Puts a hero on their stand in the outfit they wear.
+func _dress(id: StringName) -> void:
+	for child in _stands[id].get_children():
+		if child is CharacterVisual:
+			child.queue_free()
+	var visual := Game.look(Game.profile(id)).instantiate() as Node3D
+	_stands[id].add_child(visual)
+	visual.position = Vector3.UP * 0.9
+
+
+func _name_outfit(id: StringName) -> void:
+	if _outfits.has(id):
+		_outfits[id].text = "Costume: %s" % Game.costume(id).display_name
+
+
 func _add_choice(id: StringName, profile: CharacterProfile) -> void:
-	var button := MenuButtons.add(_names, profile.display_name, _begin.bind(id))
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.alignment = BoxContainer.ALIGNMENT_END
+	_names.add_child(column)
+	if profile.costumes.size() > 1:
+		var outfit := MenuButtons.add(column, "", Game.wear_next.bind(id))
+		outfit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		outfit.focus_entered.connect(_highlight.bind(id))
+		_outfits[id] = outfit
+		_name_outfit(id)
+	var button := MenuButtons.add(column, profile.display_name, _begin.bind(id))
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_choices.append(button)
 	button.focus_entered.connect(_highlight.bind(id))
 
 
@@ -91,7 +118,7 @@ func _highlight(id: StringName) -> void:
 func _show_selection() -> void:
 	_camera_goal = _selection_view
 	_swap(_title, _selection)
-	(_names.get_child(0) as Button).grab_focus()
+	_choices[0].grab_focus()
 
 
 func _begin(id: StringName) -> void:

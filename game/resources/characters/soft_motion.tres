@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="SoftMotionTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/player/soft_motion_tuning.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/player/soft_bone_tuning.gd" id="2"]
+
+[sub_resource type="Resource" id="chest"]
+script = ExtResource("2")
+bones = PackedStringArray("breast_l", "breast_r")
+frequency = 4.6
+damping = 0.46
+inertia = 0.12
+limit = Vector3(0.008, 0.006, 0.014)
+sag = 0.006
+
+[sub_resource type="Resource" id="seat"]
+script = ExtResource("2")
+bones = PackedStringArray("glute_l", "glute_r")
+frequency = 6.0
+damping = 0.5
+inertia = 0.18
+limit = Vector3(0.006, 0.005, 0.008)
+sag = 0.003
+
+[sub_resource type="Resource" id="thighs"]
+script = ExtResource("2")
+bones = PackedStringArray("thigh_soft_l", "thigh_soft_r")
+frequency = 7.5
+damping = 0.55
+inertia = 0.09
+limit = Vector3(0.004, 0.002, 0.004)
+sag = 0.002
+
+[resource]
+script = ExtResource("1")
+soft_bones = Array[ExtResource("2")]([SubResource("chest"), SubResource("seat"), SubResource("thighs")])

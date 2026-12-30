@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/surf_sheet.gdshader" id="1_51vjp"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/flow.png" id="2_xqs52"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="3_y8gva"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_51vjp")
+shader_parameter/water_tint = null
+shader_parameter/deep_tint = null
+shader_parameter/power_color = null
+shader_parameter/power = 0.0
+shader_parameter/churn = 1.0
+shader_parameter/bend = 0.02
+shader_parameter/murk = 0.1
+shader_parameter/flow_texture = ExtResource("2_xqs52")
+shader_parameter/foam_texture = ExtResource("3_y8gva")
+shader_parameter/tiling = Vector2(0.8, 0.9)
+shader_parameter/speed = 2.8
+shader_parameter/ripple = 0.14
+shader_parameter/shear = 0.0
+shader_parameter/opacity = 0.75

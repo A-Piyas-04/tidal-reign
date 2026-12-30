@@ -17,6 +17,9 @@ signal broke
 var _held: bool = false
 var _armed: bool = false
 var _rest_gravity: float = 1.0
+## Flight before the latest contact, which has already stopped the body by the
+## time it is reported.
+var _flight: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -50,6 +53,7 @@ func end_grasp(throw_velocity: Vector3) -> void:
 	gravity_scale = _rest_gravity
 	if throw_velocity != Vector3.ZERO:
 		linear_velocity = throw_velocity
+		_flight = throw_velocity
 		gravity_scale = _rest_gravity * throw_gravity
 		_armed = true
 		thrown.emit()
@@ -68,15 +72,18 @@ func _physics_process(delta: float) -> void:
 	if not _held and depth > 0.0:
 		linear_velocity.y += minf(depth, 1.0) * 14.0 * delta
 		linear_velocity *= 1.0 - minf(1.6 * delta, 1.0)
+	if _armed:
+		# Fades over a few ticks, so a sudden stop is still remembered.
+		_flight = linear_velocity if linear_velocity.length() > _flight.length() * 0.9 else _flight * 0.9
 
 
 func _on_body_entered(body: Node) -> void:
 	if not _held:
 		gravity_scale = _rest_gravity
-	if not _armed or linear_velocity.length() < break_speed * 0.5:
+	if not _armed or _flight.length() < break_speed * 0.5:
 		return
 	_armed = false
-	var hit := HitInfo.create(impact_damage, &"grasp", global_position, linear_velocity * 0.5, Game.player, 0.9)
+	var hit := HitInfo.create(impact_damage, &"grasp", global_position, _flight * 0.5, Game.player, 0.9)
 	HitInfo.deliver(body, hit)
 	if explosive:
 		_explode.call_deferred()

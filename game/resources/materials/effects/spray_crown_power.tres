@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/soft_sprite.gdshader" id="1_usbxa"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/spray_crown.png" id="2_lp6o0"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_usbxa")
+shader_parameter/sheet = Vector2i(8, 4)
+shader_parameter/facing_mode = 2
+shader_parameter/play_sheet = null
+shader_parameter/foot = 0.885
+shader_parameter/albedo_texture = ExtResource("2_lp6o0")
+shader_parameter/soft_distance = 0.4
+shader_parameter/self_light = 0.55
+shader_parameter/near_fade = null

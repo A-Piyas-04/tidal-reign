@@ -101,5 +101,11 @@
  "voice_director": "[cold] Attention, all stations",
  "voice_operative": "[shouting] Contact!",
  "voice_protagonist_female": "",
- "voice_protagonist_male": ""
+ "voice_protagonist_male": "",
+ "razorfin_idle_b": "Small alien reptile",
+ "shield_up_b": "Loud splash of water rising",
+ "shield_down_b": "Bucket of water poured",
+ "footstep_sand_b": "Person walking on dry sand",
+ "drone_hum_loop_b": "Quadcopter drone hovering",
+ "thunder": "Heavy thunder over open sea"
 }

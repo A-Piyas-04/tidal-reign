@@ -15,30 +15,57 @@ extends Node3D
 
 var visual: CharacterVisual
 
+## How far the body follows the slope of a wave while surfing.
+@export_range(0.0, 1.0) var wave_tilt: float = 0.75
+
 var _tilt: float = 0.0
+var _up: Vector3 = Vector3.UP
+var _rest_height: float = 0.0
 
 
 func _ready() -> void:
+	_rest_height = position.y
 	player.character_changed.connect(_show_character)
 	player.teleported.connect(reset_physics_interpolation)
+	Game.costume_changed.connect(_change_costume)
 	_show_character(player.character)
 
 
 func _show_character(profile: CharacterProfile) -> void:
-	for child in get_children():
-		child.queue_free()
+	if visual:
+		visual.queue_free()
 	visual = null
-	if profile and profile.visual_scene:
-		visual = profile.visual_scene.instantiate() as CharacterVisual
+	var look := Game.look(profile)
+	if look:
+		visual = look.instantiate() as CharacterVisual
 		add_child(visual)
+
+
+func _change_costume(hero: StringName) -> void:
+	if player.character and player.character.id == hero:
+		_show_character(player.character)
 
 
 func _physics_process(delta: float) -> void:
 	_tilt = lerp_angle(_tilt, _target_tilt(), 1.0 - exp(-tilt_response * delta))
 	# Tilt is measured from upright: 90 degrees is flat, head first.
-	basis = Basis(Vector3.UP, player.facing_yaw) * Basis(Vector3.RIGHT, -_tilt)
+	_up = _up.lerp(_ground_up(), 1.0 - exp(-8.0 * delta)).normalized()
+	var lean := Basis(Quaternion(Vector3.UP, _up)) if _up.y < 0.9999 else Basis.IDENTITY
+	basis = lean * Basis(Vector3.UP, player.facing_yaw) * Basis(Vector3.RIGHT, -_tilt)
+	# Stepping onto an edge moves the body at once; the figure follows smoothly.
+	player.step_lift = lerpf(player.step_lift, 0.0, 1.0 - exp(-14.0 * delta))
+	position.y = _rest_height - player.step_lift
 	if visual:
+		visual.stance = &"dive" if player.is_diving else player.stance
 		visual.set_motion(player.get_state_id(), player.velocity, player.is_sprinting, delta)
+
+
+## Which way is up for the feet: the wave under a surfer, otherwise straight up.
+func _ground_up() -> Vector3:
+	if player.get_state_id() != MovementState.Id.SURF:
+		return Vector3.UP
+	var region := WaterRegion.find_at(player.global_position)
+	return Vector3.UP.lerp(region.get_surface_normal(player.global_position, 1.4), wave_tilt).normalized() if region else Vector3.UP
 
 
 func _target_tilt() -> float:
@@ -47,7 +74,12 @@ func _target_tilt() -> float:
 	if player.facing_override != Vector3.ZERO and player.get_state_id() == MovementState.Id.UNDERWATER:
 		# Fighting underwater: stay upright enough to face the target.
 		return deg_to_rad(aiming_tilt)
+	if player.stance == &"vortex":
+		return deg_to_rad(8.0)
 	match player.get_state_id():
+		MovementState.Id.AIR:
+			if player.is_diving:
+				return PI / 2.0 - atan2(velocity.y, planar_speed)
 		MovementState.Id.GROUND:
 			return deg_to_rad(ground_lean) * planar_speed / player.tuning.ground_sprint_speed
 		MovementState.Id.SURFACE:
@@ -55,6 +87,8 @@ func _target_tilt() -> float:
 		MovementState.Id.UNDERWATER, MovementState.Id.DASH, MovementState.Id.DISABLED:
 			if player.water_depth < player.tuning.float_depth:
 				return 0.0
+			if player.get_state_id() == MovementState.Id.DASH and player.dash_way() != DashState.FORWARD:
+				return deg_to_rad(aiming_tilt)
 			var elevation := atan2(velocity.y, planar_speed)
 			return (PI / 2.0 - elevation) * smoothstep(0.5, 2.5, velocity.length())
 	return 0.0

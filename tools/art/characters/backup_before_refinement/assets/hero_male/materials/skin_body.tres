@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/skin.gdshader" id="1_1jwao"]
+[ext_resource type="Texture2D" path="res://assets/characters/hero_male/textures/hero_male_body_albedo.png" id="2_rb6x4"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/skin_grain_normal.png" id="3_y1e41"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_1jwao")
+shader_parameter/albedo_map = ExtResource("2_rb6x4")
+shader_parameter/grain_normal = ExtResource("3_y1e41")
+shader_parameter/grain_tiling = 17.0
+shader_parameter/grain_strength = null
+shader_parameter/tint = null
+shader_parameter/normal_strength = null
+shader_parameter/roughness_scale = 0.66
+shader_parameter/scatter = null

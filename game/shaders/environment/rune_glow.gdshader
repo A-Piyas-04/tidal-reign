@@ -4,7 +4,7 @@ shader_type spatial;
 uniform vec3 color : source_color = vec3(0.12, 0.85, 1.0);
 uniform float energy = 2.4;
 uniform float flow_speed = 0.8;
-instance uniform float power = 1.0;
+instance uniform float power : instance_index(1) = 1.0;
 varying vec3 world_position;
 
 void vertex() {

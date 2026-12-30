@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1")
-wave_height = 0.55
-wave_length = 30.0
+wave_height = 0.72
+wave_length = 28.0
 wave_speed = 5.5
-crest_sharpness = 1.5
+crest_sharpness = 1.7
 ripple_strength = 0.2
-crest_foam = 0.25
+crest_foam = 0.32
 shore_foam_width = 1.0

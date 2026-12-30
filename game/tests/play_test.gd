@@ -57,7 +57,7 @@ func _ready() -> void:
 	hud = level.get_node("GameUi/Hud")
 	player.state_changed.connect(func(_from: MovementState.Id, to: MovementState.Id) -> void: transitions.append(to))
 	player.jumped.connect(func() -> void: events.append("jumped"))
-	player.launched.connect(func() -> void: events.append("launched"))
+	player.launched.connect(func(_crest: bool) -> void: events.append("launched"))
 	player.landed.connect(func(_speed: float) -> void: events.append("landed"))
 	player.water_entered.connect(func(_speed: float) -> void: events.append("water_entered"))
 	player.water_exited.connect(func(_speed: float) -> void: events.append("water_exited"))
@@ -115,6 +115,11 @@ func _physics_process(_delta: float) -> void:
 	query.collision_mask = 1
 	if not player.get_world_3d().direct_space_state.intersect_point(query, 1).is_empty():
 		_camera_in_solid += 1
+		if _camera_in_solid == 1:
+			var head: Vector3 = rig._head
+			var sight := player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(head, query.position, 1))
+			print("  note  camera in solid at %.2v, focus %.2v, head %.2v, reach %.2f, %s in sight of the head, %s" % [
+				query.position, rig._focus, head, rig._reach, "not" if sight else "still", player.get_state_name() if player.has_method(&"get_state_name") else ""])
 
 
 func _place(point: Vector3, pitch_degrees: float, settle: int = 20) -> void:

@@ -1,13 +1,13 @@
 {
  "footstep_sand": {
-  "footstep_sand_1.wav": -16.0,
-  "footstep_sand_2.wav": -16.3,
-  "footstep_sand_3.wav": -16.0,
-  "footstep_sand_4.wav": -17.1,
-  "footstep_sand_5.wav": -16.4,
-  "footstep_sand_6.wav": -16.7,
-  "footstep_sand_7.wav": -16.0,
-  "footstep_sand_8.wav": -16.0
+  "footstep_sand_1.wav": -17.1,
+  "footstep_sand_2.wav": -18.2,
+  "footstep_sand_3.wav": -18.4,
+  "footstep_sand_4.wav": -17.9,
+  "footstep_sand_5.wav": -17.4,
+  "footstep_sand_6.wav": -17.5,
+  "footstep_sand_7.wav": -17.9,
+  "footstep_sand_8.wav": -16.9
  },
  "footstep_rock": {
   "footstep_rock_1.wav": -22.3,
@@ -55,10 +55,10 @@
   "jump_4.wav": -22.2
  },
  "land_soft": {
-  "land_soft_1.wav": -20.6,
-  "land_soft_2.wav": -21.2,
-  "land_soft_3.wav": -22.1,
-  "land_soft_4.wav": -22.1
+  "land_soft_1.wav": -21.4,
+  "land_soft_2.wav": -21.6,
+  "land_soft_3.wav": -22.9,
+  "land_soft_4.wav": -22.9
  },
  "land_hard": {
   "land_hard_1.wav": -20.5,
@@ -163,10 +163,10 @@
   "hydro_shot_fire_3.wav": -19.9
  },
  "hydro_shot_impact": {
-  "hydro_shot_impact_1.wav": -24.1,
-  "hydro_shot_impact_2.wav": -22.6,
-  "hydro_shot_impact_3.wav": -22.6,
-  "hydro_shot_impact_4.wav": -23.8
+  "hydro_shot_impact_1.wav": -22.8,
+  "hydro_shot_impact_2.wav": -21.3,
+  "hydro_shot_impact_3.wav": -21.3,
+  "hydro_shot_impact_4.wav": -22.3
  },
  "hydro_shot_impact_armor": {
   "hydro_shot_impact_armor_1.wav": -17.7,
@@ -195,7 +195,8 @@
  },
  "shield_up": {
   "shield_up_1.ogg": -16.0,
-  "shield_up_2.ogg": -16.0
+  "shield_up_2.ogg": -16.0,
+  "shield_up_3.ogg": -16.0
  },
  "shield_loop": {
   "shield_loop_1.ogg": -20.0
@@ -211,8 +212,9 @@
   "shield_break_3.ogg": -16.0
  },
  "shield_down": {
-  "shield_down_1.wav": -20.3,
-  "shield_down_2.wav": -18.8
+  "shield_down_1.ogg": -16.0,
+  "shield_down_2.ogg": -16.0,
+  "shield_down_3.ogg": -16.0
  },
  "vortex_cast": {
   "vortex_cast_1.ogg": -16.0,
@@ -249,9 +251,9 @@
  },
  "razorfin_idle": {
   "razorfin_idle_1.ogg": -16.0,
-  "razorfin_idle_2.ogg": -16.0,
+  "razorfin_idle_2.ogg": -16.7,
   "razorfin_idle_3.ogg": -16.0,
-  "razorfin_idle_4.ogg": -16.0
+  "razorfin_idle_4.ogg": -16.5
  },
  "razorfin_charge": {
   "razorfin_charge_1.ogg": -16.0,
@@ -500,5 +502,11 @@
  },
  "ui_low_health": {
   "ui_low_health_1.ogg": -16.0
+ },
+ "thunder": {
+  "thunder_1.ogg": -16.0,
+  "thunder_2.ogg": -16.0,
+  "thunder_3.ogg": -16.0,
+  "thunder_4.ogg": -16.0
  }
 }

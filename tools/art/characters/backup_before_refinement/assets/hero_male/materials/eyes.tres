@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/eye.gdshader" id="1_lded4"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/eye_albedo.png" id="2_aq6di"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lded4")
+shader_parameter/albedo_map = ExtResource("2_aq6di")
+shader_parameter/iris_light = null

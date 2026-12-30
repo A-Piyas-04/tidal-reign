@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/pressure_ring.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/color = Color(0.4, 0.75, 0.95, 1)
+shader_parameter/noise_texture = ExtResource("2")

@@ -372,9 +372,39 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mw5fd"]
+[sub_resource type="Gradient" id="Gradient_mw5fd"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.016, 0.055, 0.105, 0, 0.016, 0.055, 0.105, 0.6, 0.016, 0.055, 0.105, 0.6, 0.016, 0.055, 0.105, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkrm2"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mkrm2"]
+gradient = SubResource("Gradient_mw5fd")
+width = 512
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hvi5t"]
+content_margin_left = 40.0
+content_margin_top = 8.0
+content_margin_right = 40.0
+content_margin_bottom = 0.0
+texture = SubResource("GradientTexture1D_mkrm2")
+
+[sub_resource type="Gradient" id="Gradient_8h5op"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.016, 0.055, 0.105, 0, 0.016, 0.055, 0.105, 0.6, 0.016, 0.055, 0.105, 0.6, 0.016, 0.055, 0.105, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vets7"]
+gradient = SubResource("Gradient_8h5op")
+width = 512
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_73lq4"]
+content_margin_left = 40.0
+content_margin_top = 0.0
+content_margin_right = 40.0
+content_margin_bottom = 10.0
+texture = SubResource("GradientTexture1D_vets7")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ftr7c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjkfm"]
 content_margin_left = 24.0
 content_margin_top = 9.0
 content_margin_right = 24.0
@@ -387,7 +417,7 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvi5t"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ko5j6"]
 content_margin_left = 24.0
 content_margin_top = 9.0
 content_margin_right = 24.0
@@ -400,7 +430,7 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8h5op"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jof8y"]
 content_margin_left = 24.0
 content_margin_top = 9.0
 content_margin_right = 24.0
@@ -413,7 +443,7 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vets7"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlrnd"]
 content_margin_left = 24.0
 content_margin_top = 9.0
 content_margin_right = 24.0
@@ -486,6 +516,7 @@ SpeakerLabel/constants/shadow_offset_y = 2
 SpeakerLabel/constants/shadow_outline_size = 6
 SpeakerLabel/font_sizes/font_size = 22
 SpeakerLabel/fonts/font = ExtResource("1_fenpc")
+SpeakerLabel/styles/normal = SubResource("StyleBoxTexture_hvi5t")
 StrongLabel/base_type = &"Label"
 StrongLabel/colors/font_color = Color(0.9, 0.95, 0.98, 1)
 StrongLabel/colors/font_shadow_color = Color(0, 0.02, 0.05, 0.75)
@@ -510,13 +541,14 @@ SubtitleLabel/constants/shadow_offset_y = 2
 SubtitleLabel/constants/shadow_outline_size = 6
 SubtitleLabel/font_sizes/font_size = 28
 SubtitleLabel/fonts/font = ExtResource("3_lvrds")
+SubtitleLabel/styles/normal = SubResource("StyleBoxTexture_73lq4")
 TabContainer/constants/side_margin = 0
 TabContainer/fonts/font = ExtResource("1_fenpc")
-TabContainer/styles/panel = SubResource("StyleBoxEmpty_mw5fd")
-TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_mkrm2")
-TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_hvi5t")
-TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_8h5op")
-TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_vets7")
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_ftr7c")
+TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_cjkfm")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_ko5j6")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_jof8y")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_vlrnd")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(0.9, 0.95, 0.98, 1)
 TitleLabel/colors/font_shadow_color = Color(0, 0.02, 0.05, 0.75)

@@ -99,11 +99,11 @@ anim_offset_max = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_dughw"]
 
-[node name="BubblesBurst" type="Node3D" unique_id=329588475]
+[node name="BubblesBurst" type="Node3D" unique_id=176216813]
 script = ExtResource("1_8bt1o")
 duration = 2.4
 
-[node name="Bubbles" type="GPUParticles3D" parent="." unique_id=1571701000]
+[node name="Bubbles" type="GPUParticles3D" parent="." unique_id=752162411]
 material_override = ExtResource("2_oyhfk")
 cast_shadow = 0
 emitting = false
@@ -117,7 +117,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_gsxwd")
 draw_pass_1 = SubResource("QuadMesh_pmiqd")
 
-[node name="Fizz" type="GPUParticles3D" parent="." unique_id=1301862374]
+[node name="Fizz" type="GPUParticles3D" parent="." unique_id=1102119055]
 material_override = ExtResource("2_oyhfk")
 cast_shadow = 0
 emitting = false
@@ -131,7 +131,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_5ljyx")
 draw_pass_1 = SubResource("QuadMesh_13ah8")
 
-[node name="Mist" type="GPUParticles3D" parent="." unique_id=1835190920]
+[node name="Mist" type="GPUParticles3D" parent="." unique_id=1381079306]
 material_override = ExtResource("3_p0wab")
 cast_shadow = 0
 emitting = false

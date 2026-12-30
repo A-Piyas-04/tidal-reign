@@ -1,19 +1,24 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_3eumc"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_04/shrub_04_diff.jpg" id="2_jo44f"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_04/shrub_04_arm.jpg" id="3_vvfen"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_04/shrub_04_nor.jpg" id="4_hvdh4"]
+[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_303bi"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_04/shrub_04_leaf.png" id="2_3eumc"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_04/shrub_04_nor.jpg" id="3_jo44f"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_3eumc")
-shader_parameter/albedo_texture = ExtResource("2_jo44f")
-shader_parameter/normal_texture = ExtResource("4_hvdh4")
-shader_parameter/arm_texture = ExtResource("3_vvfen")
-shader_parameter/tint = null
+shader = ExtResource("1_303bi")
+shader_parameter/albedo_texture = ExtResource("2_3eumc")
+shader_parameter/normal_texture = ExtResource("3_jo44f")
+shader_parameter/tint = Color(1, 1.25, 0.8, 1)
 shader_parameter/alpha_cut = null
-shader_parameter/wind_strength = null
+shader_parameter/crown_height = 0.0
+shader_parameter/crown_radius = 0.35
+shader_parameter/rounded = 0.7
+shader_parameter/translucency = null
+shader_parameter/dryness = 0.15
+shader_parameter/dry_color = null
+shader_parameter/depth_shade = null
+shader_parameter/wind_strength = 0.03
 shader_parameter/wind_speed = null
 shader_parameter/wind_direction = null
-shader_parameter/stiffness_height = null
+shader_parameter/stiffness_height = 0.35

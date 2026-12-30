@@ -5,6 +5,8 @@ extends Node3D
 ## owns one and updates it after the camera has moved.
 
 const _BLEND_SPEED := 1.6
+## The haze hides shadows beyond this, so the shadow map is spent on nearer, sharper ones.
+const _SHADOW_REACH := 55.0
 
 var environment: Environment = Environment.new()
 
@@ -14,6 +16,8 @@ var _tint: ShaderMaterial
 var _shafts: ShaderMaterial
 var _motes: ShaderMaterial
 var _dressed: Camera3D
+var _sun: DirectionalLight3D
+var _sun_reach: float = 0.0
 var _current: UnderwaterLook = UnderwaterLook.new()
 
 
@@ -66,6 +70,7 @@ func update_view(region: WaterRegion, camera: Camera3D, time: float, delta: floa
 	if _dressed != camera:
 		_undress()
 		_dressed = camera
+		_shorten_shadows(region.get_sun())
 	var world := get_world_3d().environment
 	if world:
 		environment.tonemap_mode = world.tonemap_mode
@@ -77,6 +82,16 @@ func _undress() -> void:
 	if is_instance_valid(_dressed) and _dressed.environment == environment:
 		_dressed.environment = null
 	_dressed = null
+	if is_instance_valid(_sun):
+		_sun.directional_shadow_max_distance = _sun_reach
+	_sun = null
+
+
+func _shorten_shadows(sun: DirectionalLight3D) -> void:
+	if sun and sun.directional_shadow_max_distance > _SHADOW_REACH:
+		_sun = sun
+		_sun_reach = sun.directional_shadow_max_distance
+		sun.directional_shadow_max_distance = _SHADOW_REACH
 
 
 func _blend(goal: UnderwaterLook, weight: float) -> void:
@@ -105,6 +120,7 @@ func _push(region: WaterRegion, time: float) -> void:
 	environment.glow_intensity = _current.glow
 	environment.glow_bloom = 0.0
 	environment.glow_hdr_threshold = 1.0
+	region.set_deep_color(_current.above_color)
 	var height := region.get_surface_height(global_position)
 	for material: ShaderMaterial in [_tint, _shafts]:
 		material.set_shader_parameter(&"wave_time", time)

@@ -13,6 +13,7 @@ signal boss_started(profile_id: StringName, health: HealthComponent)
 signal boss_ended
 signal level_loading(progress: float)
 signal level_ready(level_id: StringName)
+signal costume_changed(hero: StringName)
 
 const LEVELS: Dictionary[StringName, String] = {
 	&"island": "res://scenes/levels/island/island.tscn",
@@ -20,7 +21,6 @@ const LEVELS: Dictionary[StringName, String] = {
 	&"ship": "res://scenes/levels/ship/ship.tscn",
 	&"abyss": "res://scenes/levels/abyss/abyss.tscn",
 	&"ending": "res://scenes/menus/ending.tscn",
-	&"movement_test": "res://scenes/levels/movement_test.tscn",
 }
 const MAIN_MENU := "res://scenes/menus/main_menu.tscn"
 const LOADING_SCREEN := "res://scenes/menus/loading_screen.tscn"
@@ -39,6 +39,8 @@ var _loaded_level: PackedScene
 var _loaded_id: StringName = &""
 var _abilities: Array[StringName] = []
 var _collectibles: Array[StringName] = []
+## The outfit each hero wears. Heroes without an entry wear their first one.
+var _costumes: Dictionary[StringName, StringName] = {}
 
 
 func _ready() -> void:
@@ -54,6 +56,35 @@ func profile(id: StringName) -> CharacterProfile:
 func display_name(id: StringName) -> String:
 	var found := profile(protagonist_id if id == &"protagonist" else id)
 	return found.display_name if found else ""
+
+
+## The outfit a hero wears, or null for a hero with only one look.
+func costume(hero: StringName) -> CharacterCostume:
+	var found := profile(hero)
+	return found.costume(_costumes.get(hero, &"")) if found else null
+
+
+## The body of a hero in the outfit they wear.
+func look(found: CharacterProfile) -> PackedScene:
+	return found.look(_costumes.get(found.id, &"")) if found else null
+
+
+## Puts on another outfit. In a running game it is remembered at once.
+func wear(hero: StringName, outfit: StringName) -> void:
+	_costumes[hero] = outfit
+	costume_changed.emit(hero)
+	if player and hero == protagonist_id and checkpoint_id != &"":
+		var progress := SaveSystem.load_progress()
+		if progress.get("protagonist", "") == String(hero):
+			progress["costume"] = outfit
+			SaveSystem.store(progress)
+
+
+## Puts on the outfit after the one worn now.
+func wear_next(hero: StringName) -> void:
+	var outfits := profile(hero).costumes
+	if outfits.size() > 1:
+		wear(hero, outfits[(outfits.find(costume(hero)) + 1) % outfits.size()].id)
 
 
 func is_unlocked(id: StringName) -> bool:
@@ -98,6 +129,8 @@ func continue_game() -> bool:
 	if progress.is_empty() or not LEVELS.has(StringName(progress["level"])):
 		return false
 	protagonist_id = StringName(progress["protagonist"])
+	# Saves from before there were outfits have no entry: the first one is worn.
+	_costumes[protagonist_id] = StringName(str(progress.get("costume", "")))
 	_abilities.assign((progress["abilities"] as Array).map(func(id: Variant) -> StringName: return StringName(str(id))))
 	_collectibles.assign((progress["collectibles"] as Array).map(func(id: Variant) -> StringName: return StringName(str(id))))
 	go_to_level(StringName(progress["level"]), StringName(progress["checkpoint"]))
@@ -108,6 +141,7 @@ func reach_checkpoint(id: StringName) -> void:
 	checkpoint_id = id
 	SaveSystem.store({
 		"protagonist": protagonist_id,
+		"costume": costume(protagonist_id).id if costume(protagonist_id) else &"",
 		"level": level_id,
 		"checkpoint": checkpoint_id,
 		"abilities": _abilities,

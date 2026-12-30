@@ -23,7 +23,7 @@ targets = Array[NodePath]([NodePath("PumpHall/Sentinels")])
 checkpoint = &"pump_hall"
 start_lines = Array[StringName]([&"facility_in"])
 ambience = &"amb_facility"
-hint = "Sentinel armour shrugs off shots. Tidal Blade cuts it"
+hint = "Sentinel armour softens your shots. Close in and cut it with {attack}"
 
 [sub_resource type="Resource" id="core"]
 script = ExtResource("step")
@@ -41,7 +41,7 @@ kind = 2
 objective = "Turn the hall against them"
 targets = Array[NodePath]([NodePath("PumpHall/Swarm")])
 unlocks = Array[StringName]([&"vortex"])
-hint = "Cast Vortex with {ability_vortex} to drag them together"
+hint = "Stand among them and raise a Vortex around you with {ability_vortex}. Press it again to burst it"
 hint_seconds = 9.0
 end_calls = Array[String](["PumpHall/LabDoor:open"])
 
@@ -124,7 +124,7 @@ kind = 1
 objective = "Open the last containment valve"
 targets = Array[NodePath]([NodePath("Containment/Valve3")])
 end_lines = Array[StringName]([&"valve_3", &"flood"])
-end_calls = Array[String](["Containment/Flood:begin", "Containment/EscapeGate:open"])
+end_calls = Array[String](["Containment/EntryGate:close", "Containment/Flood:begin", "Containment/EscapeGate:open"])
 
 [sub_resource type="Resource" id="escape"]
 script = ExtResource("step")

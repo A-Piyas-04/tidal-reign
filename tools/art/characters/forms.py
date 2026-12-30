@@ -19,7 +19,7 @@ def resample(q, n=None, step=None):
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
     n = n or max(4, int(round(L[-1] / step)) + 1)
     s = np.linspace(0, L[-1], n)
-    return np.stack([np.interp(s, L, q[:, k]) for k in range(3)], 1)
+    return np.stack([np.interp(s, L, q[:, k]) for k in range(q.shape[1])], 1)
 
 
 def on_surface(surf, pts, step=0.008, passes=3, lift=0.0, ref_n=None):
@@ -49,16 +49,33 @@ def widths(n, profile):
 BEVEL = np.array([(-1.0, -0.9), (-0.95, 0.5), (-0.62, 0.88), (0.1, 1.06), (0.7, 0.85), (0.95, 0.5), (1.0, -0.9)])
 FLAT = np.array([(-1.0, -0.8), (-0.9, 0.7), (0.0, 1.0), (0.9, 0.7), (1.0, -0.8)])
 WIDE = np.array([(-1.0, -0.6), (-0.92, 0.6), (-0.7, 0.85), (-0.4, 0.97), (0.0, 1.0), (0.4, 0.97), (0.7, 0.85), (0.92, 0.6), (1.0, -0.6)])
+# broad armour wave: two polished lips with a shallow hollow between them
+WAVE = np.array([(-1.0, -0.9), (-0.965, 0.45), (-0.87, 1.0), (-0.62, 0.84), (-0.1, 0.66), (0.45, 0.76), (0.85, 1.0), (0.965, 0.45), (1.0, -0.9)])
 PIPE = np.array([(-1.0, -0.6), (-0.6, 0.8), (0.6, 0.8), (1.0, -0.6)])
 
 
+def thin_rows(rows, tol):
+    """Indices of the cross-sections worth keeping: dropping the others moves no point by more than tol."""
+    rows = np.asarray(rows); m = len(rows); keep = {0, m - 1}; todo = [(0, m - 1)]
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(rows, axis=0), axis=2).mean(1))]
+    while todo:
+        a, b = todo.pop()
+        if b - a < 2:
+            continue
+        t = ((L[a + 1:b] - L[a]) / max(L[b] - L[a], 1e-9))[:, None, None]
+        e = np.linalg.norm(rows[a + 1:b] - rows[a] * (1 - t) - rows[b] * t, axis=2).max(1); k = int(e.argmax())
+        if e[k] > tol:
+            keep.add(a + 1 + k); todo += [(a, a + 1 + k), (a + 1 + k, b)]
+    return np.array(sorted(keep))
+
+
 def ribbon(surf, pts, width, height, material, section=BEVEL, step=0.0135, shift=0.0, closed=False, curve=None,
-           base=0.0, ridge=0.0):
+           base=0.0, ridge=0.0, cap=False, even=0):
     """A raised band following a curve on a surface.
 
     width: full width profile in metres; height: raise at full width (thin
     parts are lower); shift: moves the crest sideways (-1 to 1); ridge adds a
-    crisp crest.
+    crisp crest; even: passes that calm small dents of the surface below.
     """
     c, n = curve if curve is not None else on_surface(surf, pts, step)
     m = len(c)
@@ -75,8 +92,21 @@ def ribbon(surf, pts, width, height, material, section=BEVEL, step=0.0135, shift
         sn = unit(surf.normal_at(tri, ba) + n)
         crest = hh + ridge * np.exp(-((s - shift) / 0.18) ** 2) if hh > 0 else hh * 1.2
         rows.append(q + sn * (base + h * crest)[:, None])
-    v = np.stack(rows, 1).reshape(-1, 3)
-    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]
+    grid = np.stack(rows, 1)
+    for _ in range(even if m > 6 and not closed else 0):
+        d = grid - c[:, None]; d[1:-1] = .25 * d[:-2] + .5 * d[1:-1] + .25 * d[2:]; grid = c[:, None] + d
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]; at = np.linspace(0, 1, m)
+    ids = thin_rows(np.concatenate([grid, grid[:1]]) if closed else grid, 0.0003 if material != "leather" else 0.0005)
+    ids = ids[ids < m]; grid, L, at, w, n, m = grid[ids], L[ids], at[ids], w[ids], n[ids], len(ids)
+    if cap and not closed:  # blunt ends dive into the surface instead of showing a hollow
+        for end in (0, -1):
+            if w[end] < 0.003:
+                continue
+            drop = np.maximum(((grid[end] - c[0 if end == 0 else -1]) * n[end]).sum(1), 0) + 0.002
+            row = grid[end] - n[end] * drop[:, None] + (t[0] if end == 0 else t[-1]) * (-0.0012 if end == 0 else 0.0012)
+            join = (lambda a, r: np.concatenate([r[None], a])) if end == 0 else (lambda a, r: np.concatenate([a, r[None]]))
+            grid, L, at, w, n, m = join(grid, row), join(L, L[end]), join(at, at[end]), join(w, w[end]), join(n, n[end]), m + 1
+    v = grid.reshape(-1, 3)
     uv = np.stack([np.repeat(L, k), np.tile(section[:, 0] * 0.5, m) * np.repeat(np.maximum(w, 0.004), k)], 1)
     f = []
     for i in range(m if closed else m - 1):
@@ -86,7 +116,7 @@ def ribbon(surf, pts, width, height, material, section=BEVEL, step=0.0135, shift
     f = np.array(f)
     ok = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) > 1e-12
     f = f[ok][:, ::-1] if _faces_in(v, f[ok], np.repeat(n, k, 0)) else f[ok]
-    u01 = np.repeat(np.linspace(0, 1, m), k)
+    u01 = np.repeat(at, k)
     return part(v, f, uv, material, surf, uv2=np.stack([u01, np.tile((section[:, 0] + 1) / 2, m)], 1))
 
 
@@ -118,6 +148,8 @@ def merge(parts):
         for k, size, fill in (("uv2", 2, 0.0), ("color", 4, 1.0)):
             if any(p.get(k) is not None for p in ps):
                 d[k] = np.concatenate([p[k] if p.get(k) is not None else np.full((len(p["v"]), size), fill) for p in ps])
+        if ps[0].get("morph") is not None:
+            d["morph"] = np.concatenate([p["morph"] for p in ps])
         res.append(d)
     return res
 

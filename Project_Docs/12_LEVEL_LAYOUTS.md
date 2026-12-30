@@ -27,13 +27,16 @@ aims and the story. Exact node paths: `python tools/missions/build_missions.py -
 - Two or three collectibles per level (`island_1`...), each rewarding a detour. At least one health pickup before
   every fight and after every long one.
 - Checkpoints stand on safe ground (or in calm water), face the next goal, and are never within sight of an enemy.
-- Scenes are generated or assembled by scripts in `tools/art/levels/<level>/`, so they can be rebuilt.
+- Scenes are generated. Change the script `game/editor/levels/build_<level>.gd`, not the scene, then run
+  `python tools/gd.py window res://editor/levels/build.tscn -- --level=<level>`. It needs a window: without one,
+  scattered plants cannot be saved. The builder reports every node the mission plan needs but the level lacks.
+- Bodies that people should see or reach past, such as bars, carry the metadata `see_through`.
 
 ## Island (`scenes/levels/island/island.tscn`): sunrise after a storm, chapters 1 to 4
 Lighting `sunrise_clearing`, sea `swell` near the stacks. North is -Z. Footprint about 420 x 420 m.
 - **Beach** (south-west, x -60..0, z 80..130): crescent of wet sand, driftwood, torn cargo, lifeboat on its side
   35 m from the wake point. Water laps in from the west.
-- **Shore path**: rises from the lifeboat through boulders and three gaps (2.5, 3.5, 5 m) over tide pools to the
+- **Shore path**: rises from the lifeboat through boulders and three gaps (3, 4, 5 m) over tide pools to the
   **headland** at y 14 (x 20, z 60), with a wrecked radio mast and the radio. From here all three beacons, the
   outpost and the horizon are in view.
 - **Shore ramp** down the north side to the sea (z 30): long, straight, wide, asking to be sprinted down.
@@ -52,23 +55,28 @@ Lighting `sunrise_clearing`, sea `swell` near the stacks. North is -Z. Footprint
 ## Facility (`scenes/levels/facility/facility.tscn`): chapter 5
 Lighting `interior_facility`. Fully enclosed. Clean industrial modules, water-stained, orange hazard and cyan screens.
 - **Intake** (flooded, 60 m, 6 m wide, one side room with a collectible), surfacing in the
-- **Pump hall**: 36 x 30 x 16 m, two storeys, ring walkway at 5 m reached by stairs and from the central pool (up-dash),
-  giant pump core in the middle standing in a 12 m pool.
+- **Pump hall**: 44 x 36 x 16 m, two storeys, walkway and bridges at 3 m reached by ramps and from the central pool
+  (up-dash), giant pump core in the middle standing in a 20 m pool.
 - **Laboratory ring**: curved corridor around a glass tank wall looking into dark water, with a huge shape passing
-  behind it; two recorders; breaker alcoves behind bars, visible but unreachable, 9 m away; canisters.
+  behind it; two recorders; two breaker alcoves behind bars, each in reach of Water Grasp only from in front of its own bars; canisters.
 - **Containment**: round chamber 30 m across, floor at y 0, three valves at 120 degrees, one on an upper ledge, machinery
   for cover, canisters. `RisingWater` floods it from -2 to 11 m in 22 s; the escape gate is high on the wall.
 - **Outflow**: 50 m flooded tube with a helping current, light at the end.
 
 ## Ship (`scenes/levels/ship/ship.tscn`): storm at night, chapter 6
 Lighting `storm_night`, sea `storm`, rain and lightning.
-- **Chase**: start on a rock reef; 7 gates over 260 m of big swell between drifting containers. The ship, lit and
-  smoking, waits ahead. Its stern has a boat ramp down to 0.6 m above the water.
-- **The Resolute**: hull 92 m long, 16 m wide, main deck 6 m up. Aft deck (boats, winches, crane), container
-  stacks on the mid deck with two routes, bridge front and mast. `RockingPlatform` named `Ship/Hull` carries all colliding
-  parts; roll 3 degrees. Encounter markers stand on the deck; enemies are carried by it.
-- **Transmitter** on the mast platform: 60 health, armoured casing, red glow, visible from the whole ship.
-- **Sinking**: once `sink` runs, fires, sparks and alarms; the player dives; a cyan light leads down to `Zones/Deep`, 30 m down.
+- **Chase**: start on a rock reef at z 352; 7 gates over 260 m of big swell between drifting containers. The ship waits
+  ahead, marked by smoke and by the red signal that rises from its transmitter. Its stern has a boat ramp that reaches
+  below the waves, which is also the way back for anyone who falls overboard.
+- **The Resolute**: hull 92 m long, 16 m wide, main deck 6 m up, bow to the north. Aft deck z 13 to 46 (boats, winches,
+  crane), container stacks on the mid deck z -9 to 13 with two routes, then the mast and the bridge. Container walls with
+  sliding bars (`MidGate`, `BridgeGate`) part them. `RockingPlatform` named `Ship/Hull` carries all colliding
+  parts and the navigation region; roll 2.2 degrees, plus 3 degrees of list after each deck fight. Encounter markers
+  stand 0.9 m above the deck; enemies are carried by it.
+- **Transmitter** on the mast platform: 60 health, armoured casing, red glow, visible from the whole ship. Two drones
+  (`Ship/MastGuard`) guard it and fall when it breaks. It can be shot from the deck, but not from straight below.
+- **Sinking**: once `sink` runs, fires, sparks and alarms; the player dives; a cyan light leads down to `Zones/Deep`, 34 m down
+  and 38 m to the east, clear of the wreck.
 
 ## Abyss (`scenes/levels/abyss/abyss.tscn`): chapter 7
 Lighting `abyss`. Darkness with bioluminescence; the arena has clear blue key light, so silhouettes always read.

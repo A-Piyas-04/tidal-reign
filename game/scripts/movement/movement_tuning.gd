@@ -14,6 +14,8 @@ extends Resource
 ## Speed multiplier when wading as deep as possible.
 @export_range(0.1, 1.0) var wade_speed_factor: float = 0.5
 @export var floor_snap: float = 0.35
+## Edges up to this high are walked over as if they were not there.
+@export var step_height: float = 0.36
 
 @export_group("Air")
 @export var gravity: float = 22.0
@@ -25,6 +27,10 @@ extends Resource
 @export var air_turn_speed: float = 6.0
 ## Seconds after walking off an edge in which a jump still works.
 @export var coyote_time: float = 0.1
+## Holding dive over water pulls the player down this much harder.
+@export var dive_gravity_multiplier: float = 2.0
+## Falling faster than this over water turns into a dive by itself.
+@export var high_dive_speed: float = 12.0
 
 @export_group("Water Transitions")
 ## Wading deeper than this starts swimming.
@@ -48,12 +54,17 @@ extends Resource
 
 @export_group("Surface Swimming")
 @export var float_depth: float = 1.4
+## How deep the feet stay while a vortex carries the player.
+@export var vortex_float_depth: float = 0.45
 @export var surface_speed: float = 4.0
 @export var surface_response: float = 4.0
 @export var surface_turn_speed: float = 7.0
 @export var buoyancy_stiffness: float = 40.0
 @export var buoyancy_damping: float = 12.0
 @export var surface_jump_velocity: float = 9.8
+## Ledges up to this far above the feet are climbed by swimming against them.
+@export var climb_out_height: float = 3.0
+@export var climb_out_delay: float = 0.18
 
 @export_group("Surfing")
 @export var surf_speed: float = 15.0
@@ -65,22 +76,42 @@ extends Resource
 ## Radians per second that the path can bend.
 @export var surf_steering: float = 2.6
 @export var surf_cost: float = 9.0
-## How strongly wave slopes speed up or slow down the player.
-@export var surf_slope_pull: float = 0.7
+## Speed gained down a wave and lost up it, in m/s for a slope of 1.
+@export var surf_slope_speed: float = 24.0
 ## Running into water deeper than this starts surfing.
 @export var surf_start_depth: float = 0.4
 @export var launch_velocity: float = 12.5
+## Leap when the jump is timed on a wave crest.
+@export var crest_launch_velocity: float = 16.0
+## Climbing a wave this fast, in m/s, makes its crest worth jumping.
+@export var crest_climb: float = 1.4
+## Upward speed off a crest, as a share of the climb before it.
+@export var crest_throw: float = 1.7
+## Shortest time between two such throws.
+@export var crest_wait: float = 2.0
+## Sideways speed of a dodge while surfing.
+@export var surf_cut_speed: float = 15.0
 @export var launch_cost: float = 14.0
 
 @export_group("Dash")
-@export var ground_dash_speed: float = 13.0
-@export var ground_dash_time: float = 0.24
+@export var ground_dash_speed: float = 11.0
+@export var ground_dash_time: float = 0.42
+## Upward speed of a dodge that starts in the air, or on the water surface.
+@export var air_dash_hop: float = 2.5
+@export var surface_dash_hop: float = 7.0
+@export var air_dash_gravity: float = 0.45
 @export var underwater_dash_speed: float = 20.0
 @export var underwater_dash_time: float = 0.28
+## Underwater dodges to the side and back are this much slower.
+@export var side_dash_factor: float = 0.75
 @export var dash_cost: float = 16.0
 @export var dash_cooldown: float = 0.55
 ## Seconds at the start of a dash in which hits miss.
-@export var dash_evade_time: float = 0.2
+@export var dash_evade_time: float = 0.28
+## The dodge keeps facing an enemy this close.
+@export var dash_notice_range: float = 14.0
+## With no direction held, it goes away from an enemy this close.
+@export var dash_retreat_range: float = 7.0
 
 @export_group("Underwater Swimming")
 @export var underwater_speed: float = 5.0

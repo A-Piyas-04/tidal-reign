@@ -3,7 +3,10 @@
 (source id, kit, triangles, collision, options)
 collision: hull (one convex shape), hulls (one per loose object), mesh (simplified triangles), box, none
 options:   split = each object becomes its own piece, named with a letter
-           thin  = foliage cards: drop some and enlarge the rest
+           cards = every leaf or blade becomes a strip of so many quads; its picture has the outline
+           wide  = makes those strips broader, for a fuller plant
+           stems = pieces whose texture lies left or right of these borders are stems, not leaves
+           tree, far = how a tree is simplified nearby, and for a second model "<name>_far"
            scale, name, tint
 """
 PROPS = [
@@ -34,15 +37,19 @@ PROPS = [
     ("dead_tree_trunk_02", "coast", 6000, "hull", {}),
     ("dead_quiver_trunk", "coast", 3500, "hull", {}),
     ("lambis_shell", "coast", 1500, "none", {}),
-    ("fern_02", "coast", 0, "none", {"split": True}),
-    ("shrub_02", "coast", 3000, "none", {"split": True, "thin": True}),
-    ("shrub_03", "coast", 0, "none", {"split": True}),
-    ("shrub_04", "coast", 6000, "none", {"thin": True}),
+    ("fern_02", "coast", 0, "none", {"split": True, "cards": 4}),
+    ("shrub_02", "coast", 0, "none", {"split": True, "cards": 2, "stems": (0.22, 0.93), "wide": 1.25}),
+    ("shrub_03", "coast", 0, "none", {"split": True, "cards": 2}),
+    ("shrub_04", "coast", 0, "none", {"cards": 2, "stems": (0.16, 0.82)}),
     ("shrub_sorrel_01", "coast", 0, "none", {"split": True}),
-    ("grass_medium_01", "coast", 0, "none", {"split": True}),
-    ("grass_medium_02", "coast", 0, "none", {"split": True}),
-    ("island_tree_01", "coast", 60000, "trunk", {"tree": True}),
-    ("island_tree_02", "coast", 45000, "trunk", {"tree": True}),
+    ("grass_medium_01", "coast", 0, "none", {"split": True, "cards": 2}),
+    ("grass_medium_02", "coast", 0, "none", {"split": True, "cards": 2, "wide": 1.8}),
+    ("island_tree_01", "coast", 0, "trunk", {
+        "tree": {"leaves": 0.34, "grow": 1.6, "twigs": 750, "twig_triangles": 9000, "trunk": 5500},
+        "far": {"leaves": 0.06, "grow": 3.1, "twigs": 90, "twig_triangles": 800, "trunk": 800}}),
+    ("island_tree_02", "coast", 0, "trunk", {
+        "tree": {"leaves": 0.38, "grow": 1.52, "twigs": 560, "twig_triangles": 6700, "trunk": 4500},
+        "far": {"leaves": 0.065, "grow": 3.0, "twigs": 75, "twig_triangles": 680, "trunk": 700}}),
     # Sea and outpost props
     ("modular_wooden_pier", "props", 9000, "mesh", {"split": True}),
     ("ocean_buoy", "props", 6000, "hull", {}),

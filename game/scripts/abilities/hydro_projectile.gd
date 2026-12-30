@@ -10,15 +10,19 @@ var _velocity: Vector3 = Vector3.ZERO
 var _definition: AbilityDefinition
 var _source: Player
 var _time_left: float = 0.0
+var _power: float = 1.0
 var _shape: SphereShape3D = SphereShape3D.new()
 
 
-func launch(origin: Vector3, direction: Vector3, definition: AbilityDefinition, source: Player) -> void:
+func launch(origin: Vector3, direction: Vector3, definition: AbilityDefinition, source: Player, power: float = 1.0) -> void:
+	_power = power
+	if power > 1.0:
+		scale = Vector3.ONE * sqrt(power)
 	_definition = definition
 	_source = source
 	_velocity = direction * definition.speed
 	_time_left = definition.range / definition.speed
-	_shape.radius = definition.radius
+	_shape.radius = definition.radius * sqrt(power)
 	global_position = origin
 	_face_travel()
 	reset_physics_interpolation()
@@ -57,11 +61,12 @@ func _impact(contact: Dictionary) -> void:
 	var normal: Vector3 = contact.get("normal", -_velocity.normalized())
 	var target := instance_from_id(contact["collider_id"]) if contact.has("collider_id") else null
 	var hit := HitInfo.create(
-		_definition.damage, &"projectile", point, _velocity.normalized() * _definition.force, _source, _definition.stagger
+		_definition.damage * _power, &"projectile", point, _velocity.normalized() * _definition.force * _power, _source,
+		_definition.stagger * _power
 	)
 	hit.normal = normal
 	HitInfo.deliver(target, hit)
-	Fx.spawn(&"hydro_shot_impact", point, normal)
+	Fx.spawn(&"hydro_shot_impact", point, normal, sqrt(_power))
 	Audio.play(&"hydro_shot_impact_armor" if target and target.is_in_group(&"armored") else &"hydro_shot_impact", point)
 	queue_free()
 
@@ -69,4 +74,6 @@ func _impact(contact: Dictionary) -> void:
 func _face_travel() -> void:
 	var direction := _velocity.normalized()
 	if absf(direction.y) < 0.99:
+		var size := scale
 		look_at(global_position + direction)
+		scale = size

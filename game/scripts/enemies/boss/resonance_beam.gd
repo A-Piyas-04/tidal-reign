@@ -6,6 +6,9 @@ const LENGTH := 90.0
 
 @export var warning_line: MeshInstance3D
 @export var beam: MeshInstance3D
+## Shown where the beam leaves the mouth and where it strikes.
+@export var mouth_glow: Node3D
+@export var end_glow: Node3D
 @export var radius: float = 1.1
 @export var damage: float = 18.0
 @export var pulse_on: float = 0.85
@@ -22,7 +25,9 @@ func start_warning() -> void:
 	show()
 	is_firing = false
 	warning_line.show()
+	mouth_glow.show()
 	beam.hide()
+	end_glow.hide()
 
 
 func start_firing() -> void:
@@ -44,6 +49,7 @@ func aim(from: Vector3, direction: Vector3, delta: float) -> void:
 	var end: Vector3 = hit["position"] if hit else query.to
 	var length := maxf(from.distance_to(end), 0.1)
 	global_transform = Transform3D(Basis.looking_at(direction).scaled_local(Vector3(1.0, 1.0, length)), from.lerp(end, 0.5))
+	mouth_glow.global_position = from
 	if not is_firing:
 		return
 	_time += delta
@@ -51,6 +57,9 @@ func aim(from: Vector3, direction: Vector3, delta: float) -> void:
 	if in_pulse and not beam.visible:
 		_hit_this_pulse = false
 	beam.visible = in_pulse
+	end_glow.visible = in_pulse
+	var facing: Vector3 = hit["normal"] if hit else -direction
+	end_glow.global_transform = Transform3D(Basis.looking_at(-facing, Vector3.UP if absf(facing.y) < 0.95 else Vector3.RIGHT), end)
 	var player := Game.player
 	if not in_pulse or _hit_this_pulse or not is_instance_valid(player):
 		return

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/ship_crane.res" id="1_trr1g"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8cwit"]
+points = PackedVector3Array(-0.85, 0, 0, -0.7361786, 0, -0.425, -0.7361786, 0, 0.42500007, -0.85, 3.6, 0, -0.7361786, 3.6, -0.425, -0.425, 0, -0.7361786, -0.425, 0, 0.7360122, -0.7361786, 3.6, 0.42500007, -0.425, 3.6, -0.7361786, 0, 0, -0.85, 0, 0, 0.85, -0.425, 3.6, 0.7360122, 0, 3.6, -0.85, 0.42500007, 0, -0.7361786, 0.42500007, 0, 0.7360122, 0, 3.6, 0.85, 0.42500007, 3.6, -0.7361786, 0.7360122, 0, -0.425, 0.7360122, 0, 0.42500007, 0.42500007, 3.6, 0.7360122, 0.7360122, 3.6, -0.425, 0.85, 0, 0, 0.7360122, 3.6, 0.42500007, 0.85, 3.6, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v56aj"]
+points = PackedVector3Array(1.2, 5.7999997, 1.5997261, 1.2, 3.6, 1.5997261, 1.2, 5.7999997, -1.1999999, -1.2, 5.7999997, 1.5997261, -1.2, 3.6, 1.5997261, 1.2, 3.6, -1.1999999, -1.2, 5.7999997, -1.1999999, -1.2, 3.6, -1.1999999)
+
+[node name="ShipCrane" type="StaticBody3D" unique_id=1394268112]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=216140557]
+mesh = ExtResource("1_trr1g")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=800233231]
+shape = SubResource("ConvexPolygonShape3D_8cwit")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=665741049]
+shape = SubResource("ConvexPolygonShape3D_v56aj")

@@ -27,7 +27,7 @@ uniform vec3 grime_color : source_color = vec3(0.05, 0.05, 0.045);
 // Stains follow the world, so repeated wall modules do not match. Turn off for
 // anything that moves.
 uniform bool stains_in_world = false;
-instance uniform float variation = 0.0;
+instance uniform float variation : instance_index(0) = 0.0;
 
 group_uniforms stripes;
 uniform bool hazard_stripes = false;
@@ -64,6 +64,8 @@ void fragment() {
 	// Stains on the face's own plane: upright faces get streaks that run down.
 	vec3 side = abs(stain_normal);
 	vec2 plane = side.y > 0.7 ? stain_position.xz : (side.x > side.z ? stain_position.zy : stain_position.xy);
+	// Opposite faces must not mirror each other.
+	plane.x += 13.7 * step(0.0, stain_normal.x + stain_normal.z);
 	float upright = 1.0 - smoothstep(0.5, 0.8, side.y);
 	vec3 broad = texture(noise_texture, plane * 0.13 + 0.17).rgb;
 	vec3 fine = texture(noise_texture, plane * 0.9).rgb;
@@ -108,8 +110,8 @@ void fragment() {
 		color *= mix(1.0, 0.5, far);
 	}
 
-	ALBEDO = color * mix(0.72, 1.0, shade);
-	AO = shade * mix(1.0, arm.r, 0.6);
+	ALBEDO = color * mix(0.8, 1.0, shade);
+	AO = mix(0.4, 1.0, shade) * mix(1.0, arm.r, 0.6);
 	AO_LIGHT_AFFECT = 0.2;
 	ROUGHNESS = rough;
 	METALLIC = metal;

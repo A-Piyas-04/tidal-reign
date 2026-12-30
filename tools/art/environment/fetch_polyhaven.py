@@ -1,7 +1,8 @@
 """Downloads CC0 assets from Poly Haven into tools/downloads/polyhaven.
 
     python fetch_polyhaven.py list models|textures|hdris [filter]
-    python fetch_polyhaven.py models 1k id id ...     glTF, textures and .bin
+    python fetch_polyhaven.py models 1k id id ...     glTF, textures and .bin, and leaf cut-out (alpha) maps,
+                                                      which the glTF leaves out
     python fetch_polyhaven.py textures 2k id id ...   diffuse, normal (GL) and AO/rough/metal
     python fetch_polyhaven.py hdris 8k id id ...
 """
@@ -39,6 +40,10 @@ def jobs_for(kind, res, asset):
             if not path.startswith(folder):
                 raise ValueError(name)
             yield item["url"], path, item["size"]
+        for key, maps in files.items():
+            if key.lower().endswith("alpha") and res in maps:
+                item = maps[res]["png"]
+                yield item["url"], os.path.join(folder, "textures", os.path.basename(item["url"])), item["size"]
     elif kind == "textures":
         for key in ("Diffuse", "nor_gl", "arm", "Displacement"):
             if key in files:

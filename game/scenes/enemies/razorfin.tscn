@@ -4,8 +4,9 @@
 [ext_resource type="Resource" path="res://resources/enemies/razorfin.tres" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/razorfin_visual.tscn" id="3"]
 
-[sub_resource type="SphereShape3D" id="s"]
-radius = 0.65
+[sub_resource type="CapsuleShape3D" id="s"]
+radius = 0.42
+height = 2.3
 
 
 [node name="Razorfin" type="CharacterBody3D" node_paths=PackedStringArray("visual")]
@@ -19,6 +20,8 @@ alert_sound = &"razorfin_idle"
 
 
 [node name="Collision" type="CollisionShape3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+position = Vector3(0, 0, -0.1)
 shape = SubResource("s")
 
 [node name="Visual" parent="." instance=ExtResource("3")]

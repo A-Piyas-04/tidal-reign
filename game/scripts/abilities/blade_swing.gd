@@ -9,8 +9,8 @@ extends Resource
 @export var recovery: float = 0.22
 @export var reach: float = 2.4
 @export_range(10.0, 360.0) var arc: float = 130.0
-## Speed added towards the target as the swing begins.
-@export var lunge: float = 6.0
+## Longest step towards the target as the swing begins, in metres.
+@export var lunge: float = 1.7
 @export var force: float = 5.0
 @export var stagger: float = 0.3
 @export var hit_stop: float = 0.03

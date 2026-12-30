@@ -1,0 +1,371 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/one_shot_effect.gd" id="1_bovhp"]
+[ext_resource type="Material" path="res://resources/materials/effects/sheet_low.tres" id="2_4njtr"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effects/tube.res" id="3_ufllf"]
+[ext_resource type="Script" path="res://scripts/effects/effect_shape.gd" id="4_mjsow"]
+[ext_resource type="Material" path="res://resources/materials/effects/sheet_crown.tres" id="5_yerbi"]
+[ext_resource type="Material" path="res://resources/materials/effects/burst_small.tres" id="6_twa5u"]
+[ext_resource type="Material" path="res://resources/materials/effects/power_ring.tres" id="7_0iktd"]
+[ext_resource type="Material" path="res://resources/materials/effects/foam_ring.tres" id="8_0ovpu"]
+[ext_resource type="Material" path="res://resources/materials/effects/spray_crown_power.tres" id="9_4i04n"]
+[ext_resource type="Material" path="res://resources/materials/effects/spray_column_power.tres" id="10_ubc1l"]
+[ext_resource type="Material" path="res://resources/materials/effects/glow_streak.tres" id="11_mepmo"]
+[ext_resource type="Material" path="res://resources/materials/effects/spray_drop.tres" id="12_vbke7"]
+[ext_resource type="Material" path="res://resources/materials/effects/mist.tres" id="13_ninuf"]
+[ext_resource type="Material" path="res://resources/materials/effects/bubble.tres" id="14_ftih4"]
+[ext_resource type="Script" path="res://scripts/effects/effect_flash.gd" id="15_w4hax"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_qi6fs"]
+radius = 1.0
+height = 2.0
+radial_segments = 88
+rings = 44
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6kopx"]
+size = Vector2(6.4, 6.4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_v563a"]
+size = Vector2(6, 6)
+
+[sub_resource type="Gradient" id="Gradient_wwib4"]
+offsets = PackedFloat32Array(0, 0.001, 0.85, 1)
+colors = PackedColorArray(0.95, 1.1, 1.15, 0.85, 0.95, 1.1, 1.15, 0.85, 0.95, 1.1, 1.15, 0.85, 0.95, 1.1, 1.15, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_js5lc"]
+gradient = SubResource("Gradient_wwib4")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_204l0"]
+lifetime_randomness = 0.2
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 1.5
+emission_ring_inner_radius = 1.125
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 4.6
+color_ramp = SubResource("GradientTexture1D_js5lc")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_mkb5i"]
+center_offset = Vector3(0, 0.38, 0)
+
+[sub_resource type="Gradient" id="Gradient_od2ix"]
+offsets = PackedFloat32Array(0, 0.001, 0.85, 1)
+colors = PackedColorArray(0.95, 1.1, 1.15, 0.85, 0.95, 1.1, 1.15, 0.85, 0.95, 1.1, 1.15, 0.85, 0.95, 1.1, 1.15, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jtab2"]
+gradient = SubResource("Gradient_od2ix")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wmkpk"]
+lifetime_randomness = 0.2
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 0.4
+emission_ring_inner_radius = 0.3
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.9
+scale_max = 2.8
+color_ramp = SubResource("GradientTexture1D_jtab2")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_72s2a"]
+center_offset = Vector3(0, 0.38, 0)
+
+[sub_resource type="Gradient" id="Gradient_flw1d"]
+offsets = PackedFloat32Array(0, 0.001, 0.3, 1)
+colors = PackedColorArray(0.25, 0.85, 1, 1, 0.25, 0.85, 1, 1, 0.25, 0.85, 1, 1, 0.25, 0.85, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pq5fk"]
+gradient = SubResource("Gradient_flw1d")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aveyq"]
+lifetime_randomness = 0.35
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 85.0
+flatness = 0.6
+initial_velocity_min = 7.0
+initial_velocity_max = 13.0
+gravity = Vector3(0, 0, 0)
+damping_min = 14.0
+damping_max = 18.2
+color_ramp = SubResource("GradientTexture1D_pq5fk")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_yyybh"]
+size = Vector2(0.05, 0.8)
+
+[sub_resource type="Gradient" id="Gradient_46sun"]
+offsets = PackedFloat32Array(0, 0.001, 0.75, 1)
+colors = PackedColorArray(0.95, 1.1, 1.15, 1, 0.95, 1.1, 1.15, 1, 0.95, 1.1, 1.15, 1, 0.95, 1.1, 1.15, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wkmt4"]
+gradient = SubResource("Gradient_46sun")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1qpef"]
+lifetime_randomness = 0.5
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 0.7
+emission_ring_inner_radius = 0.525
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 50.0
+initial_velocity_min = 3.5
+initial_velocity_max = 9.0
+scale_min = 0.03
+scale_max = 0.08
+color_ramp = SubResource("GradientTexture1D_wkmt4")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_cj6t5"]
+size = Vector2(0.8, 2.6)
+
+[sub_resource type="Gradient" id="Gradient_cfn5b"]
+offsets = PackedFloat32Array(0, 0.08, 0.3, 1)
+colors = PackedColorArray(0.9, 0.96, 1, 0, 0.9, 0.96, 1, 0.28, 0.9, 0.96, 1, 0.28, 0.9, 0.96, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fxlob"]
+gradient = SubResource("Gradient_cfn5b")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_n3vwf"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ialvt"]
+curve = SubResource("Curve_n3vwf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kmphj"]
+lifetime_randomness = 0.35
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 0.7
+emission_ring_inner_radius = 0.525
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -1.2, 0)
+damping_min = 2.0
+damping_max = 2.6
+scale_min = 0.8
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_ialvt")
+color_ramp = SubResource("GradientTexture1D_fxlob")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_eppsm"]
+
+[sub_resource type="Gradient" id="Gradient_cgabh"]
+offsets = PackedFloat32Array(0, 0.001, 0.6, 1)
+colors = PackedColorArray(0.88, 0.98, 1, 0.85, 0.88, 0.98, 1, 0.85, 0.88, 0.98, 1, 0.85, 0.88, 0.98, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bsnvh"]
+gradient = SubResource("Gradient_cgabh")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t343j"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, 1.2, 0)
+damping_min = 4.0
+damping_max = 5.2
+scale_min = 0.02
+scale_max = 0.1
+color_ramp = SubResource("GradientTexture1D_bsnvh")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.2
+turbulence_influence_max = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_n38me"]
+
+[node name="BladeFinish" type="Node3D" unique_id=1014850835]
+script = ExtResource("1_bovhp")
+duration = 1.7
+
+[node name="Crown" type="MeshInstance3D" parent="." unique_id=1220491005]
+visible = false
+material_override = ExtResource("2_4njtr")
+cast_shadow = 0
+custom_aabb = AABB(-4, -1, -4, 8, 6, 8)
+instance_shader_parameters/seed = 0.2
+mesh = ExtResource("3_ufllf")
+script = ExtResource("4_mjsow")
+life = 0.85
+
+[node name="Crown2" type="MeshInstance3D" parent="." unique_id=1847874417]
+visible = false
+material_override = ExtResource("5_yerbi")
+cast_shadow = 0
+custom_aabb = AABB(-4, -1, -4, 8, 6, 8)
+instance_shader_parameters/seed = 0.6
+mesh = ExtResource("3_ufllf")
+script = ExtResource("4_mjsow")
+life = 0.7
+delay = 0.07
+
+[node name="Burst" type="MeshInstance3D" parent="." unique_id=1192573671]
+visible = false
+material_override = ExtResource("6_twa5u")
+cast_shadow = 0
+custom_aabb = AABB(-5, -5, -5, 10, 10, 10)
+instance_shader_parameters/seed = 0.8500000000000001
+mesh = SubResource("SphereMesh_qi6fs")
+script = ExtResource("4_mjsow")
+life = 0.35
+
+[node name="Pressure" type="MeshInstance3D" parent="." unique_id=575529535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = ExtResource("7_0iktd")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_6kopx")
+script = ExtResource("4_mjsow")
+life = 0.42
+metadata/medium = "air"
+
+[node name="Foam" type="MeshInstance3D" parent="." unique_id=169689005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = ExtResource("8_0ovpu")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_v563a")
+script = ExtResource("4_mjsow")
+life = 1.5
+delay = 0.05
+metadata/medium = "air"
+
+[node name="SprayCrown" type="GPUParticles3D" parent="." unique_id=623681205]
+material_override = ExtResource("9_4i04n")
+cast_shadow = 0
+emitting = false
+amount = 7
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_204l0")
+draw_pass_1 = SubResource("QuadMesh_mkb5i")
+metadata/medium = "air"
+
+[node name="SprayColumn" type="GPUParticles3D" parent="." unique_id=692328258]
+material_override = ExtResource("10_ubc1l")
+cast_shadow = 0
+emitting = false
+amount = 3
+lifetime = 0.95
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_wmkpk")
+draw_pass_1 = SubResource("QuadMesh_72s2a")
+metadata/medium = "air"
+
+[node name="Jets" type="GPUParticles3D" parent="." unique_id=1275439302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+material_override = ExtResource("11_mepmo")
+cast_shadow = 0
+emitting = false
+amount = 30
+lifetime = 0.28
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_aveyq")
+draw_pass_1 = SubResource("QuadMesh_yyybh")
+
+[node name="Drops" type="GPUParticles3D" parent="." unique_id=306708096]
+material_override = ExtResource("12_vbke7")
+cast_shadow = 0
+emitting = false
+amount = 170
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_1qpef")
+draw_pass_1 = SubResource("QuadMesh_cj6t5")
+
+[node name="Mist" type="GPUParticles3D" parent="." unique_id=216454003]
+material_override = ExtResource("13_ninuf")
+cast_shadow = 0
+emitting = false
+amount = 10
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_kmphj")
+draw_pass_1 = SubResource("QuadMesh_eppsm")
+
+[node name="Fizz" type="GPUParticles3D" parent="." unique_id=1846250978]
+material_override = ExtResource("14_ftih4")
+cast_shadow = 0
+emitting = false
+amount = 130
+lifetime = 1.3
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_t343j")
+draw_pass_1 = SubResource("QuadMesh_n38me")
+metadata/medium = "water"
+
+[node name="Flash" type="OmniLight3D" parent="." unique_id=1185335648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+visible = false
+light_color = Color(0.25, 0.85, 1, 1)
+light_specular = 0.6
+omni_range = 7.0
+script = ExtResource("15_w4hax")
+peak = 6.0
+life = 0.35

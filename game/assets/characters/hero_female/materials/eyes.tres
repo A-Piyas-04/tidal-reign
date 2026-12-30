@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/eye.gdshader" id="1_hspfc"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/eye_albedo.png" id="2_gucs6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hspfc")
+shader_parameter/albedo_map = ExtResource("2_gucs6")
+shader_parameter/centre_a = null
+shader_parameter/centre_b = null
+shader_parameter/painted_radius = null
+shader_parameter/iris_radius = null
+shader_parameter/pupil = null
+shader_parameter/depth = null
+shader_parameter/iris_tint = null
+shader_parameter/iris_gain = null
+shader_parameter/iris_light = null

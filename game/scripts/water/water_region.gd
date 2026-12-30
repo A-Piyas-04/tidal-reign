@@ -165,6 +165,26 @@ func _process(delta: float) -> void:
 		_view.update_view(self, camera, time, delta)
 
 
+## The colour the sea ceiling fades to when seen from far below.
+func set_deep_color(color: Color) -> void:
+	if _live_material:
+		_live_material.set_shader_parameter(&"deep_color", color)
+
+
+## Gives a material that includes water_common.gdshaderinc the waves of this
+## moment, so its mesh can ride on the sea. Call it every frame.
+func share_waves(target: ShaderMaterial) -> void:
+	if _live_material == null:
+		return
+	for parameter: StringName in [&"waves", &"wave_count", &"crest_sharpness", &"wave_time"]:
+		target.set_shader_parameter(parameter, _live_material.get_shader_parameter(parameter))
+
+
+## The strongest directional light in the level, or null.
+func get_sun() -> DirectionalLight3D:
+	return _sun
+
+
 ## Sunlight as a linear colour times its energy.
 func get_sun_color() -> Vector3:
 	if _sun == null or not _sun.visible:

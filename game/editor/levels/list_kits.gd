@@ -2,7 +2,7 @@ extends SceneTree
 ## Prints size, base and triangle count of every kit piece.
 
 func _initialize() -> void:
-	for kit: String in ["industrial"]:
+	for kit: String in ["industrial", "abyss"]:
 		for file in DirAccess.get_files_at("res://scenes/environment/%s" % kit):
 			if not file.ends_with(".tscn"):
 				continue

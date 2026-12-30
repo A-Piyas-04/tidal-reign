@@ -82,6 +82,15 @@ func path(points: Array[Vector3], half_width: float, shoulder: float, sandy: boo
 		area.grow(half_width + shoulder))
 
 
+## Shows bare rock instead of sand, however flat it is.
+func rocky(center: Vector2, radius: float) -> void:
+	sculpt(func(place: Vector2, height: float) -> float:
+		if place.distance_to(center) < radius:
+			paint[_index(place)].r = 0.95
+		return height,
+		Rect2(center - Vector2.ONE * radius, Vector2.ONE * radius * 2.0))
+
+
 ## Sinks a basin with a flat floor.
 func basin(center: Vector2, radius: float, floor_height: float, falloff: float) -> void:
 	var reach := radius + falloff * 1.5
@@ -188,6 +197,8 @@ func _chunk(level: LevelBuilder, parent: Node3D, material: Material, folder: Str
 	var body := level.add(StaticBody3D.new(), parent, id.to_pascal_case()) as StaticBody3D
 	body.position = center
 	body.set_meta(&"surface", surface)
+	# Ground that can rise out of the sea, unlike a bridge or a deck over it.
+	body.set_meta(&"land", true)
 	var view := MeshInstance3D.new()
 	view.mesh = level.save_mesh(arrays, "%s/%s.res" % [folder, id])
 	view.material_override = material

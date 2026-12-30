@@ -1,28 +1,30 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/effects/one_shot_effect.gd" id="1_2v68i"]
-[ext_resource type="Material" path="res://resources/materials/effects/liquid_burst.tres" id="2_aqbur"]
+[ext_resource type="Material" path="res://resources/materials/effects/spray_burst.tres" id="2_aqbur"]
 [ext_resource type="Material" path="res://resources/materials/effects/liquid_drop.tres" id="3_56273"]
 [ext_resource type="Material" path="res://resources/materials/effects/glow_dot.tres" id="4_c0xae"]
 [ext_resource type="Material" path="res://resources/materials/effects/mist.tres" id="5_75xe3"]
 
 [sub_resource type="Gradient" id="Gradient_axpqs"]
-offsets = PackedFloat32Array(0, 0.001, 0.8, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.001, 0.85, 1)
+colors = PackedColorArray(0.94, 1, 1.05, 1, 0.94, 1, 1.05, 1, 0.94, 1, 1.05, 1, 0.94, 1, 1.05, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_sljwa"]
 gradient = SubResource("Gradient_axpqs")
 use_hdr = true
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8str5"]
-lifetime_randomness = 0.35
+lifetime_randomness = 0.2
+emission_shape = 1
+emission_sphere_radius = 0.04
 angle_min = -180.0
 angle_max = 180.0
 direction = Vector3(0, 1, 0)
 spread = 30.0
 gravity = Vector3(0, 0, 0)
-scale_min = 0.55
-scale_max = 0.85
+scale_min = 0.8
+scale_max = 1.1
 color_ramp = SubResource("GradientTexture1D_sljwa")
 anim_offset_max = 1.0
 
@@ -108,16 +110,16 @@ anim_offset_max = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_kmnu3"]
 
-[node name="BloodFreeHit" type="Node3D" unique_id=2105138653]
+[node name="BloodFreeHit" type="Node3D" unique_id=593151991]
 script = ExtResource("1_2v68i")
 duration = 0.7
 
-[node name="Burst" type="GPUParticles3D" parent="." unique_id=758617410]
+[node name="SprayBurst" type="GPUParticles3D" parent="." unique_id=265931154]
 material_override = ExtResource("2_aqbur")
 cast_shadow = 0
 emitting = false
 amount = 2
-lifetime = 0.3
+lifetime = 0.36
 one_shot = true
 explosiveness = 0.95
 randomness = 0.3
@@ -126,7 +128,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_8str5")
 draw_pass_1 = SubResource("QuadMesh_nvw1b")
 
-[node name="Drops" type="GPUParticles3D" parent="." unique_id=1581180949]
+[node name="Drops" type="GPUParticles3D" parent="." unique_id=1769774921]
 material_override = ExtResource("3_56273")
 cast_shadow = 0
 emitting = false
@@ -141,7 +143,7 @@ transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_54tue")
 draw_pass_1 = SubResource("QuadMesh_l33l0")
 
-[node name="Pop" type="GPUParticles3D" parent="." unique_id=201136023]
+[node name="Pop" type="GPUParticles3D" parent="." unique_id=1361405137]
 material_override = ExtResource("4_c0xae")
 cast_shadow = 0
 emitting = false
@@ -155,7 +157,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_quebo")
 draw_pass_1 = SubResource("QuadMesh_cusba")
 
-[node name="Mist" type="GPUParticles3D" parent="." unique_id=1758178199]
+[node name="Mist" type="GPUParticles3D" parent="." unique_id=896743799]
 material_override = ExtResource("5_75xe3")
 cast_shadow = 0
 emitting = false

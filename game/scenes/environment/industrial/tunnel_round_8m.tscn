@@ -38,14 +38,14 @@ points = PackedVector3Array(3.0582361, -1.8209448, 4, 2.8035336, -1.5662425, 4, 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1c2ly"]
 points = PackedVector3Array(3.1059103, -1.7381105, -4, 2.758244, -1.6450576, -4, 3.5589108, -0.04779303, -4, 3.1059103, -1.7381105, 4, 2.758244, -1.6450576, 4, 3.2111664, 0.045434475, -4, 3.5589108, -0.04779303, 4, 3.2111664, 0.045434475, 4)
 
-[node name="TunnelRound8m" type="StaticBody3D" unique_id=870161037]
+[node name="TunnelRound8m" type="StaticBody3D" unique_id=770331442]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1333707619]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2050462520]
 mesh = ExtResource("1_jt2vv")
 
-[node name="LightA" type="OmniLight3D" parent="." unique_id=285818974]
+[node name="LightA" type="OmniLight3D" parent="." unique_id=1039959719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.1, -2.6)
 light_color = Color(1, 0.62, 0.28, 1)
 light_energy = 1.6
@@ -55,7 +55,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 15.0
 omni_range = 6.5
 
-[node name="LightB" type="OmniLight3D" parent="." unique_id=914236668]
+[node name="LightB" type="OmniLight3D" parent="." unique_id=449591071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.1, 2.6)
 light_color = Color(1, 0.62, 0.28, 1)
 light_energy = 1.6
@@ -65,38 +65,38 @@ distance_fade_begin = 45.0
 distance_fade_length = 15.0
 omni_range = 6.5
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1453430125]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1782492247]
 shape = SubResource("ConvexPolygonShape3D_3hld7")
 
-[node name="Collision2" type="CollisionShape3D" parent="." unique_id=2043089798]
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=453535101]
 shape = SubResource("ConvexPolygonShape3D_xyvjf")
 
-[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1486722808]
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1462528048]
 shape = SubResource("ConvexPolygonShape3D_cmwcp")
 
-[node name="Collision4" type="CollisionShape3D" parent="." unique_id=1731261854]
+[node name="Collision4" type="CollisionShape3D" parent="." unique_id=1189094307]
 shape = SubResource("ConvexPolygonShape3D_1e8uv")
 
-[node name="Collision5" type="CollisionShape3D" parent="." unique_id=802288292]
+[node name="Collision5" type="CollisionShape3D" parent="." unique_id=1074192580]
 shape = SubResource("ConvexPolygonShape3D_gfqor")
 
-[node name="Collision6" type="CollisionShape3D" parent="." unique_id=917879177]
+[node name="Collision6" type="CollisionShape3D" parent="." unique_id=447744582]
 shape = SubResource("ConvexPolygonShape3D_x1o1x")
 
-[node name="Collision7" type="CollisionShape3D" parent="." unique_id=1681969840]
+[node name="Collision7" type="CollisionShape3D" parent="." unique_id=1513651182]
 shape = SubResource("ConvexPolygonShape3D_qmu2l")
 
-[node name="Collision8" type="CollisionShape3D" parent="." unique_id=1474007463]
+[node name="Collision8" type="CollisionShape3D" parent="." unique_id=695267864]
 shape = SubResource("ConvexPolygonShape3D_6oq78")
 
-[node name="Collision9" type="CollisionShape3D" parent="." unique_id=964150544]
+[node name="Collision9" type="CollisionShape3D" parent="." unique_id=498117579]
 shape = SubResource("ConvexPolygonShape3D_ojvmn")
 
-[node name="Collision10" type="CollisionShape3D" parent="." unique_id=1161376030]
+[node name="Collision10" type="CollisionShape3D" parent="." unique_id=1790039264]
 shape = SubResource("ConvexPolygonShape3D_bqju7")
 
-[node name="Collision11" type="CollisionShape3D" parent="." unique_id=1939838618]
+[node name="Collision11" type="CollisionShape3D" parent="." unique_id=150334828]
 shape = SubResource("ConvexPolygonShape3D_oigqx")
 
-[node name="Collision12" type="CollisionShape3D" parent="." unique_id=912127002]
+[node name="Collision12" type="CollisionShape3D" parent="." unique_id=390549355]
 shape = SubResource("ConvexPolygonShape3D_1c2ly")

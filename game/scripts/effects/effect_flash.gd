@@ -6,9 +6,12 @@ extends OmniLight3D
 @export var life: float = 0.25
 @export var delay: float = 0.0
 
+## Off when the surroundings do not suit this part.
+var wanted: bool = true
+
 
 func show_age(seconds: float) -> void:
 	var age := (seconds - delay) / life
-	visible = age >= 0.0 and age < 1.0
+	visible = wanted and age >= 0.0 and age < 1.0
 	if visible:
 		light_energy = peak * (1.0 - age) * (1.0 - age)

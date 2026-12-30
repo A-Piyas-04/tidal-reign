@@ -4,14 +4,14 @@
 
 [resource]
 script = ExtResource("1")
-above_color = Color(0.05, 0.2, 0.36, 1)
-level_color = Color(0.018, 0.085, 0.18, 1)
-below_color = Color(0.012, 0.04, 0.09, 1)
-ambient_color = Color(0.3, 0.52, 0.8, 1)
-ambient_energy = 0.9
-fog_density = 0.013
+above_color = Color(0.06, 0.24, 0.36, 1)
+level_color = Color(0.022, 0.115, 0.185, 1)
+below_color = Color(0.014, 0.06, 0.1, 1)
+ambient_color = Color(0.46, 0.66, 0.8, 1)
+ambient_energy = 1.35
+fog_density = 0.0115
 depth_absorption = Vector3(0.0, 0.0, 0.0)
-exposure = 1.15
+exposure = 1.25
 caustic_strength = 0.0
 light_reach = 60.0
 shaft_strength = 0.35

@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/abyss/hull_shard_a.res" id="1_2qh63"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/abyss/hull_shard_b.res" id="2_a56n3"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/abyss/hull_shard_c.res" id="3_mwyl7"]
+[ext_resource type="Material" path="res://resources/materials/effects/bubble.tres" id="4_y3i6b"]
+[ext_resource type="Material" path="res://resources/materials/effects/mist.tres" id="5_sl78a"]
+
+[sub_resource type="Gradient" id="Gradient_ic12c"]
+offsets = PackedFloat32Array(0, 0.05, 0.6, 1)
+colors = PackedColorArray(0.85, 0.95, 1, 0, 0.85, 0.95, 1, 0.75, 0.85, 0.95, 1, 0.75, 0.85, 0.95, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ba3vf"]
+gradient = SubResource("Gradient_ic12c")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hwgsy"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.0
+gravity = Vector3(0, 1.5, 0)
+scale_min = 0.05
+scale_max = 0.16
+color_ramp = SubResource("GradientTexture1D_ba3vf")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_noise_scale = 2.2
+turbulence_influence_max = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_kffft"]
+
+[sub_resource type="Gradient" id="Gradient_h24w7"]
+offsets = PackedFloat32Array(0, 0.1, 0.4, 1)
+colors = PackedColorArray(0.3, 0.42, 0.5, 0, 0.3, 0.42, 0.5, 0.35, 0.3, 0.42, 0.5, 0.35, 0.3, 0.42, 0.5, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_suxoq"]
+gradient = SubResource("Gradient_h24w7")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_iojea"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(1, 1.6), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xx8di"]
+curve = SubResource("Curve_iojea")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_75bas"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.8
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0, 0)
+scale_min = 0.9
+scale_max = 1.7
+scale_curve = SubResource("CurveTexture_xx8di")
+color_ramp = SubResource("GradientTexture1D_suxoq")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_pcu7c"]
+
+[node name="DebrisLook" type="Node3D" unique_id=126097190]
+
+[node name="PieceA" type="Node3D" parent="." unique_id=1384964745]
+
+[node name="Mesh" type="MeshInstance3D" parent="PieceA" unique_id=1892524608]
+mesh = ExtResource("1_2qh63")
+
+[node name="PieceB" type="Node3D" parent="." unique_id=2022145101]
+
+[node name="Mesh" type="MeshInstance3D" parent="PieceB" unique_id=512074549]
+mesh = ExtResource("2_a56n3")
+
+[node name="PieceC" type="Node3D" parent="." unique_id=458485037]
+
+[node name="Mesh" type="MeshInstance3D" parent="PieceC" unique_id=1501105027]
+mesh = ExtResource("3_mwyl7")
+
+[node name="Bubbles" type="GPUParticles3D" parent="." unique_id=1956741408]
+material_override = ExtResource("4_y3i6b")
+cast_shadow = 0
+amount = 60
+lifetime = 1.6
+randomness = 0.6
+fixed_fps = 60
+visibility_aabb = AABB(-12, -12, -12, 24, 24, 24)
+process_material = SubResource("ParticleProcessMaterial_hwgsy")
+draw_pass_1 = SubResource("QuadMesh_kffft")
+
+[node name="Silt" type="GPUParticles3D" parent="." unique_id=1534968323]
+material_override = ExtResource("5_sl78a")
+cast_shadow = 0
+amount = 14
+lifetime = 1.5
+randomness = 0.6
+fixed_fps = 60
+visibility_aabb = AABB(-12, -12, -12, 24, 24, 24)
+process_material = SubResource("ParticleProcessMaterial_75bas")
+draw_pass_1 = SubResource("QuadMesh_pcu7c")

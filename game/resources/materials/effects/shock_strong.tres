@@ -8,3 +8,4 @@ shader = ExtResource("1_ilrtn")
 shader_parameter/tint = null
 shader_parameter/strength = 0.1
 shader_parameter/glow = 0.7
+shader_parameter/cover = null

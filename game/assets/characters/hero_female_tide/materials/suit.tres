@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/suit.gdshader" id="1_br72l"]
+[ext_resource type="Texture2D" path="res://assets/characters/hero_female_tide/textures/hero_female_tide_suit_mask.png" id="2_3xqq1"]
+[ext_resource type="Texture2D" path="res://assets/characters/hero_female_tide/textures/hero_female_tide_suit_normal.png" id="3_tsy07"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/weave_height.png" id="4_8ihwm"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/weave_normal.png" id="5_3eogk"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_br72l")
+shader_parameter/base_color = null
+shader_parameter/deep_color = null
+shader_parameter/seam_color = Color(0.2, 0.36, 0.62, 1)
+shader_parameter/sheen_color = null
+shader_parameter/sheen = null
+shader_parameter/normal_map = ExtResource("3_tsy07")
+shader_parameter/mask_map = ExtResource("2_3xqq1")
+shader_parameter/weave_normal = ExtResource("5_3eogk")
+shader_parameter/weave_height = ExtResource("4_8ihwm")
+shader_parameter/weave_tiling = null
+shader_parameter/even_weave = 1.0
+shader_parameter/weave_strength = 1.0
+shader_parameter/seam_strength = 0.85
+shader_parameter/base_roughness = 0.6
+shader_parameter/specular = 0.42

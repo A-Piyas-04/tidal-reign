@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/abyss/chain_anchor.res" id="1_ex2cs"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8asmf"]
+points = PackedVector3Array(-0.775, -0.25, -1.3423394, -1.55, -0.25, 0, -0.775, 0.6, -1.3423394, 0.77499986, -0.25, -1.3423394, -1.55, 0.6, 0, -0.775, -0.25, 1.3423394, 0.77499986, 0.6, -1.3423394, 1.55, -0.25, 0, -0.775, 0.6, 1.3423394, 0.77499986, -0.25, 1.3423394, 1.55, 0.6, 0, 0.77499986, 0.6, 1.3423394)
+
+[node name="ChainAnchor" type="StaticBody3D" unique_id=417917680]
+collision_mask = 0
+metadata/surface = "rock"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=869179276]
+mesh = ExtResource("1_ex2cs")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=2027208378]
+shape = SubResource("ConvexPolygonShape3D_8asmf")

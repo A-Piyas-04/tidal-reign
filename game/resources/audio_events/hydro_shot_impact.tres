@@ -10,7 +10,7 @@
 script = ExtResource("event")
 streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4")])
 bus = &"Combat"
-volume_db = 2.2
+volume_db = 0.8
 pitch_variation = 0.02
 looping = false
 positional = true

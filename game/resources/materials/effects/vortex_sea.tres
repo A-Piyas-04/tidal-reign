@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/vortex_sea.gdshader" id="1_ui2fc"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="2_jdcpk"]
+
+[resource]
+render_priority = -6
+shader = ExtResource("1_ui2fc")
+shader_parameter/waves = null
+shader_parameter/wave_count = null
+shader_parameter/crest_sharpness = null
+shader_parameter/wave_time = null
+shader_parameter/sun_direction = null
+shader_parameter/sun_color = null
+shader_parameter/rim = null
+shader_parameter/turn = null
+shader_parameter/spread = null
+shader_parameter/tall = null
+shader_parameter/strength = null
+shader_parameter/fury = null
+shader_parameter/submerged = null
+shader_parameter/foam_texture = ExtResource("2_jdcpk")
+shader_parameter/deep_color = null
+shader_parameter/body_color = null
+shader_parameter/foam_color = null
+shader_parameter/power_color = null
+shader_parameter/power = null
+shader_parameter/ring_reach = null
+shader_parameter/ring_light = null
+shader_parameter/radius = null

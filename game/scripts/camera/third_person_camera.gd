@@ -16,6 +16,7 @@ var pitch: float = 0.0
 var is_underwater: bool = false
 
 var _focus: Vector3 = Vector3.ZERO
+var _head: Vector3 = Vector3.ZERO
 var _reach: float = 1.0
 var _water_offset: float = 0.0
 var _probe: SphereShape3D = SphereShape3D.new()
@@ -52,7 +53,8 @@ func look(degrees: Vector2) -> void:
 
 
 func snap_to_target() -> void:
-	_focus = target.global_position + Vector3.UP * tuning.focus_height
+	_head = target.global_position + Vector3.UP * tuning.focus_height
+	_focus = _head
 	_reach = 1.0
 	_water_offset = 0.0
 
@@ -84,10 +86,14 @@ func _follow(delta: float) -> void:
 	var submerged := target.is_submerged()
 	var height := tuning.underwater_focus_height if submerged else tuning.focus_height
 	var goal := target.get_global_transform_interpolated().origin + Vector3.UP * height
+	_head = goal
 	var horizontal := 1.0 - exp(-tuning.horizontal_response * delta)
 	_focus.x = lerpf(_focus.x, goal.x, horizontal)
 	_focus.z = lerpf(_focus.z, goal.z, horizontal)
 	_focus.y = lerpf(_focus.y, goal.y, 1.0 - exp(-tuning.vertical_response * delta))
+	# The focus trails behind and can cut a corner into rock. A view that starts
+	# inside something is not stopped by it, so hold the focus on this side.
+	_focus = _head + (_focus - _head) * _free_fraction(_head, _focus - _head)
 
 
 func _place_camera(delta: float) -> void:
@@ -100,10 +106,11 @@ func _place_camera(delta: float) -> void:
 	arm.y += _water_offset
 
 	# Pull in at once when blocked, ease back out when clear.
-	var free := _free_fraction(arm)
+	var free := _free_fraction(_focus, arm)
 	_reach = minf(free, lerpf(_reach, free, 1.0 - exp(-tuning.recover_response * delta)))
-	camera.global_position = _focus + arm * maxf(_reach, 0.05)
-	camera.look_at(_focus + shoulder * maxf(_reach, 0.05))
+	# With her back to a wall there may be no room at all: then the view is from her eyes.
+	camera.global_position = _focus + arm * _reach
+	camera.look_at(camera.global_position + shoulder - arm)
 
 
 ## Small rotations from smooth noise, squared so light hits stay subtle.
@@ -128,10 +135,10 @@ func _water_correction(point: Vector3) -> float:
 	return maxf(surface + tuning.water_margin - point.y, 0.0)
 
 
-func _free_fraction(arm: Vector3) -> float:
+func _free_fraction(from: Vector3, arm: Vector3) -> float:
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = _probe
-	query.transform = Transform3D(Basis.IDENTITY, _focus)
+	query.transform = Transform3D(Basis.IDENTITY, from)
 	query.motion = arm
 	query.collision_mask = tuning.collision_mask
 	return get_world_3d().direct_space_state.cast_motion(query)[0]

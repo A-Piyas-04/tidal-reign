@@ -6,6 +6,11 @@
 [ext_resource type="Script" path="res://scripts/enemies/boss/loose_cable.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/enemies/boss/resonance_beam.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/cable_look.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_warning.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_ray.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_mouth.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/beam_end.tscn" id="11"]
 
 [sub_resource type="SphereShape3D" id="crown"]
 radius = 2.0
@@ -21,57 +26,18 @@ height = 11.0
 radius = 1.0
 height = 9.0
 
-[sub_resource type="StandardMaterial3D" id="warn"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-albedo_color = Color(1, 0.4, 0.3, 0.5)
-emission_enabled = false
-emission = Color(1, 0.4, 0.3, 1)
-emission_energy_multiplier = 0
-
-[sub_resource type="StandardMaterial3D" id="beam"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-albedo_color = Color(0.7, 0.55, 1, 0.8)
-emission_enabled = true
-emission = Color(0.7, 0.55, 1, 1)
-emission_energy_multiplier = 4.0
-
-[sub_resource type="StandardMaterial3D" id="spark"]
-
-
-shading_mode = 1
-albedo_color = Color(1, 0.8, 0.4, 1)
-emission_enabled = true
-emission = Color(1, 0.8, 0.4, 1)
-emission_energy_multiplier = 5.0
-
-[sub_resource type="BoxMesh" id="line"]
-material = SubResource("warn")
-size = Vector3(0.08, 0.08, 1)
-
-[sub_resource type="BoxMesh" id="ray"]
-material = SubResource("beam")
-size = Vector3(1.6, 1.6, 1)
-
-[sub_resource type="SphereMesh" id="glow"]
-material = SubResource("spark")
-radius = 0.35
-height = 0.7
-
-[node name="Sovereign" type="Node3D" node_paths=PackedStringArray("visual", "health", "beam", "cable", "crown")]
+[node name="Sovereign" type="Node3D" node_paths=PackedStringArray("visual", "health", "beam", "cable", "crown", "tail")]
 script = ExtResource("1")
 visual = NodePath("Visual")
 health = NodePath("Health")
 beam = NodePath("Beam")
 cable = NodePath("Cable")
 crown = NodePath("Crown")
+tail = NodePath("Tail")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("6")
-maximum = 1900.0
+maximum = 2700.0
 
 [node name="Visual" parent="." instance=ExtResource("3")]
 
@@ -124,19 +90,22 @@ position = Vector3(0, 4.9, -4.6)
 script = ExtResource("4")
 glow = NodePath("Glow")
 
-[node name="Glow" type="MeshInstance3D" parent="Cable"]
-mesh = SubResource("glow")
+[node name="Glow" parent="Cable" instance=ExtResource("7")]
 
-[node name="Beam" type="Node3D" parent="." node_paths=PackedStringArray("warning_line", "beam")]
+[node name="Beam" type="Node3D" parent="." node_paths=PackedStringArray("warning_line", "beam", "mouth_glow", "end_glow")]
 top_level = true
 script = ExtResource("5")
 warning_line = NodePath("Warning")
 beam = NodePath("Ray")
+mouth_glow = NodePath("MouthGlow")
+end_glow = NodePath("End")
 
-[node name="Warning" type="MeshInstance3D" parent="Beam"]
-cast_shadow = 0
-mesh = SubResource("line")
+[node name="Warning" parent="Beam" instance=ExtResource("8")]
 
-[node name="Ray" type="MeshInstance3D" parent="Beam"]
-cast_shadow = 0
-mesh = SubResource("ray")
+[node name="Ray" parent="Beam" instance=ExtResource("9")]
+
+[node name="MouthGlow" parent="Beam" instance=ExtResource("10")]
+top_level = true
+
+[node name="End" parent="Beam" instance=ExtResource("11")]
+top_level = true

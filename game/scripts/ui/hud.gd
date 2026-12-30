@@ -18,7 +18,13 @@ extends Control
 @onready var _boss: Control = %Boss
 @onready var _boss_name: Label = %BossName
 @onready var _boss_bar: WaveBar = %BossBar
+@onready var _notice: Label = %Notice
 @onready var _debug_label: Label = %DebugLabel
+
+## Why a power refused to work, where the reason is not plain to see.
+const DENIALS: Dictionary[StringName, String] = {
+	&"no_water": "No water beneath you", &"no_target": "Nothing in reach to grasp",
+}
 
 var player: Player
 
@@ -26,6 +32,7 @@ var _profile: CharacterProfile
 var _slots: Dictionary[StringName, AbilitySlot] = {}
 var _hurt: float = 0.0
 var _boss_health: HealthComponent
+var _notice_tween: Tween
 
 
 func _ready() -> void:
@@ -141,8 +148,20 @@ func _on_denied(id: StringName, reason: StringName) -> void:
 	Audio.play(&"ability_denied")
 	if reason == &"stamina":
 		_stamina_bar.pulse()
+	elif DENIALS.has(reason):
+		_show_notice(DENIALS[reason])
 	if _slots.has(id):
 		_slots[id].flash()
+
+
+func _show_notice(text: String) -> void:
+	_notice.text = text
+	if _notice_tween:
+		_notice_tween.kill()
+	_notice.modulate.a = 1.0
+	_notice_tween = create_tween()
+	_notice_tween.tween_interval(1.4)
+	_notice_tween.tween_property(_notice, "modulate:a", 0.0, 0.5)
 
 
 func _show_objective(text: String) -> void:

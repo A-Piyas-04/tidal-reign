@@ -84,11 +84,11 @@ anim_offset_max = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_lyanp"]
 
-[node name="BulletImpact" type="Node3D" unique_id=1434404824]
+[node name="BulletImpact" type="Node3D" unique_id=1871117726]
 script = ExtResource("1_paf37")
 duration = 0.7
 
-[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1536153262]
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1952784458]
 material_override = ExtResource("2_x8c2u")
 cast_shadow = 0
 emitting = false
@@ -103,7 +103,7 @@ transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_l1dop")
 draw_pass_1 = SubResource("QuadMesh_g0yq1")
 
-[node name="Dust" type="GPUParticles3D" parent="." unique_id=440441630]
+[node name="Dust" type="GPUParticles3D" parent="." unique_id=2023508344]
 material_override = ExtResource("3_rr73k")
 cast_shadow = 0
 emitting = false
@@ -117,7 +117,7 @@ visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
 process_material = SubResource("ParticleProcessMaterial_1njxp")
 draw_pass_1 = SubResource("QuadMesh_mprer")
 
-[node name="Pop" type="GPUParticles3D" parent="." unique_id=1666894833]
+[node name="Pop" type="GPUParticles3D" parent="." unique_id=1760648101]
 material_override = ExtResource("4_gtfkn")
 cast_shadow = 0
 emitting = false

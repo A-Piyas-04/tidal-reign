@@ -2,7 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/environments/reef/kelp_tall.res" id="1_7yfeu"]
 
-[node name="KelpTall" type="Node3D" unique_id=357070241]
+[node name="KelpTall" type="Node3D" unique_id=559339868]
+metadata/surface = "rock"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1466279550]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=392539669]
 mesh = ExtResource("1_7yfeu")

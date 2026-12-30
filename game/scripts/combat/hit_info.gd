@@ -10,18 +10,28 @@ var normal: Vector3 = Vector3.UP
 var category: StringName = &"projectile"
 ## Seconds of stagger against a target with no resistance.
 var stagger: float = 0.0
-var source: Node3D
+## Who did it, or null when they are gone: a bullet can outlive its shooter.
+var source: Node3D:
+	get:
+		return source if is_instance_valid(source) else null
 
 
-static func create(damage_amount: float, kind: StringName, at: Vector3, push: Vector3, from: Node3D, stagger_time: float = 0.0) -> HitInfo:
+static func create(damage_amount: float, kind: StringName, at: Vector3, push: Vector3, from: Variant, stagger_time: float = 0.0) -> HitInfo:
 	var hit := HitInfo.new()
 	hit.damage = damage_amount
 	hit.category = kind
 	hit.position = at
 	hit.impulse = push
 	hit.normal = -push.normalized() if push.length_squared() > 0.001 else Vector3.UP
-	hit.source = from
+	hit.source = from if is_instance_valid(from) else null
 	hit.stagger = stagger_time
+	return hit
+
+
+## The same hit with its damage multiplied.
+func scaled(factor: float) -> HitInfo:
+	var hit := HitInfo.create(damage * factor, category, position, impulse, source, stagger)
+	hit.normal = normal
 	return hit
 
 

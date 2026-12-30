@@ -1,19 +1,22 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_61mxb"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/grass_medium_02/grass_medium_02_diff.jpg" id="2_md2c4"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/grass_medium_02/grass_medium_02_arm.jpg" id="3_5mlbk"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/grass_medium_02/grass_medium_02_nor.jpg" id="4_twvxy"]
+[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_762f0"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/grass_medium_02/grass_medium_02_leaf.png" id="2_benaq"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_61mxb")
-shader_parameter/albedo_texture = ExtResource("2_md2c4")
-shader_parameter/normal_texture = ExtResource("4_twvxy")
-shader_parameter/arm_texture = ExtResource("3_5mlbk")
-shader_parameter/tint = null
+shader = ExtResource("1_762f0")
+shader_parameter/albedo_texture = ExtResource("2_benaq")
+shader_parameter/tint = Color(0.82, 0.98, 0.62, 1)
 shader_parameter/alpha_cut = null
-shader_parameter/wind_strength = null
+shader_parameter/crown_height = -0.35
+shader_parameter/crown_radius = 0.75
+shader_parameter/rounded = 0.85
+shader_parameter/translucency = null
+shader_parameter/dryness = 0.45
+shader_parameter/dry_color = null
+shader_parameter/depth_shade = null
+shader_parameter/wind_strength = 0.06
 shader_parameter/wind_speed = null
 shader_parameter/wind_direction = null
-shader_parameter/stiffness_height = null
+shader_parameter/stiffness_height = 0.38

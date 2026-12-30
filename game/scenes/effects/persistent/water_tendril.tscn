@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/tendril_effect.gd" id="1_pi1yx"]
+[ext_resource type="Material" path="res://resources/materials/effects/tendril.tres" id="2_83n5x"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effects/tendril.res" id="3_bd7db"]
+[ext_resource type="Material" path="res://resources/materials/effects/bolt_ribbon.tres" id="4_18n6l"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effects/tendril_coil.res" id="5_he52r"]
+[ext_resource type="Material" path="res://resources/materials/effects/spray_burst_power.tres" id="6_r27s8"]
+[ext_resource type="Material" path="res://resources/materials/effects/spray_drop.tres" id="7_d4i4q"]
+
+[sub_resource type="Gradient" id="Gradient_tnouv"]
+offsets = PackedFloat32Array(0, 0.001, 0.4, 1)
+colors = PackedColorArray(0.9, 1.05, 1.1, 0.45, 0.9, 1.05, 1.1, 0.45, 0.9, 1.05, 1.1, 0.45, 0.9, 1.05, 1.1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ycpy6"]
+gradient = SubResource("Gradient_tnouv")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rjc4c"]
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 0.3
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_ycpy6")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_e7kqi"]
+
+[sub_resource type="Gradient" id="Gradient_8awue"]
+offsets = PackedFloat32Array(0, 0.001, 0.6, 1)
+colors = PackedColorArray(0.95, 1.1, 1.15, 1, 0.95, 1.1, 1.15, 1, 0.95, 1.1, 1.15, 1, 0.95, 1.1, 1.15, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jgu2m"]
+gradient = SubResource("Gradient_8awue")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d7t58"]
+resource_local_to_scene = true
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.7
+gravity = Vector3(0, -7, 0)
+scale_min = 0.012
+scale_max = 0.034
+color_ramp = SubResource("GradientTexture1D_jgu2m")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_10w67"]
+size = Vector2(0.8, 2.4)
+
+[node name="WaterTendril" type="Node3D" unique_id=1591902649 node_paths=PackedStringArray("rope", "grip", "drops", "splash", "light")]
+script = ExtResource("1_pi1yx")
+rope = NodePath("Rope")
+grip = NodePath("Grip")
+drops = NodePath("Drops")
+splash = NodePath("GripSpray")
+light = NodePath("Light")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=1109935674]
+material_override = ExtResource("2_83n5x")
+cast_shadow = 0
+mesh = ExtResource("3_bd7db")
+
+[node name="Grip" type="Node3D" parent="." unique_id=129316440]
+
+[node name="Coil0" type="MeshInstance3D" parent="Grip" unique_id=332609228]
+transform = Transform3D(0.90044713, -0.43496552, 0, 0.40062976, 0.82936674, 0.38941833, -0.16938356, -0.3506506, 0.921061, 0, 0, 0)
+material_override = ExtResource("4_18n6l")
+cast_shadow = 0
+instance_shader_parameters/seed = 0.0
+mesh = ExtResource("5_he52r")
+
+[node name="Coil1" type="MeshInstance3D" parent="Grip" unique_id=2021182628]
+transform = Transform3D(-0.50484604, 0.08617715, 0.858897, 0, 0.9950042, -0.09983342, -0.8632094, -0.050400507, -0.5023239, 0, 0, 0)
+material_override = ExtResource("4_18n6l")
+cast_shadow = 0
+instance_shader_parameters/seed = 0.29
+mesh = ExtResource("5_he52r")
+
+[node name="Coil2" type="MeshInstance3D" parent="Grip" unique_id=1358308620]
+transform = Transform3D(-0.22739512, -0.65638244, -0.7193424, -0.35899255, 0.7431711, -0.5646425, 0.9052159, 0.12984163, -0.40462986, 0, 0, 0)
+material_override = ExtResource("4_18n6l")
+cast_shadow = 0
+instance_shader_parameters/seed = 0.58
+mesh = ExtResource("5_he52r")
+
+[node name="GripSpray" type="GPUParticles3D" parent="." unique_id=134930191]
+material_override = ExtResource("6_r27s8")
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 0.45
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_rjc4c")
+draw_pass_1 = SubResource("QuadMesh_e7kqi")
+
+[node name="Drops" type="GPUParticles3D" parent="." unique_id=1307024998]
+material_override = ExtResource("7_d4i4q")
+cast_shadow = 0
+amount = 70
+lifetime = 0.6
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_d7t58")
+draw_pass_1 = SubResource("QuadMesh_10w67")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=394306590]
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 0.0
+light_specular = 0.4
+omni_range = 4.0

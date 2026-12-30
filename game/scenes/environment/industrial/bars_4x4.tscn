@@ -5,12 +5,12 @@
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vpe06"]
 points = PackedVector3Array(2, 4, 0.12000001, 2, 4, -0.12, -2, 4, 0.12000001, 2, 0, 0.12000001, 2, 0, -0.12, -2, 4, -0.12, -2, 0, 0.12000001, -2, 0, -0.12)
 
-[node name="Bars4x4" type="StaticBody3D" unique_id=1808139694]
+[node name="Bars4x4" type="StaticBody3D" unique_id=338509140]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=824184953]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=137889419]
 mesh = ExtResource("1_trk6s")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1777550598]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=792193511]
 shape = SubResource("ConvexPolygonShape3D_vpe06")

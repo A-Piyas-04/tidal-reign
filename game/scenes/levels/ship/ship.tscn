@@ -1,0 +1,2695 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_root.gd" id="1_0i2c3"]
+[ext_resource type="PackedScene" path="res://scenes/environment/lighting/storm_night.tscn" id="2_mfxgt"]
+[ext_resource type="Script" path="res://scripts/water/water_region.gd" id="3_vsgvo"]
+[ext_resource type="Material" path="res://resources/materials/water_surface.tres" id="4_r2tv3"]
+[ext_resource type="Resource" path="res://resources/environments/underwater/abyss.tres" id="5_5oq1t"]
+[ext_resource type="Resource" path="res://resources/environments/sea/storm.tres" id="6_d8b5x"]
+[ext_resource type="Script" path="res://scripts/gadgets/current_zone.gd" id="7_37kjl"]
+[ext_resource type="Material" path="res://resources/materials/terrain_coast.tres" id="8_h1w6a"]
+[ext_resource type="ArrayMesh" path="res://assets/levels/ship/ground/ground_0_0.res" id="9_awk04"]
+[ext_resource type="Shape3D" path="res://assets/levels/ship/ground/ground_0_0_shape.res" id="10_6vu5d"]
+[ext_resource type="ArrayMesh" path="res://assets/levels/ship/ground/ground_1_0.res" id="11_3f5tc"]
+[ext_resource type="Shape3D" path="res://assets/levels/ship/ground/ground_1_0_shape.res" id="12_s57o8"]
+[ext_resource type="ArrayMesh" path="res://assets/levels/ship/ground/ground_0_1.res" id="13_algdx"]
+[ext_resource type="Shape3D" path="res://assets/levels/ship/ground/ground_0_1_shape.res" id="14_sy4f3"]
+[ext_resource type="ArrayMesh" path="res://assets/levels/ship/ground/ground_1_1.res" id="15_kkcb2"]
+[ext_resource type="Shape3D" path="res://assets/levels/ship/ground/ground_1_1_shape.res" id="16_2ypwx"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/boulder_01.tscn" id="17_grob3"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/namaqualand_boulder_05.tscn" id="18_hg07j"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/namaqualand_boulder_02.tscn" id="19_h54sc"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coast/namaqualand_boulder_04.tscn" id="20_eoano"]
+[ext_resource type="PackedScene" path="res://scenes/environment/reef/sea_stack_a.tscn" id="21_8pnnr"]
+[ext_resource type="PackedScene" path="res://scenes/environment/reef/sea_stack_b.tscn" id="22_1cd0r"]
+[ext_resource type="PackedScene" path="res://scenes/environment/reef/sea_stack_c.tscn" id="23_50rye"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/container_open.tscn" id="24_yrc57"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/life_jacket.tscn" id="25_g56fl"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/lifebuoy.tscn" id="26_6a3y2"]
+[ext_resource type="Script" path="res://scripts/levels/checkpoint.gd" id="27_qtent"]
+[ext_resource type="Script" path="res://scripts/gadgets/gate_course.gd" id="28_7v35t"]
+[ext_resource type="Script" path="res://scripts/missions/mission_zone.gd" id="29_0fv8y"]
+[ext_resource type="Material" path="res://resources/materials/marker_beam.tres" id="30_e2376"]
+[ext_resource type="Script" path="res://scripts/environment/floating_prop.gd" id="31_hohg0"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/ocean_buoy.tscn" id="32_i177b"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/container_a.tscn" id="33_nunck"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/container_b.tscn" id="34_xwvxc"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/container_c.tscn" id="35_cft1g"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/wooden_crate_02.tscn" id="36_tpgy7"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/barrel_01.tscn" id="37_muocb"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/barrel_03.tscn" id="38_7hrts"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/wooden_crate_01.tscn" id="39_h8poo"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/plastic_crate_02.tscn" id="40_jw6fc"]
+[ext_resource type="Script" path="res://scripts/gadgets/rocking_platform.gd" id="41_43gv3"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/ship_hull.res" id="42_gl45g"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/steel_ramp_4x6.res" id="43_lxw75"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/winch.res" id="44_0uolf"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/bollard.res" id="45_0qcrl"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/railing_4m.res" id="46_nhmwo"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/ship_crane.res" id="47_7v2vu"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/lifeboat.res" id="48_d7llw"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/hatch.res" id="49_6nyky"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/container_c.res" id="50_thvtj"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/container_a.res" id="51_hqpxm"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/old_military_crate.res" id="52_rp0j6"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/wooden_military_crate.res" id="53_30kbu"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/wooden_crate_02.res" id="54_t0np7"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/wooden_crate_01.res" id="55_ibxwf"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/barrel_01.res" id="56_1hbtj"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/barrel_03.res" id="57_0niy2"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/light_mast.res" id="58_skg00"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/container_b.res" id="59_kvnay"]
+[ext_resource type="Script" path="res://scripts/gadgets/gate.gd" id="60_vjpx4"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/bars_4x4.res" id="61_kvuxs"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/health_pickup.tscn" id="62_a3i28"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/container_open.res" id="63_7t72l"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/barrel_02.res" id="64_3di67"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/portable_generator.res" id="65_ded0l"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/stamina_pickup.tscn" id="66_4rx4f"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/ship_mast.res" id="67_q3j5f"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/ship_bridge.res" id="68_ibmnh"]
+[ext_resource type="Script" path="res://scripts/gadgets/breakable_target.gd" id="69_dy4km"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/transmitter.res" id="70_m0h1r"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/transmitter_intact.res" id="71_54fow"]
+[ext_resource type="Material" path="res://resources/materials/signal_beam.tres" id="72_ynp0n"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/transmitter_broken.res" id="73_5up1g"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/collectible.tscn" id="74_usx8w"]
+[ext_resource type="PackedScene" path="res://scenes/effects/persistent/smoke_column.tscn" id="75_0r3wr"]
+[ext_resource type="PackedScene" path="res://scenes/effects/persistent/deck_fire.tscn" id="76_scpro"]
+[ext_resource type="PackedScene" path="res://scenes/effects/persistent/spark_burst_loop.tscn" id="77_2w3cg"]
+[ext_resource type="PackedScene" path="res://scenes/effects/persistent/sinking_foam.tscn" id="78_ucico"]
+[ext_resource type="NavigationMesh" path="res://assets/levels/ship/navigation.res" id="79_6gowv"]
+[ext_resource type="Script" path="res://scripts/missions/encounter.gd" id="80_d5kyg"]
+[ext_resource type="Script" path="res://scripts/missions/enemy_spawn.gd" id="81_y3syf"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/operative.tscn" id="82_h6082"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sentinel_drone.tscn" id="83_ipv7v"]
+[ext_resource type="PackedScene" path="res://scenes/gadgets/canister.tscn" id="84_prgmu"]
+[ext_resource type="PackedScene" path="res://scenes/gadgets/loose_crate.tscn" id="85_aj6v4"]
+[ext_resource type="Material" path="res://resources/materials/deep_beam.tres" id="86_h4y5a"]
+[ext_resource type="PackedScene" path="res://scenes/environment/reef/reef_mound_b.tscn" id="87_q6luj"]
+[ext_resource type="PackedScene" path="res://scenes/environment/reef/crystal_large.tscn" id="88_8s8ux"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="89_x0535"]
+[ext_resource type="PackedScene" path="res://scenes/player/third_person_camera.tscn" id="90_uuhmu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_ui.tscn" id="91_qqqcg"]
+[ext_resource type="Script" path="res://scripts/missions/mission_runner.gd" id="92_67xyv"]
+[ext_resource type="Resource" path="res://resources/missions/ship.tres" id="93_qvyl6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8cni0"]
+size = Vector3(1600, 4, 1600)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o6825"]
+size = Vector3(560, 80, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bkw4y"]
+size = Vector3(560, 80, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_65xjn"]
+size = Vector3(440, 80, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_umud7"]
+size = Vector3(440, 80, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l42su"]
+size = Vector3(15, 16, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_75nbo"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u3ajh"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jt2hs"]
+size = Vector3(15, 16, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lufru"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_77k7m"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f6pj7"]
+size = Vector3(15, 16, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lik2d"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nfmdg"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5jam"]
+size = Vector3(15, 16, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fuyd3"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6lc1a"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_evmly"]
+size = Vector3(15, 16, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cmdft"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_csrel"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfuwg"]
+size = Vector3(15, 16, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b7md1"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4ifi7"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l4cy8"]
+size = Vector3(15, 16, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_43a6j"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mw8kn"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 22.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jn6dr"]
+points = PackedVector3Array(8, 6, 34, 8, -4, 34, 8, 6, -22, -8, 6, 34, -8, -4, 34, 8, -4, -22, -8, 6, -22, -8, -4, -22)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_31bie"]
+points = PackedVector3Array(8, 6, -22, 7.6883316, 2.4996085, -22, 7.7118244, 6, -28, -8, 6, -22, 6.5716524, -1.000783, -22, 6.581049, 2.4996085, -28, -7.713391, 6, -28, -7.689898, 2.4996085, -22, 3.8151922, -4, -22, 2.6233358, -4, -28, 4.9506655, -1.000783, -28, -6.5826154, 2.4996085, -28, -6.5732183, -1.000783, -22, -3.8167582, -4, -22, -2.6249022, -4, -28, -4.952232, -1.000783, -28)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oaww2"]
+points = PackedVector3Array(-7.71285, 5.9, -28, -7.4128256, 5.9, -28, -8, 5.9, -22, -7.71285, 7.3, -28, -7.4128256, 7.3, -28, -7.700033, 5.9, -22, -8, 7.3, -22, -7.700033, 7.3, -22)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_t3jnp"]
+points = PackedVector3Array(7.4128256, 5.9, -28, 7.7127924, 5.9, -28, 7.6999755, 5.9, -22, 7.4128256, 7.3, -28, 7.7127924, 7.3, -28, 8, 5.9, -22, 7.6999755, 7.3, -22, 8, 7.3, -22)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ba6n0"]
+points = PackedVector3Array(7.7128263, 6, -28, 6.5818734, 2.4996085, -28, 6.7691073, 6, -33, -7.7128253, 6, -28, 4.949618, -1.000783, -28, 5.005486, 2.4996085, -33, -6.7706165, 6, -33, -6.5833826, 2.4996085, -28, 2.6242938, -4, -28, 1.4963613, -4, -33, 3.210155, -1.000783, -33, -5.0069942, 2.4996085, -33, -4.951126, -1.000783, -28, -2.625803, -4, -28, -1.49787, -4, -33, -3.2116637, -1.000783, -33)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r70ny"]
+points = PackedVector3Array(-6.769957, 5.9, -33, -6.4699426, 5.9, -33, -7.7128253, 5.9, -28, -6.769957, 7.3, -33, -6.4699426, 7.3, -33, -7.4129324, 5.9, -28, -7.7128253, 7.3, -28, -7.4129324, 7.3, -28)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_t8yuw"]
+points = PackedVector3Array(6.4699426, 5.9, -33, 6.7698355, 5.9, -33, 7.412811, 5.9, -28, 6.4699426, 7.3, -33, 6.7698355, 7.3, -33, 7.7128253, 5.9, -28, 7.412811, 7.3, -28, 7.7128253, 7.3, -28)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f3j8v"]
+points = PackedVector3Array(6.7699413, 6, -33, 5.005887, 2.4996085, -33, 0.5155649, -4, -37, 5.410122, 6, -37, -6.7699423, 6, -33, 3.210023, -1.000783, -33, 1.4963322, -4, -33, -0.516891, -4, -37, -5.4114475, 6, -37, -5.0072126, 2.4996085, -33, -1.4976578, -4, -33, -3.211349, -1.000783, -33)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x3713"]
+points = PackedVector3Array(-5.110583, 7.3, -37, -5.110583, 5.9, -37, -5.4105864, 7.3, -37, -6.470101, 7.3, -33, -6.470101, 5.9, -33, -5.4105864, 5.9, -37, -6.7699423, 7.3, -33, -6.7699423, 5.9, -33)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_l18wi"]
+points = PackedVector3Array(6.7699423, 7.3, -33, 6.7699423, 5.9, -33, 5.410424, 7.3, -37, 6.4699388, 7.3, -33, 6.4699388, 5.9, -33, 5.410424, 5.9, -37, 5.110583, 7.3, -37, 5.110583, 5.9, -37)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2mbjx"]
+points = PackedVector3Array(5.4095244, 6, -37, 0.5147896, -4, -37, 0.004237175, -4, -39.0001, 3.7158046, 6, -40.5, -5.410583, 6, -37, -0.51584816, -4, -37, 0.009533405, -1.000783, -40.463684, -0.0052957535, -4, -39.0001, 1.4861102, 2.4996085, -40.5, -3.7168627, 6, -40.5, -0.010591984, -1.000783, -40.463684, -1.4871686, 2.4996085, -40.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_85mf7"]
+points = PackedVector3Array(-3.4167309, 7.3, -40.5, -3.4167309, 5.9, -40.5, -3.7165406, 7.3, -40.5, -5.110773, 7.3, -37, -5.110773, 5.9, -37, -3.7165406, 5.9, -40.5, -5.410583, 7.3, -37, -5.410583, 5.9, -37)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rx0bo"]
+points = PackedVector3Array(5.410388, 7.3, -37, 5.410388, 5.9, -37, 3.7163453, 7.3, -40.5, 5.110578, 7.3, -37, 5.110578, 5.9, -37, 3.7163453, 5.9, -40.5, 3.4165356, 7.3, -40.5, 3.4165356, 5.9, -40.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_labmm"]
+points = PackedVector3Array(-3.7165356, 6, -40.500294, -1.8568126, 6, -43.5, -0.005820751, -4, -39, 3.7165356, 6, -40.500294, 1.8560853, 6, -43.5, -0.013096571, 2.4996085, -42.998726, 0.005093336, -4, -39, 0.012369156, 2.4996085, -42.998726)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_o7uhh"]
+points = PackedVector3Array(-1.5562248, 7.3, -43.5, -1.5562248, 5.9, -43.5, -1.8562914, 7.3, -43.5, -3.4166803, 7.3, -40.5, -3.4166803, 5.9, -40.5, -1.8562914, 5.9, -43.5, -3.7165356, 7.3, -40.5, -3.7165356, 5.9, -40.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ov6f4"]
+points = PackedVector3Array(3.7165356, 7.3, -40.5, 3.7165356, 5.9, -40.5, 1.8560802, 7.3, -43.5, 3.416469, 7.3, -40.5, 3.416469, 5.9, -40.5, 1.8560802, 5.9, -43.5, 1.556225, 7.3, -43.5, 1.556225, 5.9, -43.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2olvr"]
+points = PackedVector3Array(0.005087614, -4, -39, -0.005450964, -4, -39, 0.31615412, 6, -45.6, 1.8562249, 6, -43.50035, -1.8562249, 6, -43.50035, -0.3165176, 6, -45.6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fxf04"]
+points = PackedVector3Array(-0.016274929, 7.3, -45.6, -0.016274929, 5.9, -45.6, -0.31632948, 7.3, -45.6, -1.5563505, 7.3, -43.5, -1.5563505, 5.9, -43.5, -0.31632948, 5.9, -45.6, -1.8562249, 7.3, -43.5, -1.8562249, 5.9, -43.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_h6o2o"]
+points = PackedVector3Array(1.8562249, 7.3, -43.5, 1.8562249, 5.9, -43.5, 0.31614935, 7.3, -45.6, 1.5561703, 7.3, -43.5, 1.5561703, 5.9, -43.5, 0.31614935, 5.9, -45.6, 0.016274983, 7.3, -45.6, 0.016274983, 5.9, -45.6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c4b04"]
+points = PackedVector3Array(-8, -4, 34, -2.5000005, -4, 34, -8, -4, 46, -8, 6, 34, -2.5000005, 6, 34, -2.5000005, -4, 46, -8, 6, 46, -2.5000005, 6, 46)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mwfmc"]
+points = PackedVector3Array(-8, 5.9500003, -22, -7.7, 5.9500003, -22, -8, 5.9500003, 46, -8, 7.15, -22, -7.7, 7.15, -22, -7.7, 5.9500003, 46, -8, 7.15, 46, -7.7, 7.15, 46)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xyxhp"]
+points = PackedVector3Array(2.5, -4, 34, 7.9999995, -4, 34, 2.5, -4, 46, 2.5, 6, 34, 7.9999995, 6, 34, 7.9999995, -4, 46, 2.5, 6, 46, 7.9999995, 6, 46)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dcrcf"]
+points = PackedVector3Array(7.7, 5.9500003, -22, 8, 5.9500003, -22, 7.7, 5.9500003, 46, 7.7, 7.15, -22, 8, 7.15, -22, 8, 5.9500003, 46, 7.7, 7.15, 46, 8, 7.15, 46)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nkj63"]
+points = PackedVector3Array(-2.5, -4, 34, 2.5, -4, 34, -2.5, -4, 46, -2.5, 6, 34, 2.5, 6, 34, 2.5, -4, 46, -2.5, 0.5996475, 46, 2.5, 0.5996475, 46)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ch2rp"]
+points = PackedVector3Array(2, -0.00014004111, 3, -2, -0.00014004111, 3, 2, -0.18461537, 2.92267, 2, 2.5, -3.000188, -2, 2.5, -3.000188, -2, -0.18461537, 2.92267, 2, 2.315262, -3.076923, -2, 2.315262, -3.076923)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7jr1p"]
+points = PackedVector3Array(-1.3, 0, -0.75, -1.3, 1.399863, -0.75, 1.3, 0, -0.75, -1.3, 0, 0.75, -1.3, 1.399863, 0.75, 1.3, 1.399863, -0.75, 1.3, 0, 0.75, 1.3, 1.399863, 0.75)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sys22"]
+points = PackedVector3Array(0.699863, 0.665, 0.225, 0.699863, 0.665, -0.225, -0.7, 0.665, 0.225, 0.699863, -0.004999995, 0.225, 0.699863, -0.004999995, -0.225, -0.7, 0.665, -0.225, -0.7, -0.004999995, 0.225, -0.7, -0.004999995, -0.225)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3f7nc"]
+points = PackedVector3Array(2, 1.12, 0.04, 2, 1.12, -0.04, -2, 1.12, 0.04, 2, 0, 0.04, 2, 0, -0.04, -2, 1.12, -0.04, -2, 0, 0.04, -2, 0, -0.04)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8cwit"]
+points = PackedVector3Array(-0.85, 0, 0, -0.7361786, 0, -0.425, -0.7361786, 0, 0.42500007, -0.85, 3.6, 0, -0.7361786, 3.6, -0.425, -0.425, 0, -0.7361786, -0.425, 0, 0.7360122, -0.7361786, 3.6, 0.42500007, -0.425, 3.6, -0.7361786, 0, 0, -0.85, 0, 0, 0.85, -0.425, 3.6, 0.7360122, 0, 3.6, -0.85, 0.42500007, 0, -0.7361786, 0.42500007, 0, 0.7360122, 0, 3.6, 0.85, 0.42500007, 3.6, -0.7361786, 0.7360122, 0, -0.425, 0.7360122, 0, 0.42500007, 0.42500007, 3.6, 0.7360122, 0.7360122, 3.6, -0.425, 0.85, 0, 0, 0.7360122, 3.6, 0.42500007, 0.85, 3.6, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v56aj"]
+points = PackedVector3Array(1.2, 5.7999997, 1.5997261, 1.2, 3.6, 1.5997261, 1.2, 5.7999997, -1.1999999, -1.2, 5.7999997, 1.5997261, -1.2, 3.6, 1.5997261, 1.2, 3.6, -1.1999999, -1.2, 5.7999997, -1.1999999, -1.2, 3.6, -1.1999999)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fuqxi"]
+points = PackedVector3Array(3, 3.5500002, 0.25, 3, 3.5500002, -2.05, -3, 3.5500002, 0.25, 3, 1.2500001, 0.25, 3, 1.2500001, -2.05, -3, 3.5500002, -2.05, -3, 1.2500001, 0.25, -3, 1.2500001, -2.05)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a8kcx"]
+points = PackedVector3Array(-1.75, 3.6, 1.1, -2.05, 3.6, 1.1, -1.75, 0, 1.1, -1.75, 3.6, 0.29999998, -2.05, 3.6, 0.29999998, -2.05, 0, 1.1, -1.75, 0, 0.29999998, -2.05, 0, 0.29999998)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a4f33"]
+points = PackedVector3Array(2.05, 3.6, 1.1, 1.75, 3.6, 1.1, 2.05, 0, 1.1, 2.05, 3.6, 0.29999998, 1.75, 3.6, 0.29999998, 1.75, 0, 1.1, 2.05, 0, 0.29999998, 1.75, 0, 0.29999998)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0unyh"]
+points = PackedVector3Array(-2.55, 0, -2.05, -2.55, 0.9, -2.05, 2.55, 0, -2.05, -2.55, 0, 2.05, -2.55, 0.9, 2.05, 2.55, 0.9, -2.05, 2.55, 0, 2.05, 2.55, 0.9, 2.05)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1te3a"]
+points = PackedVector3Array(3.05, 2.6, 1.22, 3.05, 2.6, -1.22, -3.05, 2.6, 1.22, 3.05, 0, 1.22, 3.05, 0, -1.22, -3.05, 2.6, -1.22, -3.05, 0, 1.22, -3.05, 0, -1.22)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e8k17"]
+points = PackedVector3Array(3.05, 2.6, 1.22, 3.05, 2.6, -1.22, -3.05, 2.6, 1.22, 3.05, 0, 1.22, 3.05, 0, -1.22, -3.05, 2.6, -1.22, -3.05, 0, 1.22, -3.05, 0, -1.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dv6my"]
+size = Vector3(3.6314216, 0.6008232, 1.9490663)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3jygn"]
+size = Vector3(2.484131, 0.92939955, 1.0395572)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44h50"]
+size = Vector3(0.6349212, 0.55674547, 1.399591)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c3sk2"]
+size = Vector3(0.99032754, 0.41954195, 0.4907445)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e06mg"]
+points = PackedVector3Array(0.2650356, 0.85704666, 0.069469705, -0.26786372, 0.025203777, -0.06039965, -0.25565153, 0.023901647, -0.09956505, 0.2650356, 0.022953328, 0.069469705, -0.07375739, 0.85654217, 0.2647124, -0.06044833, 0.8547725, -0.26784855, 0.13300107, 0.028110914, -0.24022427, 0.069517985, 0.022976827, 0.26502052, -0.26786372, 0.85479623, -0.06039965, -0.21373059, 0.029501088, 0.17100286, 0.23784164, 0.8551539, -0.13828997, 0.1590934, 0.8528285, 0.22360541, -0.09962954, 0.023849037, -0.25563142, -0.25204188, 0.85017383, 0.106768556, 0.26473066, 0.023429312, -0.07365782, -0.21265699, 0.8484161, -0.174343, 0.056147337, 0.85492086, -0.2679436, -0.07375739, 0.02345783, 0.2647124, 0.22360541, 0.027171485, 0.15909338, -0.2679344, 0.025093442, 0.05619735, -0.17571482, 0.8515472, 0.21005273, 0.056147337, 0.025079118, -0.2679436, 0.069517985, 0.8570232, 0.26502052, -0.17434812, 0.03169317, -0.21265188, 0.17097716, 0.85043794, -0.21375065, 0.21005273, 0.028452817, -0.17571484, 0.26473066, 0.85657066, -0.07365782, -0.09962954, 0.856151, -0.25563142, -0.13833143, 0.024878388, 0.23782296, 0.22360541, 0.8528285, 0.15909338, 0.1590934, 0.02717148, 0.22360541, -0.2679344, 0.85490656, 0.05619735)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xn5ln"]
+points = PackedVector3Array(-0.30348104, 0.31339896, -0.05692429, -0.29422665, 0.016078964, -0.099947385, 0.01468871, 0.91995466, -0.31435677, 0.25141543, 0.019223858, -0.18296126, 0.02865887, 0.014299049, 0.3083425, -0.20941323, 0.9132708, 0.23625588, -0.25484082, 0.9194209, -0.18617132, -0.09696725, 0.019464789, -0.29430488, 0.26896602, 0.013227487, 0.15360457, 0.14249559, 0.919437, 0.28201735, -0.25287265, 0.014671224, 0.18131384, 0.2986413, 0.91955984, -0.10105053, -0.30985272, 0.9167491, 0.054644506, 0.15238681, 0.32732904, -0.2777747, -0.083395936, 0.6190895, 0.30607918, 0.3077823, 0.32571152, -0.07151893, 0.18319106, 0.91488045, -0.25464785, -0.13938904, 0.017372323, 0.27819306, 0.09794642, 0.020031517, -0.293933, -0.13971129, 0.91425157, -0.28233457, -0.19620863, 0.01552721, -0.24070615, 0.19874848, 0.012243054, 0.2389541, -0.04205429, 0.9200703, 0.3109394, -0.29500964, 0.0148857655, 0.09677196, 0.26667687, 0.9135095, 0.16633704, 0.31317165, 0.91997176, 0.04078698, 0.29509342, 0.016439212, 0.09643217, -0.29800043, 0.92026436, -0.10120454, -0.2814031, 0.9164413, 0.13919854, 0.084458426, 0.32550806, 0.3059301, 0.28219616, 0.014647279, -0.12846728, -0.0695131, 0.3252437, -0.31000882)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wkfui"]
+points = PackedVector3Array(0, 0, -0.34, -0.17, 0, -0.2944714, 0, 0.3, -0.34, 0.16999999, 0, -0.2944714, -0.17, 0.3, -0.2944714, -0.2944714, 0, -0.17, 0.16999999, 0.3, -0.2944714, 0.2944049, 0, -0.17, -0.2944714, 0.3, -0.17, -0.34, 0, 0, 0.2944049, 0.3, -0.17, 0.34, 0, 0, -0.34, 0.3, 0, -0.2944714, 0, 0.16999999, 0.34, 0.3, 0, 0.2944049, 0, 0.16999999, -0.2944714, 0.3, 0.16999999, -0.17, 0, 0.2944049, 0.2944049, 0.3, 0.16999999, 0.16999999, 0, 0.2944049, -0.17, 0.3, 0.2944049, 0, 0, 0.34, 0.16999999, 0.3, 0.2944049, 0, 0.3, 0.34)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bckq5"]
+points = PackedVector3Array(-0.1, 0, -0.1, -0.1, 0, 0.1, -0.1, 5.7994328, -0.1, 0.1, 0, -0.1, 0.1, 0, 0.1, -0.1, 5.7994328, 0.1, 0.1, 5.7994328, -0.1, 0.1, 5.7994328, 0.1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3mudj"]
+points = PackedVector3Array(3.05, 2.6, 1.22, 3.05, 2.6, -1.22, -3.05, 2.6, 1.22, 3.05, 0, 1.22, 3.05, 0, -1.22, -3.05, 2.6, -1.22, -3.05, 0, 1.22, -3.05, 0, -1.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pwlcp"]
+size = Vector3(4, 4, 0.24)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vbcf8"]
+points = PackedVector3Array(3.77, -1.859665e-05, 0.97, 3.77, -0.1, 0.97, 3.77, -1.859665e-05, -0.97, 3.019992, 0.17000002, 0.97, 2.95, -0.1, 0.97, 3.77, -0.1, -0.97, 3.019992, 0.17000002, -0.97, 2.95, 0.17000002, 0.97, 2.95, -0.1, -0.97, 2.95, 0.17000002, -0.97)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xhb6j"]
+points = PackedVector3Array(-3.05, 0, -1.22, -3.05, 0.17, -1.22, 3.05, 0, -1.22, -3.05, 0, 1.22, -3.05, 0.17, 1.22, 3.05, 0.17, -1.22, 3.05, 0, 1.22, 3.05, 0.17, 1.22)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v6wct"]
+points = PackedVector3Array(-3.05, 2.5, -1.22, -3.05, 2.6, -1.22, 3.05, 2.5, -1.22, -3.05, 2.5, 1.22, -3.05, 2.6, 1.22, 3.05, 2.6, -1.22, 3.05, 2.5, 1.22, 3.05, 2.6, 1.22)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vbejq"]
+points = PackedVector3Array(3.05, 2.6, 1.2199999, 3.05, 2.6, 1.12, -3.05, 2.6, 1.2199999, 3.05, 0, 1.2199999, 3.05, 0, 1.12, -3.05, 2.6, 1.12, -3.05, 0, 1.2199999, -3.05, 0, 1.12)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_han2f"]
+points = PackedVector3Array(3.05, 2.6, -1.12, 3.05, 2.6, -1.2199999, -3.05, 2.6, -1.12, 3.05, 0, -1.12, 3.05, 0, -1.2199999, -3.05, 2.6, -1.2199999, -3.05, 0, -1.12, -3.05, 0, -1.2199999)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_knavr"]
+points = PackedVector3Array(-2.95, 2.6, 1.22, -3.05, 2.6, 1.22, -2.95, 0, 1.22, -2.95, 2.6, -1.22, -3.05, 2.6, -1.22, -3.05, 0, 1.22, -2.95, 0, -1.22, -3.05, 0, -1.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_auwu0"]
+size = Vector3(2.484131, 0.92939955, 1.0395572)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e72vf"]
+size = Vector3(3.6314216, 0.6008232, 1.9490663)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kprqy"]
+size = Vector3(0.6349212, 0.55674547, 1.399591)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_30x1r"]
+size = Vector3(0.99032754, 0.41954195, 0.4907445)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yugpw"]
+points = PackedVector3Array(0.23677169, 0.6369095, 0.05463241, -0.2371796, 0.13661073, -0.010968657, -0.22248292, 0.099139385, -0.06332235, -0.14446461, 0.84813994, -0.15584172, -0.06632461, 0.85357594, 0.20224568, 0.19928817, 0.015520262, -0.050863575, 0.039831456, 0.044572547, 0.21300504, 0.065710016, 0.217669, -0.23331909, 0.1588253, 0.84941787, -0.14311801, -0.20801799, 0.68738323, 0.119359806, -0.0922042, 0.01661256, -0.18299949, -0.13093929, 0.019776834, 0.15971273, 0.120612785, 0.8543884, 0.17588107, 0.18214338, 0.16725078, 0.1579917, -0.0522579, 0.6766308, -0.23458932, -0.21261865, 0.85262513, -0.0110836495, 0.19534564, 0.17999843, -0.14085336, -0.03899869, 0.17765073, 0.23829578, -0.12948774, 0.2192756, -0.20557791, 0.039538685, 0.6754318, 0.23767875, -0.235069, 0.62303793, -0.06316112, -0.18100151, 0.15510604, 0.15760343, 0.027040683, 0.85416555, -0.21156663, -0.090830274, 0.6745178, 0.22371973, 0.092799775, 0.01703955, -0.18281277, 0.23682989, 0.19044852, -0.05035642, 0.22401394, 0.75570077, -0.050434563, 0.14315939, 0.686653, -0.19260734, 0.19779791, 0.8613, 0.015273998, 0.22499488, 0.096421875, 0.05495407, 0.18177532, 0.68621165, 0.1576762, 0.0911872, 0.16728362, 0.22291292)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c0jnm"]
+size = Vector3(0.8171087, 0.57606417, 0.5642385)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4tsd6"]
+size = Vector3(2.3599246, 0.88292956, 0.98757935)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hc08n"]
+size = Vector3(2.3599246, 0.88292956, 0.98757935)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5xwl2"]
+size = Vector3(2.3599246, 0.88292956, 0.98757935)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_531h1"]
+size = Vector3(2.3599246, 0.88292956, 0.98757935)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gsrxf"]
+size = Vector3(4, 4, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_608sc"]
+size = Vector3(2.6, 9, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2n24g"]
+size = Vector3(5, 0.25, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ag45d"]
+size = Vector3(1.6, 9, 1.6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yru2l"]
+points = PackedVector3Array(-6.6, 0, -6.1, -6.6, 3, -6.1, 6.6, 0, -6.1, -6.6, 0, 6.1, -6.6, 3, 6.1, 6.6, 3, -6.1, 6.6, 0, 6.1, 6.6, 3, 6.1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_owsb4"]
+points = PackedVector3Array(-7.1, 2.92, -6.5, -7.1, 3.08, -6.5, 7.1, 2.92, -6.5, -7.1, 2.92, 6.499999, -7.1, 3.08, 6.499999, 7.1, 3.08, -6.5, 7.1, 2.92, 6.499999, 7.1, 3.08, 6.499999)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dtt13"]
+points = PackedVector3Array(-6, 3, -4.6, -6, 5.8, -4.6, 6, 3, -4.6, -6, 3, 5.4, -6, 5.8, 5.4, 6, 5.8, -4.6, 6, 3, 5.4, 6, 5.8, 5.4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0ur7c"]
+points = PackedVector3Array(-6.7, 5.7200003, -5.1, -6.7, 5.88, -5.1, 6.7, 5.7200003, -5.1, -6.7, 5.7200003, 5.899999, -6.7, 5.88, 5.899999, 6.7, 5.88, -5.1, 6.7, 5.7200003, 5.899999, 6.7, 5.88, 5.899999)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e2qyg"]
+points = PackedVector3Array(-6.6, 5.75, -4.5, -6.6, 9.05, -4.5, 6.6, 5.75, -4.5, -6.6, 5.75, 3.3000002, -6.6, 9.05, 3.3000002, 6.6, 9.05, -4.5, 6.6, 5.75, 3.3000002, 6.6, 9.05, 3.3000002)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bseud"]
+points = PackedVector3Array(-1.35, 5.8, 2.3999999, -1.35, 5.8, 4.8, -1.35, 10.8, 2.3999999, 1.35, 5.8, 2.3999999, 1.35, 5.8, 4.8, -1.35, 10.8, 4.8, 1.35, 10.8, 2.3999999, 1.35, 10.8, 4.8)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4hg1l"]
+points = PackedVector3Array(-1.0151801, 3.1371787, 8.225, -1.0151801, 3.1371787, 6.975, -5.4531927, 0.06102941, 8.225, -0.94680786, 3.0386598, 8.225, -0.94680786, 3.0386598, 6.975, -5.4531927, 0.06102941, 6.975, -5.3852615, -0.037489414, 8.225, -5.3852615, -0.037489414, 6.975)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e6o2b"]
+points = PackedVector3Array(-1, 2.96, 6.3, -1, 3.08, 6.3, 1.4000001, 2.96, 6.3, -1, 2.96, 7.8, -1, 3.08, 7.8, 1.4000001, 3.08, 6.3, 1.4000001, 2.96, 7.8, 1.4000001, 3.08, 7.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8uf35"]
+top_radius = 1.4
+bottom_radius = 0.35
+height = 90.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vjgkf"]
+points = PackedVector3Array(-0.85, 0, 0, -0.7361786, 0, -0.425, -0.7361786, 0, 0.42500007, -0.85, 3, 0, -0.7361786, 3, -0.425, -0.425, 0, -0.7361786, -0.425, 0, 0.7360122, -0.7361786, 3, 0.42500007, -0.425, 3, -0.7361786, 0, 0, -0.85, 0, 0, 0.85, -0.425, 3, 0.7360122, 0, 3, -0.85, 0.42500007, 0, -0.7361786, 0.42500007, 0, 0.7360122, 0, 3, 0.85, 0.42500007, 3, -0.7361786, 0.7360122, 0, -0.425, 0.7360122, 0, 0.42500007, 0.42500007, 3, 0.7360122, 0.7360122, 3, -0.425, 0.85, 0, 0, 0.7360122, 3, 0.42500007, 0.85, 3, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ujiq"]
+size = Vector3(2.484131, 0.92939955, 1.0395572)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dso6x"]
+size = Vector3(15, 6, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8bd8u"]
+size = Vector3(26, 14, 26)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bpfxk"]
+top_radius = 3.0
+bottom_radius = 7.0
+height = 58.0
+cap_top = false
+cap_bottom = false
+
+[node name="Ship" type="Node3D" unique_id=626507690 node_paths=PackedStringArray("player", "mission")]
+script = ExtResource("1_0i2c3")
+level_id = &"ship"
+player = NodePath("Player")
+mission = NodePath("Mission")
+music = &"mus_ship"
+ambience = &"amb_storm"
+
+[node name="Lighting" parent="." unique_id=1691868184 instance=ExtResource("2_mfxgt")]
+
+[node name="Water" type="Node3D" parent="." unique_id=2030254879]
+script = ExtResource("3_vsgvo")
+size = Vector2(1600, 1600)
+depth = 70.0
+material = ExtResource("4_r2tv3")
+underwater_look = ExtResource("5_5oq1t")
+sea_state = ExtResource("6_d8b5x")
+
+[node name="SeaFloor" type="StaticBody3D" parent="." unique_id=1110282746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -66, 100)
+metadata/surface = "rock"
+
+[node name="Shape" type="CollisionShape3D" parent="SeaFloor" unique_id=1550553571]
+shape = SubResource("BoxShape3D_8cni0")
+
+[node name="Edges" type="Node3D" parent="." unique_id=1013042024]
+
+[node name="Current" type="Area3D" parent="Edges" unique_id=279227207]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -190, 0, 150)
+script = ExtResource("7_37kjl")
+strength = 60.0
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/Current" unique_id=998649811]
+shape = SubResource("BoxShape3D_o6825")
+
+[node name="Current2" type="Area3D" parent="Edges" unique_id=15469440]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 190, 0, 150)
+script = ExtResource("7_37kjl")
+strength = 60.0
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/Current2" unique_id=18828925]
+shape = SubResource("BoxShape3D_bkw4y")
+
+[node name="Current3" type="Area3D" parent="Edges" unique_id=822307098]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -150)
+script = ExtResource("7_37kjl")
+strength = 60.0
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/Current3" unique_id=921949679]
+shape = SubResource("BoxShape3D_65xjn")
+
+[node name="Current4" type="Area3D" parent="Edges" unique_id=1727026566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 420)
+script = ExtResource("7_37kjl")
+strength = 60.0
+
+[node name="Shape" type="CollisionShape3D" parent="Edges/Current4" unique_id=1187770164]
+shape = SubResource("BoxShape3D_umud7")
+
+[node name="Ground" type="Node3D" parent="." unique_id=952518663]
+
+[node name="Ground00" type="StaticBody3D" parent="Ground" unique_id=915847320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 340)
+metadata/surface = "rock"
+metadata/land = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground/Ground00" unique_id=1171628672]
+material_override = ExtResource("8_h1w6a")
+mesh = ExtResource("9_awk04")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground/Ground00" unique_id=512427869]
+shape = ExtResource("10_6vu5d")
+
+[node name="Ground10" type="StaticBody3D" parent="Ground" unique_id=309107905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 340)
+metadata/surface = "rock"
+metadata/land = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground/Ground10" unique_id=486421215]
+material_override = ExtResource("8_h1w6a")
+mesh = ExtResource("11_3f5tc")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground/Ground10" unique_id=1446537074]
+shape = ExtResource("12_s57o8")
+
+[node name="Ground01" type="StaticBody3D" parent="Ground" unique_id=211681135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 388)
+metadata/surface = "rock"
+metadata/land = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground/Ground01" unique_id=1357762455]
+material_override = ExtResource("8_h1w6a")
+mesh = ExtResource("13_algdx")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground/Ground01" unique_id=1518055016]
+shape = ExtResource("14_sy4f3")
+
+[node name="Ground11" type="StaticBody3D" parent="Ground" unique_id=2105331034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 388)
+metadata/surface = "rock"
+metadata/land = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground/Ground11" unique_id=91907895]
+material_override = ExtResource("8_h1w6a")
+mesh = ExtResource("15_kkcb2")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground/Ground11" unique_id=1553427864]
+shape = ExtResource("16_2ypwx")
+
+[node name="Rocks" type="Node3D" parent="." unique_id=1124028502]
+
+[node name="Boulder01" parent="Rocks" unique_id=2008228095 instance=ExtResource("17_grob3")]
+transform = Transform3D(-1.409539, 0, -0.51303023, 0, 1.5, 0, 0.51303023, 0, -1.409539, -11, -4.6777143, 346)
+
+[node name="Boulder02" parent="Rocks" unique_id=1234210114 instance=ExtResource("17_grob3")]
+transform = Transform3D(1.28025, 0, 0.22574262, 0, 1.3, 0, -0.22574262, 0, 1.28025, 11.5, -1.8807507, 350)
+
+[node name="NamaqualandBoulder05" parent="Rocks" unique_id=1960722498 instance=ExtResource("18_hg07j")]
+transform = Transform3D(0.19101305, 0, 1.0832886, 0, 1.1, 0, -1.0832886, 0, 0.19101305, 9.5, -4.3404326, 343)
+
+[node name="NamaqualandBoulder02" parent="Rocks" unique_id=561358079 instance=ExtResource("19_h54sc")]
+transform = Transform3D(0.9526279, 0, -0.5500002, 0, 1.1, 0, 0.5500002, 0, 0.9526279, -9, -10.540765, 339.5)
+
+[node name="Boulder03" parent="Rocks" unique_id=1058526179 instance=ExtResource("17_grob3")]
+transform = Transform3D(0.27783716, 0, 1.5756924, 0, 1.6, 0, -1.5756924, 0, 0.27783716, 14, 3.5196378, 359)
+
+[node name="NamaqualandBoulder04" parent="Rocks" unique_id=1120437553 instance=ExtResource("20_eoano")]
+transform = Transform3D(-1.299038, 0, 0.7500001, 0, 1.5, 0, -0.7500001, 0, -1.299038, 1.5, 2.711003, 364)
+
+[node name="SeaStackA" parent="Rocks" unique_id=2053871158 instance=ExtResource("21_8pnnr")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -46, 0, 338)
+
+[node name="SeaStackB" parent="Rocks" unique_id=437642523 instance=ExtResource("22_1cd0r")]
+transform = Transform3D(0.19101305, 0, 1.0832886, 0, 1.1, 0, -1.0832886, 0, 0.19101305, 48, 0, 328)
+
+[node name="SeaStackC" parent="Rocks" unique_id=1442455143 instance=ExtResource("23_50rye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 0, 250)
+
+[node name="SeaStackB2" parent="Rocks" unique_id=644174455 instance=ExtResource("22_1cd0r")]
+transform = Transform3D(-0.91925335, 0, 0.7713452, 0, 1.2, 0, -0.7713452, 0, -0.91925335, -70, 0, 236)
+
+[node name="SeaStackA2" parent="Rocks" unique_id=1598697847 instance=ExtResource("21_8pnnr")]
+transform = Transform3D(-0.84572333, 0, -0.30781814, 0, 0.9, 0, 0.30781814, 0, -0.84572333, -64, 0, 120)
+
+[node name="SeaStackC2" parent="Rocks" unique_id=1236154028 instance=ExtResource("23_50rye")]
+transform = Transform3D(0.59999996, 0, 1.0392306, 0, 1.2, 0, -1.0392306, 0, 0.59999996, 70, 0, 160)
+
+[node name="Washed" parent="Rocks" unique_id=1967598546 instance=ExtResource("24_yrc57")]
+transform = Transform3D(0.8806238, -0.085186005, 0.46609545, 0.15817249, 0.98012775, -0.119712204, -0.44663528, 0.17914489, 0.87659794, -6.5, 2.7828588, 355.5)
+
+[node name="LifeJacket" parent="Rocks" unique_id=854105619 instance=ExtResource("25_g56fl")]
+transform = Transform3D(0.76604444, -0.6411774, 0.045468993, 0, 0.0707372, 0.997495, -0.6427876, -0.76412547, 0.054187838, -2.6, 2.1293154, 351)
+
+[node name="Lifebuoy" parent="Rocks" unique_id=1931646350 instance=ExtResource("26_6a3y2")]
+transform = Transform3D(-0.1736482, -0.98234075, 0.06966254, 0, 0.0707372, 0.997495, -0.9848077, 0.1732132, -0.012283387, 3.2, 2.4796827, 353)
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=717429408]
+
+[node name="OpenSea" type="Marker3D" parent="Checkpoints" unique_id=646076898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2224483, 352)
+script = ExtResource("27_qtent")
+id = &"open_sea"
+
+[node name="Stern" type="Marker3D" parent="Checkpoints" unique_id=680802545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 30.5)
+script = ExtResource("27_qtent")
+id = &"stern"
+order = 1
+
+[node name="MidDeck" type="Marker3D" parent="Checkpoints" unique_id=936301984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 16.4)
+script = ExtResource("27_qtent")
+id = &"mid_deck"
+order = 2
+
+[node name="Bridge" type="Marker3D" parent="Checkpoints" unique_id=421313336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 5.2)
+script = ExtResource("27_qtent")
+id = &"bridge"
+order = 3
+
+[node name="Sea" type="Node3D" parent="." unique_id=2024188]
+
+[node name="ChaseRun" type="Node3D" parent="Sea" unique_id=1093560651]
+script = ExtResource("28_7v35t")
+
+[node name="Gate1" type="Area3D" parent="Sea/ChaseRun" unique_id=1859186697]
+transform = Transform3D(0.955779, 0, -0.29408586, 0, 1, 0, 0.29408586, 0, 0.955779, 4, 2, 312)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Sea/ChaseRun/Gate1" unique_id=1079641248]
+shape = SubResource("BoxShape3D_l42su")
+
+[node name="Active" type="Node3D" parent="Sea/ChaseRun/Gate1" unique_id=1201929468]
+
+[node name="Beam" type="MeshInstance3D" parent="Sea/ChaseRun/Gate1/Active" unique_id=1001988138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_75nbo")
+
+[node name="Light" type="OmniLight3D" parent="Sea/ChaseRun/Gate1/Active" unique_id=489465543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Beam2" type="MeshInstance3D" parent="Sea/ChaseRun/Gate1/Active" unique_id=3800038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_u3ajh")
+
+[node name="Light2" type="OmniLight3D" parent="Sea/ChaseRun/Gate1/Active" unique_id=230408106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Buoy" type="Node3D" parent="Sea/ChaseRun/Gate1" unique_id=1952363152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate1/Buoy" unique_id=1711844245 instance=ExtResource("32_i177b")]
+transform = Transform3D(1.3200595, 0, -1.0711876, 0, 1.7, 0, 1.0711876, 0, 1.3200595, 0, 0, 0)
+
+[node name="Buoy2" type="Node3D" parent="Sea/ChaseRun/Gate1" unique_id=770347753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate1/Buoy2" unique_id=1879826568 instance=ExtResource("32_i177b")]
+transform = Transform3D(1.691975, 0, 0.16498752, 0, 1.7, 0, -0.16498752, 0, 1.691975, 0, 0, 0)
+
+[node name="Gate2" type="Area3D" parent="Sea/ChaseRun" unique_id=1140696878]
+transform = Transform3D(0.99965394, 0, -0.026306683, 0, 1, 0, 0.026306683, 0, 0.99965394, 24, 2, 274)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Sea/ChaseRun/Gate2" unique_id=1437225288]
+shape = SubResource("BoxShape3D_jt2hs")
+
+[node name="Active" type="Node3D" parent="Sea/ChaseRun/Gate2" unique_id=1884280968]
+
+[node name="Beam" type="MeshInstance3D" parent="Sea/ChaseRun/Gate2/Active" unique_id=1322808414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_lufru")
+
+[node name="Light" type="OmniLight3D" parent="Sea/ChaseRun/Gate2/Active" unique_id=34377050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Beam2" type="MeshInstance3D" parent="Sea/ChaseRun/Gate2/Active" unique_id=55565821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_77k7m")
+
+[node name="Light2" type="OmniLight3D" parent="Sea/ChaseRun/Gate2/Active" unique_id=1714811555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Buoy" type="Node3D" parent="Sea/ChaseRun/Gate2" unique_id=1015591553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate2/Buoy" unique_id=1983142211 instance=ExtResource("32_i177b")]
+transform = Transform3D(0.8002018, 0, -1.4998925, 0, 1.7, 0, 1.4998925, 0, 0.8002018, 0, 0, 0)
+
+[node name="Buoy2" type="Node3D" parent="Sea/ChaseRun/Gate2" unique_id=612253836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate2/Buoy2" unique_id=1253658720 instance=ExtResource("32_i177b")]
+transform = Transform3D(-0.97254956, 0, -1.3943269, 0, 1.7, 0, 1.3943269, 0, -0.97254956, 0, 0, 0)
+
+[node name="Gate3" type="Area3D" parent="Sea/ChaseRun" unique_id=554429669]
+transform = Transform3D(0.8454889, 0, 0.533993, 0, 1, 0, -0.533993, 0, 0.8454889, 6, 2, 236)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Sea/ChaseRun/Gate3" unique_id=103057780]
+shape = SubResource("BoxShape3D_f6pj7")
+
+[node name="Active" type="Node3D" parent="Sea/ChaseRun/Gate3" unique_id=855284097]
+
+[node name="Beam" type="MeshInstance3D" parent="Sea/ChaseRun/Gate3/Active" unique_id=69558510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_lik2d")
+
+[node name="Light" type="OmniLight3D" parent="Sea/ChaseRun/Gate3/Active" unique_id=811702014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Beam2" type="MeshInstance3D" parent="Sea/ChaseRun/Gate3/Active" unique_id=1324345681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_nfmdg")
+
+[node name="Light2" type="OmniLight3D" parent="Sea/ChaseRun/Gate3/Active" unique_id=630824725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Buoy" type="Node3D" parent="Sea/ChaseRun/Gate3" unique_id=109257351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate3/Buoy" unique_id=328675235 instance=ExtResource("32_i177b")]
+transform = Transform3D(0.6007551, 0, -1.5903124, 0, 1.7, 0, 1.5903124, 0, 0.6007551, 0, 0, 0)
+
+[node name="Buoy2" type="Node3D" parent="Sea/ChaseRun/Gate3" unique_id=2014635138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate3/Buoy2" unique_id=902813271 instance=ExtResource("32_i177b")]
+transform = Transform3D(1.3926728, 0, -0.9749169, 0, 1.7, 0, 0.9749169, 0, 1.3926728, 0, 0, 0)
+
+[node name="Gate4" type="Area3D" parent="Sea/ChaseRun" unique_id=1490230320]
+transform = Transform3D(0.9883717, 0, 0.15205719, 0, 1, 0, -0.15205719, 0, 0.9883717, -24, 2, 198)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Sea/ChaseRun/Gate4" unique_id=1447451946]
+shape = SubResource("BoxShape3D_r5jam")
+
+[node name="Active" type="Node3D" parent="Sea/ChaseRun/Gate4" unique_id=743006978]
+
+[node name="Beam" type="MeshInstance3D" parent="Sea/ChaseRun/Gate4/Active" unique_id=1077734553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_fuyd3")
+
+[node name="Light" type="OmniLight3D" parent="Sea/ChaseRun/Gate4/Active" unique_id=25397915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Beam2" type="MeshInstance3D" parent="Sea/ChaseRun/Gate4/Active" unique_id=2071946993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_6lc1a")
+
+[node name="Light2" type="OmniLight3D" parent="Sea/ChaseRun/Gate4/Active" unique_id=1953391670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Buoy" type="Node3D" parent="Sea/ChaseRun/Gate4" unique_id=1606491236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate4/Buoy" unique_id=693403915 instance=ExtResource("32_i177b")]
+transform = Transform3D(1.2242461, 0, -1.1795006, 0, 1.7, 0, 1.1795006, 0, 1.2242461, 0, 0, 0)
+
+[node name="Buoy2" type="Node3D" parent="Sea/ChaseRun/Gate4" unique_id=347225139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate4/Buoy2" unique_id=622386083 instance=ExtResource("32_i177b")]
+transform = Transform3D(0.17037493, 0, 1.6914409, 0, 1.7, 0, -1.6914409, 0, 0.17037493, 0, 0, 0)
+
+[node name="Gate5" type="Area3D" parent="Sea/ChaseRun" unique_id=1571978685]
+transform = Transform3D(0.8709785, 0, -0.4913212, 0, 1, 0, 0.4913212, 0, 0.8709785, -6, 2, 158)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Sea/ChaseRun/Gate5" unique_id=1601756761]
+shape = SubResource("BoxShape3D_evmly")
+
+[node name="Active" type="Node3D" parent="Sea/ChaseRun/Gate5" unique_id=1924418752]
+
+[node name="Beam" type="MeshInstance3D" parent="Sea/ChaseRun/Gate5/Active" unique_id=569912430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_cmdft")
+
+[node name="Light" type="OmniLight3D" parent="Sea/ChaseRun/Gate5/Active" unique_id=990210576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Beam2" type="MeshInstance3D" parent="Sea/ChaseRun/Gate5/Active" unique_id=534725173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_csrel")
+
+[node name="Light2" type="OmniLight3D" parent="Sea/ChaseRun/Gate5/Active" unique_id=824706929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Buoy" type="Node3D" parent="Sea/ChaseRun/Gate5" unique_id=1325299816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate5/Buoy" unique_id=2038553850 instance=ExtResource("32_i177b")]
+transform = Transform3D(0.9419246, 0, -1.4151955, 0, 1.7, 0, 1.4151955, 0, 0.9419246, 0, 0, 0)
+
+[node name="Buoy2" type="Node3D" parent="Sea/ChaseRun/Gate5" unique_id=602502002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate5/Buoy2" unique_id=761549795 instance=ExtResource("32_i177b")]
+transform = Transform3D(-1.6335144, 0, 0.47077662, 0, 1.7, 0, -0.47077662, 0, -1.6335144, 0, 0, 0)
+
+[node name="Gate6" type="Area3D" parent="Sea/ChaseRun" unique_id=958126900]
+transform = Transform3D(0.9914543, 0, -0.13045451, 0, 1, 0, 0.13045451, 0, 0.9914543, 20, 2, 120)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Sea/ChaseRun/Gate6" unique_id=1638046593]
+shape = SubResource("BoxShape3D_dfuwg")
+
+[node name="Active" type="Node3D" parent="Sea/ChaseRun/Gate6" unique_id=656593828]
+
+[node name="Beam" type="MeshInstance3D" parent="Sea/ChaseRun/Gate6/Active" unique_id=380856113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_b7md1")
+
+[node name="Light" type="OmniLight3D" parent="Sea/ChaseRun/Gate6/Active" unique_id=2115456466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Beam2" type="MeshInstance3D" parent="Sea/ChaseRun/Gate6/Active" unique_id=593789137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_4ifi7")
+
+[node name="Light2" type="OmniLight3D" parent="Sea/ChaseRun/Gate6/Active" unique_id=668238878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Buoy" type="Node3D" parent="Sea/ChaseRun/Gate6" unique_id=219120062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate6/Buoy" unique_id=391413252 instance=ExtResource("32_i177b")]
+transform = Transform3D(0.9566824, 0, 1.4052612, 0, 1.7, 0, -1.4052612, 0, 0.9566824, 0, 0, 0)
+
+[node name="Buoy2" type="Node3D" parent="Sea/ChaseRun/Gate6" unique_id=1137824575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate6/Buoy2" unique_id=1537116626 instance=ExtResource("32_i177b")]
+transform = Transform3D(-1.3133081, 0, -1.0794544, 0, 1.7, 0, 1.0794544, 0, -1.3133081, 0, 0, 0)
+
+[node name="Gate7" type="Area3D" parent="Sea/ChaseRun" unique_id=644675905]
+transform = Transform3D(0.96152395, 0, 0.27472112, 0, 1, 0, -0.27472112, 0, 0.96152395, 4, 2, 82)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Sea/ChaseRun/Gate7" unique_id=456237854]
+shape = SubResource("BoxShape3D_l4cy8")
+
+[node name="Active" type="Node3D" parent="Sea/ChaseRun/Gate7" unique_id=396030457]
+
+[node name="Beam" type="MeshInstance3D" parent="Sea/ChaseRun/Gate7/Active" unique_id=639311330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_43a6j")
+
+[node name="Light" type="OmniLight3D" parent="Sea/ChaseRun/Gate7/Active" unique_id=228587852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Beam2" type="MeshInstance3D" parent="Sea/ChaseRun/Gate7/Active" unique_id=638794435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 11, 0)
+material_override = ExtResource("30_e2376")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_mw8kn")
+
+[node name="Light2" type="OmniLight3D" parent="Sea/ChaseRun/Gate7/Active" unique_id=668145298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 48.0
+distance_fade_length = 12.0
+omni_range = 12.0
+
+[node name="Buoy" type="Node3D" parent="Sea/ChaseRun/Gate7" unique_id=507732399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate7/Buoy" unique_id=1700209954 instance=ExtResource("32_i177b")]
+transform = Transform3D(-1.510215, 0, 0.7805452, 0, 1.7, 0, -0.7805452, 0, -1.510215, 0, 0, 0)
+
+[node name="Buoy2" type="Node3D" parent="Sea/ChaseRun/Gate7" unique_id=1388389420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -2, 0)
+script = ExtResource("31_hohg0")
+lift = -0.7
+active_distance = 220.0
+
+[node name="OceanBuoy" parent="Sea/ChaseRun/Gate7/Buoy2" unique_id=487918033 instance=ExtResource("32_i177b")]
+transform = Transform3D(-1.6972054, 0, 0.09743683, 0, 1.7, 0, -0.09743683, 0, -1.6972054, 0, 0, 0)
+
+[node name="Cargo" type="Node3D" parent="Sea" unique_id=1364955826]
+
+[node name="Adrift" type="Node3D" parent="Sea/Cargo" unique_id=2115848602]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 13, -1.5, 296)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift" unique_id=538079480 instance=ExtResource("33_nunck")]
+transform = Transform3D(0.99993056, -0.011782567, 0, 0.011432744, 0.97024274, 0.24186423, -0.0028497817, -0.24184744, 0.9703101, 0, 0, 0)
+
+[node name="Adrift2" type="Node3D" parent="Sea/Cargo" unique_id=1654124732]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 3, -1.5, 288)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift2" unique_id=237866557 instance=ExtResource("34_xwvxc")]
+transform = Transform3D(0.996582, 0.08260982, 0, -0.080304384, 0.96876985, -0.23459785, -0.019380085, 0.23379599, 0.9720925, 0, 0, 0)
+
+[node name="Adrift3" type="Node3D" parent="Sea/Cargo" unique_id=942749633]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 26, -1.5, 256)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift3" unique_id=782462214 instance=ExtResource("35_cft1g")]
+transform = Transform3D(0.98520386, -0.17138647, 0, 0.16815056, 0.9666025, -0.1934037, 0.033146776, 0.19054207, 0.9811193, 0, 0, 0)
+
+[node name="Adrift4" type="Node3D" parent="Sea/Cargo" unique_id=116766392]
+transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 12, -1.5, 250)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift4" unique_id=1087960372 instance=ExtResource("33_nunck")]
+transform = Transform3D(0.99278814, 0.11988189, 0, -0.11710891, 0.969824, -0.21383853, -0.025635367, 0.21229635, 0.97686905, 0, 0, 0)
+
+[node name="Adrift5" type="Node3D" parent="Sea/Cargo" unique_id=1031675000]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -8, -1.5, 222)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift5" unique_id=1263849477 instance=ExtResource("34_xwvxc")]
+transform = Transform3D(0.9890061, -0.1478748, 0, 0.14771254, 0.9879209, -0.04683271, 0.006925378, 0.046317838, 0.99890274, 0, 0, 0)
+
+[node name="Adrift6" type="Node3D" parent="Sea/Cargo" unique_id=1799605672]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -2, -1.5, 214)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift6" unique_id=1000126188 instance=ExtResource("35_cft1g")]
+transform = Transform3D(0.9981347, -0.061050884, 0, 0.05954453, 0.9735069, 0.22076848, -0.0134781115, -0.22035667, 0.97532624, 0, 0, 0)
+
+[node name="Adrift7" type="Node3D" parent="Sea/Cargo" unique_id=118850044]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -28, -1.5, 180)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift7" unique_id=1009692145 instance=ExtResource("33_nunck")]
+transform = Transform3D(0.99997246, 0.007420025, 0, -0.0074050436, 0.9979535, 0.06351432, 0.00047127786, -0.06351257, 0.99798095, 0, 0, 0)
+
+[node name="Adrift8" type="Node3D" parent="Sea/Cargo" unique_id=2068819505]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -12, -1.5, 178)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift8" unique_id=1750925532 instance=ExtResource("34_xwvxc")]
+transform = Transform3D(0.9979449, -0.06407826, 0, 0.064018525, 0.9970146, -0.043168418, 0.002766157, 0.043079704, 0.9990678, 0, 0, 0)
+
+[node name="Adrift9" type="Node3D" parent="Sea/Cargo" unique_id=1220553496]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 6, -1.5, 142)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift9" unique_id=39360795 instance=ExtResource("35_cft1g")]
+transform = Transform3D(0.9998918, -0.014709493, 0, 0.014683947, 0.9981553, -0.05890968, 0.00086653157, 0.058903307, 0.9982633, 0, 0, 0)
+
+[node name="Adrift10" type="Node3D" parent="Sea/Cargo" unique_id=1039768022]
+transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 16, -1.5, 138)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift10" unique_id=41916433 instance=ExtResource("33_nunck")]
+transform = Transform3D(0.99766195, 0.06834174, 0, -0.06788041, 0.9909274, -0.115996316, -0.00792739, 0.11572511, 0.99324965, 0, 0, 0)
+
+[node name="Adrift11" type="Node3D" parent="Sea/Cargo" unique_id=1231887849]
+transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, 8, -1.5, 104)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift11" unique_id=2042055727 instance=ExtResource("34_xwvxc")]
+transform = Transform3D(0.9998381, -0.017992748, 0, 0.01782869, 0.9907216, 0.13473265, -0.0024242105, -0.13471083, 0.990882, 0, 0, 0)
+
+[node name="Adrift12" type="Node3D" parent="Sea/Cargo" unique_id=1441157033]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 20, -1.5, 100)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift12" unique_id=275712538 instance=ExtResource("35_cft1g")]
+transform = Transform3D(0.98408467, -0.17770036, 0, 0.17750314, 0.9829925, -0.047100544, 0.008369784, 0.046350922, 0.99889016, 0, 0, 0)
+
+[node name="Adrift13" type="Node3D" parent="Sea/Cargo" unique_id=1135882227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -1.5, 92)
+script = ExtResource("31_hohg0")
+lift = -1.5
+reach = 4.0
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift13" unique_id=1060284109 instance=ExtResource("33_nunck")]
+transform = Transform3D(0.9819506, 0.18913779, 0, -0.18326187, 0.9514445, -0.24732265, -0.046778057, 0.24285862, 0.96893317, 0, 0, 0)
+
+[node name="Adrift14" type="Node3D" parent="Sea/Cargo" unique_id=168456946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.119793, -0.45, 290.20447)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift14" unique_id=1873009770 instance=ExtResource("36_tpgy7")]
+transform = Transform3D(1.2813469, 0.21943113, 0, -0.21878976, 1.2776017, 0.09932197, 0.016764872, -0.097896844, 1.2962002, 0, 0, 0)
+
+[node name="Adrift15" type="Node3D" parent="Sea/Cargo" unique_id=222111527]
+transform = Transform3D(0.6819984, 0, 0.7313537, 0, 1, 0, -0.7313537, 0, 0.6819984, -29.144733, -0.45, 272.44385)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift15" unique_id=754096548 instance=ExtResource("37_muocb")]
+transform = Transform3D(1.2980494, 0.07118541, 0, -0.069950074, 1.2755233, 0.24113682, 0.013204172, -0.24077502, 1.27744, 0, 0, 0)
+
+[node name="Adrift16" type="Node3D" parent="Sea/Cargo" unique_id=1355345045]
+transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, 22.626854, -0.45, 189.6834)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift16" unique_id=1443387767 instance=ExtResource("38_7hrts")]
+transform = Transform3D(1.2999564, -0.010633096, 0, 0.010570458, 1.2922987, -0.14089781, 0.0011524463, 0.14089312, 1.292342, 0, 0, 0)
+
+[node name="Adrift17" type="Node3D" parent="Sea/Cargo" unique_id=622843077]
+transform = Transform3D(-0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, -0.99026805, -5.061695, -0.45, 100.70896)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift17" unique_id=304315821 instance=ExtResource("39_h8poo")]
+transform = Transform3D(1.2990767, 0.048987873, 0, -0.04876125, 1.293067, 0.124900185, 0.0047066114, -0.12481147, 1.2939861, 0, 0, 0)
+
+[node name="Adrift18" type="Node3D" parent="Sea/Cargo" unique_id=1391794268]
+transform = Transform3D(-0.57357633, 0, -0.8191521, 0, 1, 0, 0.8191521, 0, -0.57357633, 30.353958, -0.45, 230.2343)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift18" unique_id=2091036417 instance=ExtResource("36_tpgy7")]
+transform = Transform3D(1.2875862, -0.17922506, 0, 0.17873752, 1.2840836, 0.09582331, -0.013210722, -0.09490829, 1.2964636, 0, 0, 0)
+
+[node name="Adrift19" type="Node3D" parent="Sea/Cargo" unique_id=742361176]
+transform = Transform3D(0.20791148, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.20791148, 22.526745, -0.45, 189.37328)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift19" unique_id=1639426112 instance=ExtResource("37_muocb")]
+transform = Transform3D(1.2974913, 0.08072358, 0, -0.08063607, 1.2960846, 0.060517922, 0.0037578645, -0.060401134, 1.2985905, 0, 0, 0)
+
+[node name="Adrift20" type="Node3D" parent="Sea/Cargo" unique_id=1993528977]
+transform = Transform3D(0.85716724, 0, -0.51503813, 0, 1, 0, 0.51503813, 0, 0.85716724, -1.2703781, -0.45, 203.84314)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift20" unique_id=466051561 instance=ExtResource("38_7hrts")]
+transform = Transform3D(1.286845, -0.18447234, 0, 0.17883074, 1.2474902, 0.31904182, -0.04527261, -0.31581333, 1.2602428, 0, 0, 0)
+
+[node name="Adrift21" type="Node3D" parent="Sea/Cargo" unique_id=2109035022]
+transform = Transform3D(0.9612617, 0, 0.2756374, 0, 1, 0, -0.2756374, 0, 0.9612617, -10.522036, -0.45, 101.52667)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift21" unique_id=900244073 instance=ExtResource("40_jw6fc")]
+transform = Transform3D(1.2853624, 0.1945337, 0, -0.19425976, 1.2835523, 0.06896656, 0.010320247, -0.06819002, 1.2981693, 0, 0, 0)
+
+[node name="Adrift22" type="Node3D" parent="Sea/Cargo" unique_id=478374470]
+transform = Transform3D(0.45399037, 0, 0.8910066, 0, 1, 0, -0.8910066, 0, 0.45399037, -26.170696, -0.45, 84.09786)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift22" unique_id=538055143 instance=ExtResource("39_h8poo")]
+transform = Transform3D(1.2997198, 0.026989894, 0, -0.02698985, 1.2997175, 0.0024269, 5.0385985e-05, -0.002426377, 1.2999977, 0, 0, 0)
+
+[node name="Adrift23" type="Node3D" parent="Sea/Cargo" unique_id=1712178041]
+transform = Transform3D(-0.3420204, 0, 0.93969256, 0, 1, 0, -0.93969256, 0, -0.3420204, -5.6439495, -0.45, 107.806625)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift23" unique_id=589244841 instance=ExtResource("36_tpgy7")]
+transform = Transform3D(1.2876338, -0.17888266, 0, 0.17886251, 1.2874888, 0.01950969, -0.0026845734, -0.019324105, 1.2998536, 0, 0, 0)
+
+[node name="Adrift24" type="Node3D" parent="Sea/Cargo" unique_id=61216966]
+transform = Transform3D(-0.920505, 0, 0.39073077, 0, 1, 0, -0.39073077, 0, -0.920505, 23.527752, -0.45, 254.11717)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift24" unique_id=2075237460 instance=ExtResource("37_muocb")]
+transform = Transform3D(1.2780417, -0.23792686, 0, 0.23226579, 1.2476329, 0.28189474, -0.051592562, -0.2771333, 1.2690686, 0, 0, 0)
+
+[node name="Adrift25" type="Node3D" parent="Sea/Cargo" unique_id=144219661]
+transform = Transform3D(-0.9135456, 0, -0.40673625, 0, 1, 0, 0.40673625, 0, -0.9135456, -11.421516, -0.45, 103.47759)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift25" unique_id=10224302 instance=ExtResource("38_7hrts")]
+transform = Transform3D(1.2946956, 0.11731643, 0, -0.11536487, 1.2731584, -0.23613264, -0.021309415, 0.23516914, 1.2783744, 0, 0, 0)
+
+[node name="Adrift26" type="Node3D" parent="Sea/Cargo" unique_id=1815839127]
+transform = Transform3D(-0.32556847, 0, -0.9455185, 0, 1, 0, 0.9455185, 0, -0.32556847, -11.548595, -0.45, 291.77954)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift26" unique_id=403988834 instance=ExtResource("40_jw6fc")]
+transform = Transform3D(1.294952, -0.11445148, 0, 0.11331036, 1.282041, -0.18311705, 0.016121553, 0.18240601, 1.2870384, 0, 0, 0)
+
+[node name="Adrift27" type="Node3D" parent="Sea/Cargo" unique_id=37286897]
+transform = Transform3D(0.4694714, 0, -0.8829477, 0, 1, 0, 0.8829477, 0, 0.4694714, 4.5269547, -0.45, 157.93256)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift27" unique_id=1796384321 instance=ExtResource("39_h8poo")]
+transform = Transform3D(1.2886945, 0.17107436, 0, -0.16888954, 1.2722362, -0.20710173, -0.027253691, 0.20530066, 1.2833973, 0, 0, 0)
+
+[node name="Adrift28" type="Node3D" parent="Sea/Cargo" unique_id=1329830493]
+transform = Transform3D(0.9659258, 0, -0.2588191, 0, 1, 0, 0.2588191, 0, 0.9659258, -23.724018, -0.45, 184.344)
+script = ExtResource("31_hohg0")
+lift = -0.45
+follow = 2.5
+active_distance = 130.0
+
+[node name="Model" parent="Sea/Cargo/Adrift28" unique_id=869625503 instance=ExtResource("36_tpgy7")]
+transform = Transform3D(1.2860727, 0.18978117, 0, -0.18556306, 1.2574881, -0.27256185, -0.039790083, 0.26964182, 1.2711058, 0, 0, 0)
+
+[node name="Ship" type="Node3D" parent="." unique_id=1623952424]
+
+[node name="Hull" type="AnimatableBody3D" parent="Ship" unique_id=723119517 node_paths=PackedStringArray("disaster")]
+script = ExtResource("41_43gv3")
+disaster = NodePath("Disaster")
+roll_degrees = 2.2
+pitch_degrees = 0.45
+heave = 0.3
+period = 9.5
+sink_seconds = 30.0
+sink_depth = 34.0
+metadata/surface = "metal"
+
+[node name="ShipHull" type="Node3D" parent="Ship/Hull" unique_id=668766143]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ShipHull" unique_id=1411862805]
+mesh = ExtResource("42_gl45g")
+
+[node name="ShipHullShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=850460944]
+shape = SubResource("ConvexPolygonShape3D_jn6dr")
+
+[node name="ShipHullShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=2038463285]
+shape = SubResource("ConvexPolygonShape3D_31bie")
+
+[node name="ShipHullShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=578611476]
+shape = SubResource("ConvexPolygonShape3D_oaww2")
+
+[node name="ShipHullShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=925430654]
+shape = SubResource("ConvexPolygonShape3D_t3jnp")
+
+[node name="ShipHullShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=2111366345]
+shape = SubResource("ConvexPolygonShape3D_ba6n0")
+
+[node name="ShipHullShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=1185850731]
+shape = SubResource("ConvexPolygonShape3D_r70ny")
+
+[node name="ShipHullShape7" type="CollisionShape3D" parent="Ship/Hull" unique_id=2143064939]
+shape = SubResource("ConvexPolygonShape3D_t8yuw")
+
+[node name="ShipHullShape8" type="CollisionShape3D" parent="Ship/Hull" unique_id=735334270]
+shape = SubResource("ConvexPolygonShape3D_f3j8v")
+
+[node name="ShipHullShape9" type="CollisionShape3D" parent="Ship/Hull" unique_id=744817564]
+shape = SubResource("ConvexPolygonShape3D_x3713")
+
+[node name="ShipHullShape10" type="CollisionShape3D" parent="Ship/Hull" unique_id=741872075]
+shape = SubResource("ConvexPolygonShape3D_l18wi")
+
+[node name="ShipHullShape11" type="CollisionShape3D" parent="Ship/Hull" unique_id=756850218]
+shape = SubResource("ConvexPolygonShape3D_2mbjx")
+
+[node name="ShipHullShape12" type="CollisionShape3D" parent="Ship/Hull" unique_id=457817169]
+shape = SubResource("ConvexPolygonShape3D_85mf7")
+
+[node name="ShipHullShape13" type="CollisionShape3D" parent="Ship/Hull" unique_id=184229374]
+shape = SubResource("ConvexPolygonShape3D_rx0bo")
+
+[node name="ShipHullShape14" type="CollisionShape3D" parent="Ship/Hull" unique_id=1324765139]
+shape = SubResource("ConvexPolygonShape3D_labmm")
+
+[node name="ShipHullShape15" type="CollisionShape3D" parent="Ship/Hull" unique_id=2086096]
+shape = SubResource("ConvexPolygonShape3D_o7uhh")
+
+[node name="ShipHullShape16" type="CollisionShape3D" parent="Ship/Hull" unique_id=1901668994]
+shape = SubResource("ConvexPolygonShape3D_ov6f4")
+
+[node name="ShipHullShape17" type="CollisionShape3D" parent="Ship/Hull" unique_id=80377231]
+shape = SubResource("ConvexPolygonShape3D_2olvr")
+
+[node name="ShipHullShape18" type="CollisionShape3D" parent="Ship/Hull" unique_id=1415047265]
+shape = SubResource("ConvexPolygonShape3D_fxf04")
+
+[node name="ShipHullShape19" type="CollisionShape3D" parent="Ship/Hull" unique_id=1084976217]
+shape = SubResource("ConvexPolygonShape3D_h6o2o")
+
+[node name="ShipHullShape20" type="CollisionShape3D" parent="Ship/Hull" unique_id=1651512512]
+shape = SubResource("ConvexPolygonShape3D_c4b04")
+
+[node name="ShipHullShape21" type="CollisionShape3D" parent="Ship/Hull" unique_id=41102016]
+shape = SubResource("ConvexPolygonShape3D_mwfmc")
+
+[node name="ShipHullShape22" type="CollisionShape3D" parent="Ship/Hull" unique_id=1614581125]
+shape = SubResource("ConvexPolygonShape3D_xyxhp")
+
+[node name="ShipHullShape23" type="CollisionShape3D" parent="Ship/Hull" unique_id=796728703]
+shape = SubResource("ConvexPolygonShape3D_dcrcf")
+
+[node name="ShipHullShape24" type="CollisionShape3D" parent="Ship/Hull" unique_id=110604090]
+shape = SubResource("ConvexPolygonShape3D_nkj63")
+
+[node name="SteelRamp4x6" type="Node3D" parent="Ship/Hull" unique_id=467918460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.98, 48.9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/SteelRamp4x6" unique_id=1720939375]
+mesh = ExtResource("43_lxw75")
+
+[node name="SteelRamp4x6Shape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1150825828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.98, 48.9)
+shape = SubResource("ConvexPolygonShape3D_ch2rp")
+
+[node name="Winch" type="Node3D" parent="Ship/Hull" unique_id=554306230]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.3, 6, 40.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Winch" unique_id=897835984]
+mesh = ExtResource("44_0uolf")
+
+[node name="WinchShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=922852987]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.3, 6, 40.5)
+shape = SubResource("ConvexPolygonShape3D_7jr1p")
+
+[node name="Winch2" type="Node3D" parent="Ship/Hull" unique_id=600719323]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.3, 6, 40.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Winch2" unique_id=498013560]
+mesh = ExtResource("44_0uolf")
+
+[node name="WinchShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=651653653]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.3, 6, 40.5)
+shape = SubResource("ConvexPolygonShape3D_7jr1p")
+
+[node name="Bollard" type="Node3D" parent="Ship/Hull" unique_id=627308852]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 6, 44.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Bollard" unique_id=345989092]
+mesh = ExtResource("45_0qcrl")
+
+[node name="BollardShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=725748832]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 6, 44.4)
+shape = SubResource("ConvexPolygonShape3D_sys22")
+
+[node name="Bollard2" type="Node3D" parent="Ship/Hull" unique_id=1573567924]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 6, 36.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Bollard2" unique_id=781174215]
+mesh = ExtResource("45_0qcrl")
+
+[node name="BollardShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=269835573]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 6, 36.4)
+shape = SubResource("ConvexPolygonShape3D_sys22")
+
+[node name="Railing4m" type="Node3D" parent="Ship/Hull" unique_id=1010143546]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.62, 6, 43.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Railing4m" unique_id=862843629]
+mesh = ExtResource("46_nhmwo")
+
+[node name="Railing4mShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=202442768]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.62, 6, 43.8)
+shape = SubResource("ConvexPolygonShape3D_3f7nc")
+
+[node name="Railing4m2" type="Node3D" parent="Ship/Hull" unique_id=1783636619]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.62, 6, 39.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Railing4m2" unique_id=1913218024]
+mesh = ExtResource("46_nhmwo")
+
+[node name="Railing4mShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=183647687]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.62, 6, 39.8)
+shape = SubResource("ConvexPolygonShape3D_3f7nc")
+
+[node name="Bollard3" type="Node3D" parent="Ship/Hull" unique_id=1486711705]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.9, 6, 44.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Bollard3" unique_id=1141361563]
+mesh = ExtResource("45_0qcrl")
+
+[node name="BollardShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=1917052355]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.9, 6, 44.4)
+shape = SubResource("ConvexPolygonShape3D_sys22")
+
+[node name="Bollard4" type="Node3D" parent="Ship/Hull" unique_id=777980201]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.9, 6, 36.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Bollard4" unique_id=2026311735]
+mesh = ExtResource("45_0qcrl")
+
+[node name="BollardShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=1982537803]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.9, 6, 36.4)
+shape = SubResource("ConvexPolygonShape3D_sys22")
+
+[node name="Railing4m3" type="Node3D" parent="Ship/Hull" unique_id=637345206]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.62, 6, 43.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Railing4m3" unique_id=231301396]
+mesh = ExtResource("46_nhmwo")
+
+[node name="Railing4mShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=1648398004]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.62, 6, 43.8)
+shape = SubResource("ConvexPolygonShape3D_3f7nc")
+
+[node name="Railing4m4" type="Node3D" parent="Ship/Hull" unique_id=532219907]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.62, 6, 39.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Railing4m4" unique_id=1981869678]
+mesh = ExtResource("46_nhmwo")
+
+[node name="Railing4mShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=168491340]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.62, 6, 39.8)
+shape = SubResource("ConvexPolygonShape3D_3f7nc")
+
+[node name="Railing4m5" type="Node3D" parent="Ship/Hull" unique_id=791712499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 6, 45.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Railing4m5" unique_id=2003605928]
+mesh = ExtResource("46_nhmwo")
+
+[node name="Railing4mShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=979204003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 6, 45.7)
+shape = SubResource("ConvexPolygonShape3D_3f7nc")
+
+[node name="Railing4m6" type="Node3D" parent="Ship/Hull" unique_id=1196325398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 6, 45.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Railing4m6" unique_id=549954163]
+mesh = ExtResource("46_nhmwo")
+
+[node name="Railing4mShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=808240282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 6, 45.7)
+shape = SubResource("ConvexPolygonShape3D_3f7nc")
+
+[node name="ShipCrane" type="Node3D" parent="Ship/Hull" unique_id=835046359]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -5.6, 6, 31.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ShipCrane" unique_id=216140557]
+mesh = ExtResource("47_7v2vu")
+
+[node name="ShipCraneShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1218397473]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -5.6, 6, 31.2)
+shape = SubResource("ConvexPolygonShape3D_8cwit")
+
+[node name="ShipCraneShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=994386371]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -5.6, 6, 31.2)
+shape = SubResource("ConvexPolygonShape3D_v56aj")
+
+[node name="Lifeboat" type="Node3D" parent="Ship/Hull" unique_id=1300169162]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.9, 6, 26)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Lifeboat" unique_id=873481306]
+mesh = ExtResource("48_d7llw")
+
+[node name="LifeboatShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1139433889]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.9, 6, 26)
+shape = SubResource("ConvexPolygonShape3D_fuqxi")
+
+[node name="LifeboatShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=1409835757]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.9, 6, 26)
+shape = SubResource("ConvexPolygonShape3D_a8kcx")
+
+[node name="LifeboatShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=177964688]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.9, 6, 26)
+shape = SubResource("ConvexPolygonShape3D_a4f33")
+
+[node name="Lifeboat2" type="Node3D" parent="Ship/Hull" unique_id=1882935830]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 6, 20)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Lifeboat2" unique_id=740958455]
+mesh = ExtResource("48_d7llw")
+
+[node name="LifeboatShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=1629487046]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 6, 20)
+shape = SubResource("ConvexPolygonShape3D_fuqxi")
+
+[node name="LifeboatShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=1337821207]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 6, 20)
+shape = SubResource("ConvexPolygonShape3D_a8kcx")
+
+[node name="LifeboatShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=890345842]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.9, 6, 20)
+shape = SubResource("ConvexPolygonShape3D_a4f33")
+
+[node name="Hatch" type="Node3D" parent="Ship/Hull" unique_id=1159917160]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 6, 23)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Hatch" unique_id=1130637581]
+mesh = ExtResource("49_6nyky")
+
+[node name="HatchShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1598820170]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 6, 23)
+shape = SubResource("ConvexPolygonShape3D_0unyh")
+
+[node name="ContainerC" type="Node3D" parent="Ship/Hull" unique_id=247928664]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 6, 19.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerC" unique_id=314701661]
+mesh = ExtResource("50_thvtj")
+
+[node name="ContainerCShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=979252293]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 6, 19.4)
+shape = SubResource("ConvexPolygonShape3D_1te3a")
+
+[node name="ContainerA" type="Node3D" parent="Ship/Hull" unique_id=2106557972]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -3.4, 6, 27.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerA" unique_id=1772139024]
+mesh = ExtResource("51_hqpxm")
+
+[node name="ContainerAShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1161492069]
+transform = Transform3D(0.9902681, 0, 0.13917312, 0, 1, 0, -0.13917312, 0, 0.9902681, -3.4, 6, 27.4)
+shape = SubResource("ConvexPolygonShape3D_e8k17")
+
+[node name="OldMilitaryCrate" type="Node3D" parent="Ship/Hull" unique_id=765020335]
+transform = Transform3D(1.8793852, 0, 0.68404025, 0, 2, 0, -0.68404025, 0, 1.8793852, 2.9, 6, 27.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/OldMilitaryCrate" unique_id=1045741459]
+mesh = ExtResource("52_rp0j6")
+
+[node name="OldMilitaryCrateShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=798200879]
+transform = Transform3D(0.9396927, 0, 0.34202015, 0, 1, 0, -0.34202015, 0, 0.9396927, 2.9, 6.1502056, 27.6)
+shape = SubResource("BoxShape3D_dv6my")
+
+[node name="WoodenMilitaryCrate" type="Node3D" parent="Ship/Hull" unique_id=634151657]
+transform = Transform3D(0.6840403, 0, 1.8793852, 0, 2, 0, -1.8793852, 0, 0.6840403, 3.2, 6, 18)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenMilitaryCrate" unique_id=1907970223]
+mesh = ExtResource("53_30kbu")
+
+[node name="WoodenMilitaryCrateShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=302930515]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 3.2, 6.23235, 18)
+shape = SubResource("BoxShape3D_3jygn")
+
+[node name="WoodenCrate02" type="Node3D" parent="Ship/Hull" unique_id=12922688]
+transform = Transform3D(1.159111, 0, 0.31058288, 0, 1.2, 0, -0.31058288, 0, 1.159111, -1.6, 6, 17.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenCrate02" unique_id=1849425943]
+mesh = ExtResource("54_t0np7")
+
+[node name="WoodenCrate02Shape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1125044355]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -1.6, 6.2319775, 17.3)
+shape = SubResource("BoxShape3D_44h50")
+
+[node name="WoodenCrate01" type="Node3D" parent="Ship/Hull" unique_id=740208236]
+transform = Transform3D(0.91925335, 0, 0.77134514, 0, 1.2, 0, -0.77134514, 0, 0.91925335, -5.7, 6, 24.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenCrate01" unique_id=366209790]
+mesh = ExtResource("55_ibxwf")
+
+[node name="WoodenCrate01Shape" type="CollisionShape3D" parent="Ship/Hull" unique_id=592298033]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -5.7, 6.174809, 24.6)
+shape = SubResource("BoxShape3D_c3sk2")
+
+[node name="Barrel01" type="Node3D" parent="Ship/Hull" unique_id=358717304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 6, 25.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Barrel01" unique_id=1760921516]
+mesh = ExtResource("56_1hbtj")
+
+[node name="Barrel01Shape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1229997090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 6, 25.4)
+shape = SubResource("ConvexPolygonShape3D_e06mg")
+
+[node name="Barrel03" type="Node3D" parent="Ship/Hull" unique_id=1276584947]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -6.5, 6, 26.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Barrel03" unique_id=1565514681]
+mesh = ExtResource("57_0niy2")
+
+[node name="Barrel03Shape" type="CollisionShape3D" parent="Ship/Hull" unique_id=637793542]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -6.5, 6, 26.1)
+shape = SubResource("ConvexPolygonShape3D_xn5ln")
+
+[node name="LightMast" type="Node3D" parent="Ship/Hull" unique_id=1940847862]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 7.2, 6, 33.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/LightMast" unique_id=519548272]
+mesh = ExtResource("58_skg00")
+
+[node name="Light" type="SpotLight3D" parent="Ship/Hull/LightMast" unique_id=1914072637]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, 0.6156615, 0, -0.6156615, 0.7880108, 0, 5.75, -0.35)
+light_color = Color(0.82, 0.92, 1, 1)
+light_energy = 5.0
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+spot_range = 20.0
+spot_angle = 52.0
+spot_angle_attenuation = 1.4
+
+[node name="LightMastShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=973040201]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 7.2, 6, 33.2)
+shape = SubResource("ConvexPolygonShape3D_wkfui")
+
+[node name="LightMastShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=67955275]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 7.2, 6, 33.2)
+shape = SubResource("ConvexPolygonShape3D_bckq5")
+
+[node name="Spot" type="SpotLight3D" parent="Ship/Hull" unique_id=669687123]
+transform = Transform3D(0.49999997, -0.6437116, 0.5793405, 0, 0.66896474, 0.7432942, -0.8660254, -0.37164706, 0.33448237, 6.8535895, 11.7, 33)
+light_color = Color(0.72, 0.88, 1, 1)
+light_energy = 9.0
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 70.0
+distance_fade_length = 20.0
+spot_range = 24.0
+spot_angle = 52.0
+
+[node name="LightMast2" type="Node3D" parent="Ship/Hull" unique_id=1571985441]
+transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, -7.2, 6, 15.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/LightMast2" unique_id=1516843441]
+mesh = ExtResource("58_skg00")
+
+[node name="Light" type="SpotLight3D" parent="Ship/Hull/LightMast2" unique_id=1636375005]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, 0.6156615, 0, -0.6156615, 0.7880108, 0, 5.75, -0.35)
+light_color = Color(0.82, 0.92, 1, 1)
+light_energy = 5.0
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+spot_range = 20.0
+spot_angle = 52.0
+spot_angle_attenuation = 1.4
+
+[node name="LightMastShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=415110662]
+transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, -7.2, 6, 15.6)
+shape = SubResource("ConvexPolygonShape3D_wkfui")
+
+[node name="LightMastShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=1366181179]
+transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, -7.2, 6, 15.6)
+shape = SubResource("ConvexPolygonShape3D_bckq5")
+
+[node name="Spot2" type="SpotLight3D" parent="Ship/Hull" unique_id=621570646]
+transform = Transform3D(-0.64278764, 0.5693964, -0.5124567, 0, 0.66896474, 0.7432942, 0.76604444, 0.4777803, -0.43000227, -6.893582, 11.7, 15.857116)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 9.0
+distance_fade_enabled = true
+distance_fade_begin = 70.0
+distance_fade_length = 20.0
+spot_range = 24.0
+spot_angle = 52.0
+
+[node name="ContainerA2" type="Node3D" parent="Ship/Hull" unique_id=1865359326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 6, 13)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerA2" unique_id=62659278]
+mesh = ExtResource("51_hqpxm")
+
+[node name="ContainerAShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=246743116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 6, 13)
+shape = SubResource("ConvexPolygonShape3D_e8k17")
+
+[node name="ContainerC2" type="Node3D" parent="Ship/Hull" unique_id=702502005]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.95, 8.6, 13)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerC2" unique_id=1985100818]
+mesh = ExtResource("50_thvtj")
+
+[node name="ContainerCShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=511099276]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.95, 8.6, 13)
+shape = SubResource("ConvexPolygonShape3D_1te3a")
+
+[node name="ContainerB" type="Node3D" parent="Ship/Hull" unique_id=527588212]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.95, 6, 13)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerB" unique_id=2065049022]
+mesh = ExtResource("59_kvnay")
+
+[node name="ContainerBShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1075195614]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.95, 6, 13)
+shape = SubResource("ConvexPolygonShape3D_3mudj")
+
+[node name="ContainerA3" type="Node3D" parent="Ship/Hull" unique_id=1419088102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 8.6, 13)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerA3" unique_id=1520661183]
+mesh = ExtResource("51_hqpxm")
+
+[node name="ContainerAShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=1804807783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 8.6, 13)
+shape = SubResource("ConvexPolygonShape3D_e8k17")
+
+[node name="MidGate" type="AnimatableBody3D" parent="Ship/Hull" unique_id=835356250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 14.42)
+sync_to_physics = false
+script = ExtResource("60_vjpx4")
+open_offset = Vector3(4.1, 0, 0)
+seconds = 2.0
+shake = 0.15
+metadata/surface = "metal"
+
+[node name="Bars" type="MeshInstance3D" parent="Ship/Hull/MidGate" unique_id=854770886]
+mesh = ExtResource("61_kvuxs")
+
+[node name="Shape" type="CollisionShape3D" parent="Ship/Hull/MidGate" unique_id=1546284926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_pwlcp")
+
+[node name="Light" type="OmniLight3D" parent="Ship/Hull" unique_id=1695712517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.2, 14.8)
+light_color = Color(1, 0.25, 0.1, 1)
+light_energy = 3.0
+distance_fade_enabled = true
+distance_fade_begin = 32.0
+distance_fade_length = 8.0
+omni_range = 8.0
+
+[node name="HealthA" parent="Ship/Hull" unique_id=1366777908 instance=ExtResource("62_a3i28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 7, 36.6)
+
+[node name="HealthB" parent="Ship/Hull" unique_id=548723367 instance=ExtResource("62_a3i28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 7, 15.4)
+
+[node name="ContainerB2" type="Node3D" parent="Ship/Hull" unique_id=1412051437]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4, 6, 6.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerB2" unique_id=1785854220]
+mesh = ExtResource("59_kvnay")
+
+[node name="ContainerBShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=410639905]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4, 6, 6.6)
+shape = SubResource("ConvexPolygonShape3D_3mudj")
+
+[node name="ContainerC3" type="Node3D" parent="Ship/Hull" unique_id=326695063]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4, 8.6, 6.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerC3" unique_id=1892479816]
+mesh = ExtResource("50_thvtj")
+
+[node name="ContainerCShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=813422333]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4, 8.6, 6.2)
+shape = SubResource("ConvexPolygonShape3D_1te3a")
+
+[node name="ContainerA4" type="Node3D" parent="Ship/Hull" unique_id=322127551]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 6, -1.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerA4" unique_id=1507897454]
+mesh = ExtResource("51_hqpxm")
+
+[node name="ContainerAShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=139288233]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 6, -1.6)
+shape = SubResource("ConvexPolygonShape3D_e8k17")
+
+[node name="ContainerOpen" type="Node3D" parent="Ship/Hull" unique_id=1570556950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 6, 0.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerOpen" unique_id=365327044]
+mesh = ExtResource("63_7t72l")
+
+[node name="Light" type="OmniLight3D" parent="Ship/Hull/ContainerOpen" unique_id=1670095805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.2, 0)
+light_color = Color(0.7, 0.9, 1, 1)
+light_energy = 1.6
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+
+[node name="ContainerOpenShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=1865166252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 6, 0.6)
+shape = SubResource("ConvexPolygonShape3D_vbcf8")
+
+[node name="ContainerOpenShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=787843943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 6, 0.6)
+shape = SubResource("ConvexPolygonShape3D_xhb6j")
+
+[node name="ContainerOpenShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=1980042685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 6, 0.6)
+shape = SubResource("ConvexPolygonShape3D_v6wct")
+
+[node name="ContainerOpenShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=1823501069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 6, 0.6)
+shape = SubResource("ConvexPolygonShape3D_vbejq")
+
+[node name="ContainerOpenShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=706288338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 6, 0.6)
+shape = SubResource("ConvexPolygonShape3D_han2f")
+
+[node name="ContainerOpenShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=1952278579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 6, 0.6)
+shape = SubResource("ConvexPolygonShape3D_knavr")
+
+[node name="ContainerB3" type="Node3D" parent="Ship/Hull" unique_id=1142119171]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -4.8, 8.6, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerB3" unique_id=1211840206]
+mesh = ExtResource("59_kvnay")
+
+[node name="ContainerBShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=1076875274]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -4.8, 8.6, 0.4)
+shape = SubResource("ConvexPolygonShape3D_3mudj")
+
+[node name="ContainerC4" type="Node3D" parent="Ship/Hull" unique_id=2120610548]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 6, 7.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerC4" unique_id=1437168251]
+mesh = ExtResource("50_thvtj")
+
+[node name="ContainerCShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=2018521156]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 6, 7.2)
+shape = SubResource("ConvexPolygonShape3D_1te3a")
+
+[node name="Hatch2" type="Node3D" parent="Ship/Hull" unique_id=163168420]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 6, -0.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Hatch2" unique_id=280424319]
+mesh = ExtResource("49_6nyky")
+
+[node name="HatchShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=1384198614]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 6, -0.6)
+shape = SubResource("ConvexPolygonShape3D_0unyh")
+
+[node name="WoodenMilitaryCrate2" type="Node3D" parent="Ship/Hull" unique_id=1693129171]
+transform = Transform3D(1.9696155, 0, 0.34729636, 0, 2, 0, -0.34729636, 0, 1.9696155, -5.4, 6, 8.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenMilitaryCrate2" unique_id=1664328956]
+mesh = ExtResource("53_30kbu")
+
+[node name="WoodenMilitaryCrateShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=972615377]
+transform = Transform3D(0.9848078, 0, 0.1736482, 0, 1, 0, -0.1736482, 0, 0.9848078, -5.4, 6.23235, 8.4)
+shape = SubResource("BoxShape3D_auwu0")
+
+[node name="OldMilitaryCrate2" type="Node3D" parent="Ship/Hull" unique_id=1748436678]
+transform = Transform3D(1.2855753, 0, 1.5320889, 0, 2, 0, -1.5320889, 0, 1.2855753, 3.4, 6, 3.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/OldMilitaryCrate2" unique_id=1464345680]
+mesh = ExtResource("52_rp0j6")
+
+[node name="OldMilitaryCrateShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=642077150]
+transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, 3.4, 6.1502056, 3.4)
+shape = SubResource("BoxShape3D_e72vf")
+
+[node name="WoodenCrate03" type="Node3D" parent="Ship/Hull" unique_id=641351880]
+transform = Transform3D(1.0875694, 0, 0.50714195, 0, 1.2, 0, -0.50714195, 0, 1.0875694, -3, 6, -4.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenCrate03" unique_id=1109373349]
+mesh = ExtResource("54_t0np7")
+
+[node name="WoodenCrate02Shape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=526251453]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -3, 6.2319775, -4.4)
+shape = SubResource("BoxShape3D_kprqy")
+
+[node name="WoodenCrate04" type="Node3D" parent="Ship/Hull" unique_id=343040363]
+transform = Transform3D(1.1954337, 0, 0.10458689, 0, 1.2, 0, -0.10458689, 0, 1.1954337, 5.8, 6, -5.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenCrate04" unique_id=887806187]
+mesh = ExtResource("55_ibxwf")
+
+[node name="WoodenCrate01Shape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=504831853]
+transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 5.8, 6.174809, -5.2)
+shape = SubResource("BoxShape3D_30x1r")
+
+[node name="Barrel02" type="Node3D" parent="Ship/Hull" unique_id=1250777653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 6, -7.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Barrel02" unique_id=210690350]
+mesh = ExtResource("64_3di67")
+
+[node name="Barrel02Shape" type="CollisionShape3D" parent="Ship/Hull" unique_id=2144455773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 6, -7.6)
+shape = SubResource("ConvexPolygonShape3D_yugpw")
+
+[node name="Barrel04" type="Node3D" parent="Ship/Hull" unique_id=331982829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 6, -7.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Barrel04" unique_id=65853434]
+mesh = ExtResource("56_1hbtj")
+
+[node name="Barrel01Shape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=1284905527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 6, -7.2)
+shape = SubResource("ConvexPolygonShape3D_e06mg")
+
+[node name="PortableGenerator" type="Node3D" parent="Ship/Hull" unique_id=1572077213]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.6, 6, -5.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/PortableGenerator" unique_id=1629078689]
+mesh = ExtResource("65_ded0l")
+
+[node name="PortableGeneratorShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=434453920]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.6, 6.288032, -5.4)
+shape = SubResource("BoxShape3D_c0jnm")
+
+[node name="WoodenMilitaryCrate3" type="Node3D" parent="Ship/Hull" unique_id=1787419219]
+transform = Transform3D(-8.305164e-08, 0, 1.9, 0, 1.9, 0, -1.9, 0, -8.305164e-08, 4.7, 7, -1.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenMilitaryCrate3" unique_id=136442872]
+mesh = ExtResource("53_30kbu")
+
+[node name="WoodenMilitaryCrateShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=1169233518]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.7, 7.23235, -1.6)
+shape = SubResource("BoxShape3D_4tsd6")
+
+[node name="WoodenMilitaryCrate4" type="Node3D" parent="Ship/Hull" unique_id=470846061]
+transform = Transform3D(-8.305164e-08, 0, 1.9, 0, 1.9, 0, -1.9, 0, -8.305164e-08, 0.7, 8.6, -1.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenMilitaryCrate4" unique_id=1330402676]
+mesh = ExtResource("53_30kbu")
+
+[node name="WoodenMilitaryCrateShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=1777080086]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.7, 8.832351, -1.6)
+shape = SubResource("BoxShape3D_hc08n")
+
+[node name="WoodenMilitaryCrate5" type="Node3D" parent="Ship/Hull" unique_id=871748796]
+transform = Transform3D(-8.305164e-08, 0, 1.9, 0, 1.9, 0, -1.9, 0, -8.305164e-08, -0.7, 8.6, -1.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenMilitaryCrate5" unique_id=1381017734]
+mesh = ExtResource("53_30kbu")
+
+[node name="WoodenMilitaryCrateShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=1136659664]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.7, 8.832351, -1.6)
+shape = SubResource("BoxShape3D_5xwl2")
+
+[node name="WoodenMilitaryCrate6" type="Node3D" parent="Ship/Hull" unique_id=1299073731]
+transform = Transform3D(-8.305164e-08, 0, 1.9, 0, 1.9, 0, -1.9, 0, -8.305164e-08, -0.7, 9.485, -1.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenMilitaryCrate6" unique_id=979376667]
+mesh = ExtResource("53_30kbu")
+
+[node name="WoodenMilitaryCrateShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=1890109044]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.7, 9.71735, -1.6)
+shape = SubResource("BoxShape3D_531h1")
+
+[node name="LightMast3" type="Node3D" parent="Ship/Hull" unique_id=1510872224]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 7.2, 6, 10.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/LightMast3" unique_id=969904856]
+mesh = ExtResource("58_skg00")
+
+[node name="Light" type="SpotLight3D" parent="Ship/Hull/LightMast3" unique_id=791780301]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, 0.6156615, 0, -0.6156615, 0.7880108, 0, 5.75, -0.35)
+light_color = Color(0.82, 0.92, 1, 1)
+light_energy = 5.0
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+spot_range = 20.0
+spot_angle = 52.0
+spot_angle_attenuation = 1.4
+
+[node name="LightMastShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=1584929064]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 7.2, 6, 10.6)
+shape = SubResource("ConvexPolygonShape3D_wkfui")
+
+[node name="LightMastShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=339404807]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 7.2, 6, 10.6)
+shape = SubResource("ConvexPolygonShape3D_bckq5")
+
+[node name="Spot3" type="SpotLight3D" parent="Ship/Hull" unique_id=223693502]
+transform = Transform3D(-0.50000006, -0.64371157, 0.57934046, 0, 0.66896474, 0.7432942, -0.8660253, 0.37164712, -0.33448243, 6.8535895, 11.7, 10.8)
+light_color = Color(0.72, 0.88, 1, 1)
+light_energy = 9.0
+distance_fade_enabled = true
+distance_fade_begin = 70.0
+distance_fade_length = 20.0
+spot_range = 24.0
+spot_angle = 52.0
+
+[node name="LightMast4" type="Node3D" parent="Ship/Hull" unique_id=335298825]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -7.2, 6, -7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/LightMast4" unique_id=960247138]
+mesh = ExtResource("58_skg00")
+
+[node name="Light" type="SpotLight3D" parent="Ship/Hull/LightMast4" unique_id=795742056]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, 0.6156615, 0, -0.6156615, 0.7880108, 0, 5.75, -0.35)
+light_color = Color(0.82, 0.92, 1, 1)
+light_energy = 5.0
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+spot_range = 20.0
+spot_angle = 52.0
+spot_angle_attenuation = 1.4
+
+[node name="LightMastShape7" type="CollisionShape3D" parent="Ship/Hull" unique_id=1285736225]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -7.2, 6, -7)
+shape = SubResource("ConvexPolygonShape3D_wkfui")
+
+[node name="LightMastShape8" type="CollisionShape3D" parent="Ship/Hull" unique_id=1665747304]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -7.2, 6, -7)
+shape = SubResource("ConvexPolygonShape3D_bckq5")
+
+[node name="Spot4" type="SpotLight3D" parent="Ship/Hull" unique_id=438631754]
+transform = Transform3D(0.49999997, 0.6437116, -0.5793405, 0, 0.66896474, 0.7432942, 0.8660254, -0.37164706, 0.33448237, -6.8535895, 11.7, -7.2)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 9.0
+distance_fade_enabled = true
+distance_fade_begin = 70.0
+distance_fade_length = 20.0
+spot_range = 24.0
+spot_angle = 52.0
+
+[node name="ContainerC5" type="Node3D" parent="Ship/Hull" unique_id=2141304566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 6, -9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerC5" unique_id=1815171296]
+mesh = ExtResource("50_thvtj")
+
+[node name="ContainerCShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=512250122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 6, -9)
+shape = SubResource("ConvexPolygonShape3D_1te3a")
+
+[node name="ContainerB4" type="Node3D" parent="Ship/Hull" unique_id=127352597]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.95, 8.6, -9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerB4" unique_id=1356984572]
+mesh = ExtResource("59_kvnay")
+
+[node name="ContainerBShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=684125758]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.95, 8.6, -9)
+shape = SubResource("ConvexPolygonShape3D_3mudj")
+
+[node name="ContainerA5" type="Node3D" parent="Ship/Hull" unique_id=745097112]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.95, 6, -9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerA5" unique_id=1445133622]
+mesh = ExtResource("51_hqpxm")
+
+[node name="ContainerAShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=858844062]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.95, 6, -9)
+shape = SubResource("ConvexPolygonShape3D_e8k17")
+
+[node name="ContainerC6" type="Node3D" parent="Ship/Hull" unique_id=2066498145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 8.6, -9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ContainerC6" unique_id=1584461664]
+mesh = ExtResource("50_thvtj")
+
+[node name="ContainerCShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=565619631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 8.6, -9)
+shape = SubResource("ConvexPolygonShape3D_1te3a")
+
+[node name="BridgeGate" type="AnimatableBody3D" parent="Ship/Hull" unique_id=1910210725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -7.58)
+sync_to_physics = false
+script = ExtResource("60_vjpx4")
+open_offset = Vector3(4.1, 0, 0)
+seconds = 2.0
+shake = 0.15
+metadata/surface = "metal"
+
+[node name="Bars" type="MeshInstance3D" parent="Ship/Hull/BridgeGate" unique_id=1963407075]
+mesh = ExtResource("61_kvuxs")
+
+[node name="Shape" type="CollisionShape3D" parent="Ship/Hull/BridgeGate" unique_id=1326413859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_gsrxf")
+
+[node name="Light2" type="OmniLight3D" parent="Ship/Hull" unique_id=985598905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.2, -7.2)
+light_color = Color(1, 0.25, 0.1, 1)
+light_energy = 3.0
+distance_fade_enabled = true
+distance_fade_begin = 32.0
+distance_fade_length = 8.0
+omni_range = 8.0
+
+[node name="HealthC" parent="Ship/Hull" unique_id=402077850 instance=ExtResource("62_a3i28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 7, 10.8)
+
+[node name="HealthD" parent="Ship/Hull" unique_id=719670324 instance=ExtResource("62_a3i28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 7, -7)
+
+[node name="StaminaA" parent="Ship/Hull" unique_id=1929347931 instance=ExtResource("66_4rx4f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 7, 4.4)
+
+[node name="ShipMast" type="Node3D" parent="Ship/Hull" unique_id=1367237622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 6, -14.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ShipMast" unique_id=904056694]
+mesh = ExtResource("67_q3j5f")
+
+[node name="MastShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=924010240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 10.4, -14.2)
+shape = SubResource("BoxShape3D_608sc")
+
+[node name="MastShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=1940176396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 14.88, -14.2)
+shape = SubResource("BoxShape3D_2n24g")
+
+[node name="MastShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=1000343541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 19.5, -14.2)
+shape = SubResource("BoxShape3D_ag45d")
+
+[node name="ShipBridge" type="Node3D" parent="Ship/Hull" unique_id=2124659519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/ShipBridge" unique_id=2138557566]
+mesh = ExtResource("68_ibmnh")
+
+[node name="DeckLightLeft" type="SpotLight3D" parent="Ship/Hull/ShipBridge" unique_id=819333088]
+transform = Transform3D(1, 0, 0, 0, 0.7431448, 0.6691306, 0, -0.6691306, 0.7431448, -2.2, 9.4, -4.4)
+light_color = Color(0.85, 0.93, 1, 1)
+light_energy = 7.0
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+spot_range = 34.0
+spot_angle = 48.0
+spot_angle_attenuation = 1.4
+
+[node name="DeckLightRight" type="SpotLight3D" parent="Ship/Hull/ShipBridge" unique_id=1632703307]
+transform = Transform3D(-1, 4.1042508e-08, -7.7189725e-08, 0, 0.88294756, 0.46947157, 8.742278e-08, 0.46947157, -0.88294756, 2.2, 6.4, 5.2)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 6.0
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+spot_range = 30.0
+spot_angle = 52.0
+spot_angle_attenuation = 1.4
+
+[node name="ShipBridgeShape" type="CollisionShape3D" parent="Ship/Hull" unique_id=992760359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+shape = SubResource("ConvexPolygonShape3D_yru2l")
+
+[node name="ShipBridgeShape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=1039165927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+shape = SubResource("ConvexPolygonShape3D_owsb4")
+
+[node name="ShipBridgeShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=561262267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+shape = SubResource("ConvexPolygonShape3D_dtt13")
+
+[node name="ShipBridgeShape4" type="CollisionShape3D" parent="Ship/Hull" unique_id=1731483290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+shape = SubResource("ConvexPolygonShape3D_0ur7c")
+
+[node name="ShipBridgeShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=1136642200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+shape = SubResource("ConvexPolygonShape3D_e2qyg")
+
+[node name="ShipBridgeShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=1873842363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+shape = SubResource("ConvexPolygonShape3D_bseud")
+
+[node name="ShipBridgeShape7" type="CollisionShape3D" parent="Ship/Hull" unique_id=1031081047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+shape = SubResource("ConvexPolygonShape3D_4hg1l")
+
+[node name="ShipBridgeShape8" type="CollisionShape3D" parent="Ship/Hull" unique_id=1771639884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -25.6)
+shape = SubResource("ConvexPolygonShape3D_e6o2b")
+
+[node name="Transmitter" type="StaticBody3D" parent="Ship/Hull" unique_id=925873429 node_paths=PackedStringArray("intact", "broken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 15, -12.7)
+script = ExtResource("69_dy4km")
+hits_health = 60.0
+enabled = false
+break_effect = &"explosion_large"
+break_sound = &"explosion"
+aim_offset = Vector3(0, 1.7, 0)
+intact = NodePath("Intact")
+broken = NodePath("Broken")
+armored = true
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Transmitter" unique_id=1922718902]
+mesh = ExtResource("70_m0h1r")
+
+[node name="Intact" type="MeshInstance3D" parent="Ship/Hull/Transmitter" unique_id=847150801]
+mesh = ExtResource("71_54fow")
+
+[node name="Signal" type="MeshInstance3D" parent="Ship/Hull/Transmitter/Intact" unique_id=1873414223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 47.5, 0)
+material_override = ExtResource("72_ynp0n")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8uf35")
+
+[node name="Broken" type="MeshInstance3D" parent="Ship/Hull/Transmitter" unique_id=1167926327]
+visible = false
+mesh = ExtResource("73_5up1g")
+
+[node name="Light" type="OmniLight3D" parent="Ship/Hull/Transmitter" unique_id=1915113997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+light_color = Color(1, 0.3, 0.08, 1)
+light_energy = 6.0
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 260.0
+distance_fade_length = 40.0
+omni_range = 16.0
+
+[node name="Collision" type="CollisionShape3D" parent="Ship/Hull/Transmitter" unique_id=1213682941]
+shape = SubResource("ConvexPolygonShape3D_vjgkf")
+
+[node name="WoodenMilitaryCrate7" type="Node3D" parent="Ship/Hull" unique_id=886736689]
+transform = Transform3D(0.34729645, 0, 1.9696155, 0, 2, 0, -1.9696155, 0, 0.34729645, -6.4, 6, -11.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/WoodenMilitaryCrate7" unique_id=638853451]
+mesh = ExtResource("53_30kbu")
+
+[node name="WoodenMilitaryCrateShape7" type="CollisionShape3D" parent="Ship/Hull" unique_id=42598847]
+transform = Transform3D(0.17364824, 0, 0.9848078, 0, 1, 0, -0.9848078, 0, 0.17364824, -6.4, 6.23235, -11.4)
+shape = SubResource("BoxShape3D_4ujiq")
+
+[node name="Barrel05" type="Node3D" parent="Ship/Hull" unique_id=894560826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 6, -13.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Barrel05" unique_id=1937817903]
+mesh = ExtResource("64_3di67")
+
+[node name="Barrel02Shape2" type="CollisionShape3D" parent="Ship/Hull" unique_id=91344858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 6, -13.4)
+shape = SubResource("ConvexPolygonShape3D_yugpw")
+
+[node name="HealthE" parent="Ship/Hull" unique_id=748782506 instance=ExtResource("62_a3i28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 7, -11.8)
+
+[node name="Light3" type="OmniLight3D" parent="Ship/Hull" unique_id=635029192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10.5, -15)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 3.0
+distance_fade_enabled = true
+omni_range = 10.0
+
+[node name="Bollard5" type="Node3D" parent="Ship/Hull" unique_id=376994743]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 6, -37.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Bollard5" unique_id=339478242]
+mesh = ExtResource("45_0qcrl")
+
+[node name="BollardShape5" type="CollisionShape3D" parent="Ship/Hull" unique_id=1857403935]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 6, -37.4)
+shape = SubResource("ConvexPolygonShape3D_sys22")
+
+[node name="Bollard6" type="Node3D" parent="Ship/Hull" unique_id=1275512045]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 6, -37.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Bollard6" unique_id=3043686]
+mesh = ExtResource("45_0qcrl")
+
+[node name="BollardShape6" type="CollisionShape3D" parent="Ship/Hull" unique_id=272581416]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 6, -37.4)
+shape = SubResource("ConvexPolygonShape3D_sys22")
+
+[node name="Winch3" type="Node3D" parent="Ship/Hull" unique_id=1025334493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -35.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ship/Hull/Winch3" unique_id=1765714111]
+mesh = ExtResource("44_0uolf")
+
+[node name="WinchShape3" type="CollisionShape3D" parent="Ship/Hull" unique_id=1458825177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -35.6)
+shape = SubResource("ConvexPolygonShape3D_7jr1p")
+
+[node name="Light4" type="OmniLight3D" parent="Ship/Hull" unique_id=1392308908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, -39)
+light_color = Color(1, 0.25, 0.1, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 36.0
+distance_fade_length = 9.0
+omni_range = 9.0
+
+[node name="Ship1" parent="Ship/Hull" unique_id=630950545 instance=ExtResource("74_usx8w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, -41)
+collectible_id = &"ship_1"
+
+[node name="Ship2" parent="Ship/Hull" unique_id=1055853816 instance=ExtResource("74_usx8w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 12.4, -9)
+collectible_id = &"ship_2"
+
+[node name="FunnelSmoke" parent="Ship/Hull" unique_id=1779158596 instance=ExtResource("75_0r3wr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 16.6, -21.8)
+
+[node name="Disaster" type="Node3D" parent="Ship/Hull" unique_id=1610703979]
+
+[node name="DeckFire" parent="Ship/Hull/Disaster" unique_id=530998065 instance=ExtResource("76_scpro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 6, 5)
+
+[node name="DeckFire2" parent="Ship/Hull/Disaster" unique_id=1273501583 instance=ExtResource("76_scpro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 6, 3.6)
+
+[node name="DeckFire3" parent="Ship/Hull/Disaster" unique_id=1728308796 instance=ExtResource("76_scpro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 15, -14.2)
+
+[node name="DeckFire4" parent="Ship/Hull/Disaster" unique_id=1603202855 instance=ExtResource("76_scpro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6, -6.6)
+
+[node name="DeckFire5" parent="Ship/Hull/Disaster" unique_id=1550387507 instance=ExtResource("76_scpro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 6, 22.4)
+
+[node name="DeckFire6" parent="Ship/Hull/Disaster" unique_id=388303931 instance=ExtResource("76_scpro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 15.1, -24)
+
+[node name="SparkBurstLoop" parent="Ship/Hull/Disaster" unique_id=1704869799 instance=ExtResource("77_2w3cg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 12, -12.8)
+
+[node name="SparkBurstLoop2" parent="Ship/Hull/Disaster" unique_id=998962931 instance=ExtResource("77_2w3cg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 10, -19.6)
+
+[node name="SparkBurstLoop3" parent="Ship/Hull/Disaster" unique_id=1112018084 instance=ExtResource("77_2w3cg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 11.4, 10.4)
+
+[node name="SmokeColumn" parent="Ship/Hull/Disaster" unique_id=1287895644 instance=ExtResource("75_0r3wr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6, 2)
+
+[node name="SinkingFoam" parent="Ship/Hull/Disaster" unique_id=1056755632 instance=ExtResource("78_ucico")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+radius = 17.0
+
+[node name="SinkingFoam2" parent="Ship/Hull/Disaster" unique_id=438494491 instance=ExtResource("78_ucico")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+radius = 17.0
+
+[node name="SinkingFoam3" parent="Ship/Hull/Disaster" unique_id=1441119219 instance=ExtResource("78_ucico")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
+radius = 17.0
+
+[node name="Light" type="OmniLight3D" parent="Ship/Hull/Disaster" unique_id=464614672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 2)
+light_color = Color(1, 0.45, 0.15, 1)
+light_energy = 6.0
+distance_fade_enabled = true
+distance_fade_begin = 104.0
+distance_fade_length = 26.0
+omni_range = 26.0
+
+[node name="Navigation" type="NavigationRegion3D" parent="Ship/Hull" unique_id=1087895456]
+navigation_mesh = ExtResource("79_6gowv")
+
+[node name="Zones" type="Node3D" parent="Ship" unique_id=366736629]
+
+[node name="Stern" type="Area3D" parent="Ship/Zones" unique_id=1565333396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, 28)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Ship/Zones/Stern" unique_id=2050962695]
+shape = SubResource("BoxShape3D_dso6x")
+
+[node name="AftDeck" type="Node3D" parent="Ship" unique_id=522889149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 24)
+script = ExtResource("80_d5kyg")
+
+[node name="Wave1" type="Node3D" parent="Ship/AftDeck" unique_id=1817609884]
+
+[node name="Spawn" type="Marker3D" parent="Ship/AftDeck/Wave1" unique_id=195447574]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.5, 0.9000001, -5)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+
+[node name="Spawn2" type="Marker3D" parent="Ship/AftDeck/Wave1" unique_id=209455983]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.6, 0.9000001, -0.39999962)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 0.6
+
+[node name="Spawn3" type="Marker3D" parent="Ship/AftDeck/Wave1" unique_id=1297999045]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.8, 0.9000001, -7)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 1.2
+
+[node name="Wave2" type="Node3D" parent="Ship/AftDeck" unique_id=820012184]
+
+[node name="Spawn" type="Marker3D" parent="Ship/AftDeck/Wave2" unique_id=1077842019]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.4, 0.9000001, -8)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 0.4
+
+[node name="Spawn2" type="Marker3D" parent="Ship/AftDeck/Wave2" unique_id=2015980087]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.6, 0.9000001, -8)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 1.0
+
+[node name="Spawn3" type="Marker3D" parent="Ship/AftDeck/Wave2" unique_id=1777654935]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5, -10)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("83_ipv7v")
+delay = 1.8
+
+[node name="Loose" type="Node3D" parent="Ship" unique_id=1686679014]
+
+[node name="Canister" parent="Ship/Loose" unique_id=1194205104 instance=ExtResource("84_prgmu")]
+transform = Transform3D(-0.569233, 0, -0.8221762, 0, 1, 0, 0.8221762, 0, -0.569233, 1.6, 6.7, 20)
+
+[node name="Canister2" parent="Ship/Loose" unique_id=988921231 instance=ExtResource("84_prgmu")]
+transform = Transform3D(-0.2861977, 0, 0.9581706, 0, 1, 0, -0.9581706, 0, -0.2861977, -4.2, 6.7, 18.6)
+
+[node name="LooseCrate" parent="Ship/Loose" unique_id=315234139 instance=ExtResource("85_aj6v4")]
+transform = Transform3D(0.9923879, 0, -0.12315145, 0, 1, 0, 0.12315145, 0, 0.9923879, -6.2, 6.7, 29)
+
+[node name="Canister3" parent="Ship/Loose" unique_id=1907082718 instance=ExtResource("84_prgmu")]
+transform = Transform3D(-0.7641188, 0, 0.64507556, 0, 1, 0, -0.64507556, 0, -0.7641188, 3.2, 6.7, 8.6)
+
+[node name="Canister4" parent="Ship/Loose" unique_id=2067118336 instance=ExtResource("84_prgmu")]
+transform = Transform3D(-0.8568425, 0, 0.51557827, 0, 1, 0, -0.51557827, 0, -0.8568425, 4, 6.7, -3.2)
+
+[node name="Canister5" parent="Ship/Loose" unique_id=1379498946 instance=ExtResource("84_prgmu")]
+transform = Transform3D(0.50660884, 0, 0.862176, 0, 1, 0, -0.862176, 0, 0.50660884, -2.6, 6.7, -5.8)
+
+[node name="Canister6" parent="Ship/Loose" unique_id=1187091876 instance=ExtResource("84_prgmu")]
+transform = Transform3D(0.9748216, 0, -0.22298618, 0, 1, 0, 0.22298618, 0, 0.9748216, -3.4, 6.7, 6.4)
+
+[node name="MidDeck" type="Node3D" parent="Ship" unique_id=2134666105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 2)
+script = ExtResource("80_d5kyg")
+
+[node name="Wave1" type="Node3D" parent="Ship/MidDeck" unique_id=1731786855]
+
+[node name="Spawn" type="Marker3D" parent="Ship/MidDeck/Wave1" unique_id=391872864]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.6, 0.9000001, -1.4)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+
+[node name="Spawn2" type="Marker3D" parent="Ship/MidDeck/Wave1" unique_id=326983383]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.4, 0.9000001, 2)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 0.5
+
+[node name="Spawn3" type="Marker3D" parent="Ship/MidDeck/Wave1" unique_id=578983572]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.2, 0.9000001, -7.4)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 1.2
+
+[node name="Spawn4" type="Marker3D" parent="Ship/MidDeck/Wave1" unique_id=550655632]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4, 0.9000001, -6.6)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 1.6
+
+[node name="Wave2" type="Node3D" parent="Ship/MidDeck" unique_id=1747810882]
+
+[node name="Spawn" type="Marker3D" parent="Ship/MidDeck/Wave2" unique_id=461876103]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.6, 0.9000001, -6)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 0.3
+
+[node name="Spawn2" type="Marker3D" parent="Ship/MidDeck/Wave2" unique_id=1814970723]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.2, 0.9000001, -8.4)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("82_h6082")
+delay = 0.8
+
+[node name="Spawn3" type="Marker3D" parent="Ship/MidDeck/Wave2" unique_id=253788024]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 6, -10)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("83_ipv7v")
+delay = 1.2
+
+[node name="Spawn4" type="Marker3D" parent="Ship/MidDeck/Wave2" unique_id=2102274335]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 6, -10)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("83_ipv7v")
+delay = 2.4
+
+[node name="MastGuard" type="Node3D" parent="Ship" unique_id=781798609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -10)
+script = ExtResource("80_d5kyg")
+
+[node name="Wave1" type="Node3D" parent="Ship/MastGuard" unique_id=1076034827]
+
+[node name="Spawn" type="Marker3D" parent="Ship/MastGuard/Wave1" unique_id=755125810]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 8, -2)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("83_ipv7v")
+delay = 1.5
+
+[node name="Spawn2" type="Marker3D" parent="Ship/MastGuard/Wave1" unique_id=1925403804]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 9, 2)
+script = ExtResource("81_y3syf")
+enemy = ExtResource("83_ipv7v")
+delay = 3.0
+
+[node name="Zones" type="Node3D" parent="." unique_id=625451866]
+
+[node name="Deep" type="Area3D" parent="Zones" unique_id=1603168807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -34, -6)
+script = ExtResource("29_0fv8y")
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Deep" unique_id=778296512]
+shape = SubResource("BoxShape3D_8bd8u")
+
+[node name="DeepLight" type="Node3D" parent="." unique_id=773188375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -34, -6)
+
+[node name="Beam" type="MeshInstance3D" parent="DeepLight" unique_id=424761007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+material_override = ExtResource("86_h4y5a")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_bpfxk")
+
+[node name="Light" type="OmniLight3D" parent="DeepLight" unique_id=1205419708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 8.0
+distance_fade_begin = 136.0
+distance_fade_length = 34.0
+omni_range = 34.0
+
+[node name="Light2" type="OmniLight3D" parent="DeepLight" unique_id=117437091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 5.0
+distance_fade_begin = 104.0
+distance_fade_length = 26.0
+omni_range = 26.0
+
+[node name="Light3" type="OmniLight3D" parent="DeepLight" unique_id=1732681986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, 0)
+light_color = Color(0.25, 0.9, 1, 1)
+light_energy = 4.0
+distance_fade_begin = 88.0
+distance_fade_length = 22.0
+omni_range = 22.0
+
+[node name="Mound" parent="DeepLight" unique_id=1381390589 instance=ExtResource("87_q6luj")]
+transform = Transform3D(2.604551, 0, 2.1854777, 0, 3.4, 0, -2.1854777, 0, 2.604551, 0, -33, 0)
+
+[node name="Crystal" parent="DeepLight" unique_id=8800813 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(2.7309732, 0, 0, 0, 2.7309732, 0, 0, 0, 2.7309732, 9, -27.18849, 0)
+
+[node name="Crystal2" parent="DeepLight" unique_id=2015462348 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(1.8262967, 0, 2.1764956, 0, 2.8412132, 0, -2.1764956, 0, 1.8262967, 6.8944, -27.758827, 5.7850885)
+
+[node name="Crystal3" parent="DeepLight" unique_id=959954202 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(-0.39099696, 0, 2.2174537, 0, 2.2516615, 0, -2.2174537, 0, -0.39099696, 1.5628335, -28.09191, 8.86327)
+
+[node name="Crystal4" parent="DeepLight" unique_id=184291201 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(-2.4085445, 0, 1.390574, 0, 2.7811477, 0, -1.390574, 0, -2.4085445, -4.5, -28.565226, 7.7942286)
+
+[node name="Crystal5" parent="DeepLight" unique_id=2089622684 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(-2.7302527, 0, -0.9937307, 0, 2.9054742, 0, 0.9937307, 0, -2.7302527, -8.457233, -28.432615, 3.0781813)
+
+[node name="Crystal6" parent="DeepLight" unique_id=869872752 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(-0.990668, 0, -2.7218387, 0, 2.8965201, 0, 2.7218387, 0, -0.990668, -8.457233, -27.9516, -3.0781813)
+
+[node name="Crystal7" parent="DeepLight" unique_id=542035524 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(0.89773685, 0, -1.5549263, 0, 1.795474, 0, 1.5549263, 0, 0.89773685, -4.5, -28.898884, -7.7942286)
+
+[node name="Crystal8" parent="DeepLight" unique_id=2320064 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(1.7193735, 0, -0.30317158, 0, 1.7458975, 0, 0.30317158, 0, 1.7193735, 1.5628335, -27.05323, -8.86327)
+
+[node name="Crystal9" parent="DeepLight" unique_id=1276489891 instance=ExtResource("88_8s8ux")]
+transform = Transform3D(2.2014935, 0, 1.8472725, 0, 2.8738458, 0, -1.8472725, 0, 2.2014935, 6.8944, -27.116562, -5.7850885)
+
+[node name="Player" parent="." unique_id=1791524769 instance=ExtResource("89_x0535")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2224483, 352)
+
+[node name="CameraRig" parent="." unique_id=1008868539 node_paths=PackedStringArray("target") instance=ExtResource("90_uuhmu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2224483, 352)
+target = NodePath("../Player")
+
+[node name="GameUi" parent="." unique_id=265832346 node_paths=PackedStringArray("player") instance=ExtResource("91_qqqcg")]
+player = NodePath("../Player")
+
+[node name="Mission" type="Node" parent="." unique_id=1728479156 node_paths=PackedStringArray("level")]
+script = ExtResource("92_67xyv")
+level = NodePath("..")
+plan = ExtResource("93_qvyl6")

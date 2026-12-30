@@ -103,7 +103,7 @@ offset_bottom = -190.0
 mouse_filter = 2
 grow_vertical = 0
 alignment = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 0
 
 [node name="Speaker" type="Label" parent="Overlay/Subtitles"]
 unique_name_in_owner = true

@@ -30,18 +30,19 @@ var _whale_origin: Vector3
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	_hero = Game.profile(Game.protagonist_id).visual_scene.instantiate() as CharacterVisual
+	_hero = Game.look(Game.profile(Game.protagonist_id)).instantiate() as CharacterVisual
 	hero_stand.add_child(_hero)
 	_hero.position = Vector3.UP * 0.9
+	# Free of the Crown.
+	sovereign.set_pylons(0)
 	_whale_origin = sovereign.position
-	_speaker.text = ""
-	_line.text = ""
+	_show_line("", "")
 	_credits.hide()
 	_roll.text = CreditsText.build()
 	Audio.music(&"mus_ending", 3.0)
 	Audio.ambience(&"amb_open_sea")
 	Audio.line_started.connect(_on_line_started)
-	Audio.line_finished.connect(func(_id: StringName) -> void: _speaker.text = ""; _line.text = "")
+	Audio.line_finished.connect(func(_id: StringName) -> void: _show_line("", ""))
 	create_tween().tween_property(_fade, "color:a", 0.0, 3.0)
 	_play()
 
@@ -119,5 +120,11 @@ func _leave() -> void:
 
 
 func _on_line_started(speaker_id: StringName, text: String, _seconds: float) -> void:
-	_speaker.text = Game.display_name(speaker_id)
+	_show_line(Game.display_name(speaker_id), text)
+
+
+func _show_line(speaker: String, text: String) -> void:
+	_speaker.text = speaker
 	_line.text = text
+	_speaker.visible = speaker != ""
+	_line.visible = text != ""

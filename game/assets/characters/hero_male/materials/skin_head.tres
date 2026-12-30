@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/skin.gdshader" id="1_4mdl3"]
+[ext_resource type="Texture2D" path="res://assets/characters/hero_male/textures/hero_male_head_albedo.png" id="2_vqy0a"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/skin_grain_normal.png" id="3_hrw0c"]
+[ext_resource type="Texture2D" path="res://assets/characters/hero_male/textures/hero_male_head_normal.png" id="4_a4whj"]
+[ext_resource type="Texture2D" path="res://assets/characters/hero_male/textures/hero_male_head_surface.png" id="5_7y25l"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4mdl3")
+shader_parameter/albedo_map = ExtResource("2_vqy0a")
+shader_parameter/normal_map = ExtResource("4_a4whj")
+shader_parameter/surface_map = ExtResource("5_7y25l")
+shader_parameter/grain_normal = ExtResource("3_hrw0c")
+shader_parameter/grain_tiling = 12.0
+shader_parameter/grain_strength = null
+shader_parameter/tint = null
+shader_parameter/normal_strength = null
+shader_parameter/roughness_scale = null
+shader_parameter/scatter = null

@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/ship_bow_wreck.res" id="1_7xegd"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dh4u4"]
+points = PackedVector3Array(8, 10, 13, 7.996868, 6.4996085, 13, 7.978074, 10, 6, -8, 10, 13, 7.498825, 2.999217, 13, 7.4126863, 6.4996085, 6, -7.97964, 10, 6, -7.998434, 6.4996085, 13, 4.6499605, 0, 13, 3.439311, 0, 6, 6.0908375, 2.999217, 6, -7.4142523, 6.4996085, 6, -7.5003915, 2.999217, 13, -4.651527, 0, 13, -3.440877, 0, 6, -6.0924044, 2.999217, 6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cd10a"]
+points = PackedVector3Array(7.9794374, 10, 6, 7.412378, 6.4996085, 6, 7.426438, 10, 0, -7.9794383, 10, 6, 6.0908036, 2.999217, 6, 6.0236316, 6.4996085, 0, -7.428001, 10, 0, -7.413942, 6.4996085, 6, 3.4382806, 0, 6, 2.1870027, 0, 0, 4.294337, 2.999217, 0, -6.0251946, 6.4996085, 0, -6.092367, 2.999217, 6, -3.4398446, 0, 6, -2.1885662, 0, 0, -4.2959, 2.999217, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yhfqf"]
+points = PackedVector3Array(7.427205, 10, 0, 6.024062, 6.4996085, 0, 6.162195, 10, -5, -7.427205, 10, 0, 4.2952166, 2.999217, 0, 1.0134621, 0, -5, -6.1636496, 10, -5, -6.0255165, 6.4996085, 0, 2.1868668, 0, 0, -1.0149155, 0, -5, -4.29667, 2.999217, 0, -2.188321, 0, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wpfy4"]
+points = PackedVector3Array(6.163263, 10, -5, 4.502995, 10, -9, -6.163263, 10, -5, 1.0147424, 0, -5, 0.0048265457, 0, -9, -4.5042014, 10, -9, -0.0060329437, 0, -9, -1.0159488, 0, -5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5vcka"]
+points = PackedVector3Array(-4.5032835, 10, -9, -2.194337, 10, -13, -0.0052900314, 0, -9, 4.5032835, 10, -9, 2.1934552, 10, -13, -0.013224125, 6.4996085, -12.998434, 0.0044078827, 0, -9, 0.012342453, 6.4996085, -12.998434)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1l3kw"]
+points = PackedVector3Array(0.0051534176, 0, -9, 0.31606627, 10, -15.599998, 2.1935685, 10, -13.000313, -0.005582571, 0, -9, -0.31649566, 10, -15.599998, -2.1935685, 10, -13.000313)
+
+[node name="ShipBowWreck" type="StaticBody3D" unique_id=1605320996]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1445562043]
+mesh = ExtResource("1_7xegd")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=343601879]
+shape = SubResource("ConvexPolygonShape3D_dh4u4")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=1695475093]
+shape = SubResource("ConvexPolygonShape3D_cd10a")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=381647692]
+shape = SubResource("ConvexPolygonShape3D_yhfqf")
+
+[node name="Collision4" type="CollisionShape3D" parent="." unique_id=771297202]
+shape = SubResource("ConvexPolygonShape3D_wpfy4")
+
+[node name="Collision5" type="CollisionShape3D" parent="." unique_id=712729960]
+shape = SubResource("ConvexPolygonShape3D_5vcka")
+
+[node name="Collision6" type="CollisionShape3D" parent="." unique_id=1020400537]
+shape = SubResource("ConvexPolygonShape3D_1l3kw")

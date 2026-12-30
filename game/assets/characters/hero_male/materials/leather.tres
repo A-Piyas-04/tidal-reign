@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/suit.gdshader" id="1_h0w3j"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/leather_height.png" id="2_nxfig"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/leather_normal.png" id="3_ex502"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_h0w3j")
+shader_parameter/base_color = Color(0.085, 0.125, 0.235, 1)
+shader_parameter/deep_color = Color(0.06, 0.09, 0.18, 1)
+shader_parameter/seam_color = Color(0.085, 0.125, 0.235, 1)
+shader_parameter/sheen_color = null
+shader_parameter/sheen = 0.2
+shader_parameter/weave_normal = ExtResource("3_ex502")
+shader_parameter/weave_height = ExtResource("2_nxfig")
+shader_parameter/weave_tiling = 9.0
+shader_parameter/weave_strength = 0.55
+shader_parameter/base_roughness = 0.36
+shader_parameter/specular = null

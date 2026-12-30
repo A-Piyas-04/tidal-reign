@@ -39,12 +39,14 @@ color = Color(0.52, 0.55, 0.47, 1)
 position = Vector3(0, -7.5, 40)
 size = Vector3(60, 19, 40)
 color = Color(0.8, 0.72, 0.55, 1)
+metadata/land = true
 
 [node name="Beach" parent="Island" instance=ExtResource("4")]
 position = Vector3(0, -6.71, 6.8)
 rotation = Vector3(-0.2618, 0.0, 0.0)
 size = Vector3(28, 10, 30)
 color = Color(0.8, 0.72, 0.55, 1)
+metadata/land = true
 
 [node name="CliffTower" parent="Island" instance=ExtResource("4")]
 position = Vector3(-24, -3.5, 14)

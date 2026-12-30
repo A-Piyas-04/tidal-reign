@@ -8,14 +8,14 @@ points = PackedVector3Array(0.6299999, 1, 0.43, 0.6299999, 1, -0.43, -0.63, 1, 0
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wbw13"]
 points = PackedVector3Array(-0.63, 0, 0.13, -0.63, 0, 0.43, -0.63, 1.4200001, 0.13, 0.6299999, 0, 0.13, 0.6299999, 0, 0.43, -0.63, 1.4200001, 0.43, 0.6299999, 1.4200001, 0.13, 0.6299999, 1.4200001, 0.43)
 
-[node name="GateConsole" type="StaticBody3D" unique_id=1865560501]
+[node name="GateConsole" type="StaticBody3D" unique_id=43312703]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1979462342]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1764573939]
 mesh = ExtResource("1_872qb")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=1277617443]
+[node name="Light" type="OmniLight3D" parent="." unique_id=49863027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.35)
 light_color = Color(0.25, 0.85, 1, 1)
 light_energy = 0.7
@@ -25,8 +25,8 @@ distance_fade_begin = 45.0
 distance_fade_length = 15.0
 omni_range = 3.0
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1912053673]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=847765280]
 shape = SubResource("ConvexPolygonShape3D_b8fr6")
 
-[node name="Collision2" type="CollisionShape3D" parent="." unique_id=263517431]
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=1307579923]
 shape = SubResource("ConvexPolygonShape3D_wbw13")

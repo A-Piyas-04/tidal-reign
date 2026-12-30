@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"tidal_blade"
 display_name = "Tidal Blade"
-description = "Attack up close to strike with a blade of water. Press again to chain three hits."
+description = "Attack up close to strike with a blade of water. Press again to chain five hits. The last one hits hardest."
 icon = ExtResource("2")
 input_action = &"attack"
 cooldown = 0.05

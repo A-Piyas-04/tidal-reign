@@ -2,7 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/environments/props/industrial_wall_lamp.res" id="1_tcaom"]
 
-[node name="IndustrialWallLamp" type="Node3D" unique_id=1234999176]
+[node name="IndustrialWallLamp" type="Node3D" unique_id=1640160819]
+metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1511465677]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=937393719]
 mesh = ExtResource("1_tcaom")

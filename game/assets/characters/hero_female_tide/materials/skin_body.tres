@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/skin.gdshader" id="1_morlv"]
+[ext_resource type="Texture2D" path="res://assets/characters/hero_female/textures/hero_female_body_albedo.png" id="2_12lxm"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/skin_grain_normal.png" id="3_gul24"]
+[ext_resource type="Texture2D" path="res://assets/characters/hero_female/textures/hero_female_body_normal.png" id="4_sqel7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_morlv")
+shader_parameter/albedo_map = ExtResource("2_12lxm")
+shader_parameter/normal_map = ExtResource("4_sqel7")
+shader_parameter/grain_normal = ExtResource("3_gul24")
+shader_parameter/grain_tiling = 17.0
+shader_parameter/grain_strength = 0.24
+shader_parameter/tint = null
+shader_parameter/normal_strength = null
+shader_parameter/roughness_scale = 0.66
+shader_parameter/thinness = 0.0
+shader_parameter/scatter = null

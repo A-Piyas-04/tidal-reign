@@ -68,7 +68,6 @@ def wall_4x4():
     p.box((0.52, 0.04, 0.34), (1.27, 0.25, 2.7), "steel_dark", 0.01)
     for i in range(6):
         p.box((0.44, 0.03, 0.014), (1.27, 0.275, 2.57 + i * 0.05), "rubber_black", 0)
-    p.text("B2", 0.34, (-1.27, 0.237, 2.72), "steel_dark", FRONT, depth=0.003)
     p.solid_box((4, 0.5, 4), (0, 0, 2))
     p.finish(shade=0.35)
 
@@ -208,7 +207,8 @@ def ceiling_4x4():
     for i, x in enumerate((0.85, 0.93, 1.01)):
         p.pipe([(x, -2, 0.12), (x, 2, 0.12)], 0.022, "rubber_black", sides=8)
     p.solid_box((4, 4, 0.4), (0, 0, 0.2))
-    p.finish(shade=0.5, extra={"children": [{"name": "Light", "light": "omni", "at": gd(0, 0, -0.35), "color": [0.82, 0.93, 1.0], "energy": 1.6, "reach": 7.5}]})
+    p.finish(shade=0.5)
+    k.variant("ceiling_4x4_lit", "ceiling_4x4", children=[{"name": "Light", "light": "omni", "at": gd(0, 0, -0.35), "color": [0.82, 0.93, 1.0], "energy": 2.4, "reach": 9.0}])
 
 
 def column_4m():
@@ -450,7 +450,7 @@ def tunnel_round_8m():
     outer = p.grid(24, 1, lambda u, v: (math.cos(u * TAU) * (inner + 0.4), -4 + v * 8, math.sin(u * TAU) * (inner + 0.4)), "steel_dark")
     lying = turn(x=90)
     for y in ribs:
-        p.lathe([(inner + 0.2, -0.14), (inner, -0.11), (inner, 0.11), (inner + 0.2, 0.14)], (0, y, 0), "steel_dark", 40, rot=lying)
+        p.lathe([(inner + 0.2, -0.14), (inner, -0.11), (inner, 0.11), (inner + 0.2, 0.14)], (0, y, 0), "steel_dark", 40, rot=lying, caps=False)
         for polygon in p.parts[-1].data.polygons:
             if polygon.normal.dot(Vector((polygon.center.x, 0, polygon.center.z))) > 0:
                 polygon.flip()

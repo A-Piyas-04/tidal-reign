@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/glow_sprite.gdshader" id="1_q3kdy"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/streak.png" id="2_2iwxo"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_q3kdy")
+shader_parameter/sheet = null
+shader_parameter/facing_mode = 0
+shader_parameter/play_sheet = null
+shader_parameter/foot = null
+shader_parameter/albedo_texture = ExtResource("2_2iwxo")
+shader_parameter/energy = 1.6
+shader_parameter/tint = Color(0.25, 0.85, 1, 1)

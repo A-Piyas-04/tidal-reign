@@ -5,13 +5,20 @@
 [ext_resource type="Material" path="res://resources/materials/creatures/sovereign_skin.tres" id="3"]
 [ext_resource type="Material" path="res://resources/materials/creatures/crown_steel.tres" id="p0"]
 [ext_resource type="Material" path="res://resources/materials/creatures/crown_hazard.tres" id="p1"]
+[ext_resource type="Material" path="res://resources/materials/effects/ember_glow.tres" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/maelstrom.tscn" id="5"]
 
-[node name="SovereignBody" type="Node3D" node_paths=PackedStringArray("model", "crown_light", "mouth")]
+[sub_resource type="QuadMesh" id="halo"]
+size = Vector2(15, 15)
+
+[node name="SovereignBody" type="Node3D" node_paths=PackedStringArray("model", "crown_light", "crown_glow", "maelstrom", "mouth")]
 script = ExtResource("1")
 model = NodePath("Model")
 paints = Dictionary[StringName, Material]({&"Steel": ExtResource("p0"), &"Hazard": ExtResource("p1")})
 material = ExtResource("3")
 crown_light = NodePath("Model/CrownLight")
+crown_glow = NodePath("Model/CrownGlow")
+maelstrom = NodePath("Maelstrom")
 mouth = NodePath("Model/Mouth")
 
 [node name="Model" parent="." instance=ExtResource("2")]
@@ -22,3 +29,13 @@ omni_range = 16.0
 
 [node name="Mouth" type="Marker3D" parent="Model"]
 position = Vector3(0, 0.2, -8.6)
+
+[node name="CrownGlow" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 6.0, -5.2)
+material_override = ExtResource("4")
+cast_shadow = 0
+mesh = SubResource("halo")
+
+[node name="Maelstrom" parent="." instance=ExtResource("5")]
+visible = false
+top_level = true

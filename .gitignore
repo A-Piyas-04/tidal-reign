@@ -39,6 +39,8 @@ node_modules/
 /tools/downloads/
 /tools/blender/
 /tools/export_templates/
+/tools/art/characters/work/
+/tools/save_backup/
 
 # --- C# (only if it is ever used) ---
 .mono/

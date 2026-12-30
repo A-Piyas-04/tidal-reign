@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/water_flow.gdshader" id="1_trgig"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/flow.png" id="2_u01k1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_trgig")
+shader_parameter/water_tint = null
+shader_parameter/deep_tint = null
+shader_parameter/power_color = null
+shader_parameter/power = 0.8
+shader_parameter/churn = 0.8
+shader_parameter/bend = null
+shader_parameter/murk = 0.4
+shader_parameter/flow_texture = ExtResource("2_u01k1")
+shader_parameter/tiling = Vector2(1, 1.6)
+shader_parameter/flow = Vector2(0, 1.4)
+shader_parameter/shear = null
+shader_parameter/ripple = 0.05
+shader_parameter/tear = 0.5
+shader_parameter/relief = null
+shader_parameter/fade_in = 0.12
+shader_parameter/fade_out = 0.45
+shader_parameter/side_fade = 0.3
+shader_parameter/opacity = null

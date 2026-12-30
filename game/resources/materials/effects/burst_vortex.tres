@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/water_burst.gdshader" id="1_6atod"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/flow.png" id="2_idnaw"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="3_fgnb7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6atod")
+shader_parameter/water_tint = null
+shader_parameter/deep_tint = null
+shader_parameter/power_color = null
+shader_parameter/power = 0.6
+shader_parameter/churn = 0.9
+shader_parameter/bend = null
+shader_parameter/murk = null
+shader_parameter/flow_texture = ExtResource("2_idnaw")
+shader_parameter/foam_texture = ExtResource("3_fgnb7")
+shader_parameter/radius_start = 0.8
+shader_parameter/radius_end = 2.9
+shader_parameter/tall = 0.8
+shader_parameter/opacity = 0.6

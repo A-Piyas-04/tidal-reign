@@ -6,8 +6,13 @@ extends CharacterBody3D
 
 signal state_changed(previous: MovementState.Id, current: MovementState.Id)
 signal jumped
-signal launched
-signal dashed(underwater: bool)
+## A leap from surfing. True when it was timed on the crest of a wave.
+signal launched(from_crest: bool)
+## A wave threw the surfing player into the air.
+signal crested
+## A dodge: forward, back, left or right, begun on ground, in air, on the
+## surface, underwater or while surfing.
+signal dashed(way: StringName, medium: StringName)
 signal landed(impact_speed: float)
 signal water_entered(speed: float)
 signal water_exited(speed: float)
@@ -46,12 +51,19 @@ var water_depth: float = -INF
 ## Velocity before the last collision response, for landing impact.
 var approach_velocity: Vector3 = Vector3.ZERO
 var is_sprinting: bool = false
+## Falling head first towards water.
+var is_diving: bool = false
+## A whole-body pose an ability holds, such as "vortex". Empty for none.
+var stance: StringName = &""
+## Height just gained by stepping onto an edge, for the body to smooth out.
+var step_lift: float = 0.0
 
 var _states: Dictionary[MovementState.Id, MovementState] = {}
 var _state: MovementState
 var _sprint_locked: bool = false
 var _dash_cooldown: float = 0.0
 var _evade_left: float = 0.0
+var _air_dash_used: bool = false
 
 
 func _ready() -> void:
@@ -77,6 +89,7 @@ func _physics_process(delta: float) -> void:
 	input.sample(delta)
 	water_depth = WaterRegion.depth_at(global_position)
 	is_sprinting = false
+	is_diving = false
 	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
 	_evade_left = maxf(_evade_left - delta, 0.0)
 	if not input.sprint_held:
@@ -84,21 +97,26 @@ func _physics_process(delta: float) -> void:
 
 	var next := _state.next_state()
 	if next == _state.id and _wants_dash():
-		next = MovementState.Id.DASH
-		_dash_cooldown = tuning.dash_cooldown
-		_evade_left = tuning.dash_evade_time
-		dashed.emit(_state.id == MovementState.Id.UNDERWATER)
-	if next != _state.id:
+		_dash()
+	elif next != _state.id:
 		_change_state(next)
+	if _state.id != MovementState.Id.AIR and _state.id != MovementState.Id.DASH:
+		_air_dash_used = false
 	_state.physics_update(delta)
 
 	approach_velocity = velocity
+	_step_up(delta)
 	move_and_slide()
 	stamina.tick(delta)
 
 
 func get_state_id() -> MovementState.Id:
 	return _state.id
+
+
+## The kind of the latest dodge: forward, back, left or right.
+func dash_way() -> StringName:
+	return (_states[MovementState.Id.DASH] as DashState).way
 
 
 func is_in_water() -> bool:
@@ -114,6 +132,32 @@ func is_submerged() -> bool:
 
 func facing_direction() -> Vector3:
 	return Basis(Vector3.UP, facing_yaw) * Vector3.FORWARD
+
+
+## The closest living enemy in the open within [param reach], or null.
+func nearest_enemy(reach: float) -> Node3D:
+	return Targeting.find(self, get_aim_point(), facing_direction(), reach, 180.0, &"enemies", 6.0)
+
+
+## True if the sea or a pool lies below, however high up. Ground that rises out
+## of the water does not count, but a bridge or a deck over it does.
+func has_water_below() -> bool:
+	if water_depth == -INF:
+		return false
+	if water_depth >= 0.0:
+		return true
+	var from := global_position + Vector3.UP * 0.5
+	var query := PhysicsRayQueryParameters3D.create(from, global_position + Vector3.UP * water_depth, collision_mask)
+	var passed: Array[RID] = []
+	for attempt in 6:
+		query.exclude = passed
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.is_empty():
+			return true
+		if (hit["collider"] as Node).has_meta(&"land"):
+			return false
+		passed.append(hit["rid"])
+	return true
 
 
 ## Middle of the body, for enemies to aim at.
@@ -150,11 +194,17 @@ func enable() -> void:
 	(_states[MovementState.Id.DISABLED] as DisabledState).release()
 
 
+## True in the first moments of a dodge, when hits miss.
+func is_evading() -> bool:
+	return _evade_left > 0.0
+
+
 func receive_hit(hit: HitInfo) -> bool:
 	if _evade_left > 0.0 or health.is_dead:
 		return false
 	if abilities.try_block(hit):
 		return true
+	hit = hit.scaled(Settings.damage_taken())
 	if not health.apply(hit):
 		return false
 	velocity = (velocity + hit.impulse).limit_length(maxf(velocity.length(), MAXIMUM_KNOCKBACK))
@@ -206,8 +256,49 @@ func turn_towards(direction: Vector3, turn_speed: float, delta: float) -> void:
 	facing_yaw = rotate_toward(facing_yaw, atan2(-goal.x, -goal.z), turn_speed * delta)
 
 
+## Walks over low edges: if something no higher than a step blocks the way and
+## there is room to stand on it, the body is set on top.
+func _step_up(delta: float) -> void:
+	if not is_on_floor() or motion_mode != MOTION_MODE_GROUNDED or velocity.y > 0.5:
+		return
+	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
+	if motion.length_squared() < 0.0001:
+		return
+	var blocked := KinematicCollision3D.new()
+	if not test_move(global_transform, motion, blocked) or blocked.get_normal().y > cos(floor_max_angle):
+		return
+	# Far enough on for the round foot of the body to rest on the edge.
+	var onwards := motion.normalized() * maxf(motion.length(), 0.16)
+	var rise := Vector3.UP * tuning.step_height
+	var raised := global_transform.translated(rise)
+	if test_move(global_transform, rise) or test_move(raised, onwards):
+		return
+	var landing := KinematicCollision3D.new()
+	if not test_move(raised.translated(onwards), -rise, landing) or landing.get_normal().y < cos(floor_max_angle):
+		return
+	var height := tuning.step_height - landing.get_travel().length()
+	if height < 0.01:
+		return
+	global_position += onwards + Vector3.UP * height
+	step_lift += height
+
+
+func _dash() -> void:
+	_dash_cooldown = tuning.dash_cooldown
+	_evade_left = tuning.dash_evade_time
+	if _state.id == MovementState.Id.SURF:
+		dashed.emit((_state as SurfState).cut(), &"surf")
+		return
+	_air_dash_used = _state.id == MovementState.Id.AIR
+	_change_state(MovementState.Id.DASH)
+	var dash := _state as DashState
+	dashed.emit(dash.way, dash.medium)
+
+
 func _wants_dash() -> bool:
-	if _state.id != MovementState.Id.GROUND and _state.id != MovementState.Id.UNDERWATER:
+	if _state.id == MovementState.Id.DASH or _state.id == MovementState.Id.DISABLED:
+		return false
+	if _state.id == MovementState.Id.AIR and _air_dash_used:
 		return false
 	return _dash_cooldown <= 0.0 and input.consume(&"dash") and stamina.spend(tuning.dash_cost)
 

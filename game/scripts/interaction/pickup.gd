@@ -48,6 +48,7 @@ func _on_body_entered(body: Node3D) -> void:
 			player.health.heal(amount)
 			Fx.spawn(&"heal_burst", player.get_aim_point())
 			Audio.play(&"pickup_health", player)
+			Audio.play(&"heal", player)
 		Kind.STAMINA:
 			player.stamina.restore(amount)
 			Audio.play(&"pickup_stamina", player)

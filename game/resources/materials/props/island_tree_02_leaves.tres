@@ -1,19 +1,24 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_8ul1i"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_02/island_tree_02_leaves_diff.jpg" id="2_ii6gw"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_02/island_tree_02_leaves_arm.jpg" id="3_j5kko"]
-[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_02/island_tree_02_leaves_nor.jpg" id="4_o8wvy"]
+[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_obqln"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_02/island_tree_02_leaves_leaf.png" id="2_8ul1i"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_02/island_tree_02_leaves_nor.jpg" id="3_ii6gw"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_8ul1i")
-shader_parameter/albedo_texture = ExtResource("2_ii6gw")
-shader_parameter/normal_texture = ExtResource("4_o8wvy")
-shader_parameter/arm_texture = ExtResource("3_j5kko")
-shader_parameter/tint = null
+shader = ExtResource("1_obqln")
+shader_parameter/albedo_texture = ExtResource("2_8ul1i")
+shader_parameter/normal_texture = ExtResource("3_ii6gw")
+shader_parameter/tint = Color(1.12, 1.28, 1.05, 1)
 shader_parameter/alpha_cut = null
-shader_parameter/wind_strength = null
+shader_parameter/crown_height = 2.2
+shader_parameter/crown_radius = 2.2
+shader_parameter/rounded = 0.8
+shader_parameter/translucency = null
+shader_parameter/dryness = 0.12
+shader_parameter/dry_color = null
+shader_parameter/depth_shade = null
+shader_parameter/wind_strength = 0.05
 shader_parameter/wind_speed = null
 shader_parameter/wind_direction = null
-shader_parameter/stiffness_height = null
+shader_parameter/stiffness_height = 3.0

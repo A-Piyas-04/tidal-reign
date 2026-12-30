@@ -4,7 +4,7 @@ extends Node
 ## touches Input, so cutscenes and tests can take over cleanly.
 
 ## A press this many seconds early still counts.
-@export var buffer_time: float = 0.14
+@export var buffer_time: float = 0.18
 
 const _BUFFERED: Array[StringName] = [
 	&"jump", &"dash", &"attack", &"interact", &"ability_vortex", &"ability_grasp",

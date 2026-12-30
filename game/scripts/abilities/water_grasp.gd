@@ -10,10 +10,13 @@ extends Ability
 @export var assist_cone: float = 22.0
 ## A throw bends towards an enemy this close to the aim, in degrees.
 @export var throw_assist: float = 9.0
+## The body winds up for this long before the throw leaves the hands.
+@export var windup: float = 0.22
 
 var _target: Node3D
 var _tendril: Node3D
 var _loop: int = 0
+var _throw_left: float = -1.0
 
 
 func denial_reason() -> StringName:
@@ -25,6 +28,7 @@ func denial_reason() -> StringName:
 
 func _on_start() -> void:
 	_target = _find_target()
+	_throw_left = -1.0
 	controller.animate(&"grasp_start")
 	Audio.play(&"grasp_cast", player)
 	_tendril = EffectLibrary.create(&"water_tendril")
@@ -52,10 +56,18 @@ func _on_tick(delta: float) -> void:
 	if not _has_released:
 		return
 	var goal := player.get_aim_point() + controller.aim_direction() * hold_distance + Vector3.UP * 0.4
+	if _throw_left >= 0.0:
+		# Drawn back, then hurled.
+		_target.call(&"move_grasped", goal - controller.aim_direction() * 1.4 + Vector3.UP * 0.5, delta)
+		_throw_left -= delta
+		if _throw_left < 0.0:
+			_throw()
+		return
 	_target.call(&"move_grasped", goal, delta)
 	var tired := not player.stamina.drain(definition.stamina_drain, delta)
 	if tired or not player.input.grasp_held or _elapsed >= definition.duration or player.input.consume(&"attack"):
-		_throw()
+		_throw_left = windup
+		controller.animate(&"grasp_throw")
 
 
 func _is_done() -> bool:
@@ -82,8 +94,9 @@ func _throw() -> void:
 	if enemy:
 		direction = (Targeting.aim_point(enemy) - from).normalized()
 	held.call(&"end_grasp", direction * definition.speed)
-	controller.animate(&"grasp_throw")
 	Audio.play(&"grasp_throw", player)
+	Fx.spawn(&"dash_burst", from, direction)
+	Fx.shake(0.15)
 	end()
 
 

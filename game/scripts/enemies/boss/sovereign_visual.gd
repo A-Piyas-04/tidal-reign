@@ -30,6 +30,11 @@ func set_exposed(_on: bool) -> void:
 	pass
 
 
+## Wings laid back from 0 to 1, and the bend of the body (one over its radius).
+func set_shape(_fold: float, _curl: float) -> void:
+	pass
+
+
 ## The mouth, in world space.
 func get_mouth() -> Vector3:
 	return global_position - global_basis.z * 8.0

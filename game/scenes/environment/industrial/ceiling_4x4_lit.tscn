@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/ceiling_4x4.res" id="1_nbb7h"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aa3ce"]
+points = PackedVector3Array(-2, 0, -2, -2, 0.4, -2, 2, 0, -2, -2, 0, 2, -2, 0.4, 2, 2, 0.4, -2, 2, 0, 2, 2, 0.4, 2)
+
+[node name="Ceiling4x4Lit" type="StaticBody3D" unique_id=412870542]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2010314247]
+mesh = ExtResource("1_nbb7h")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1833225971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+light_color = Color(0.82, 0.93, 1, 1)
+light_energy = 2.4
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 9.0
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1791458379]
+shape = SubResource("ConvexPolygonShape3D_aa3ce")

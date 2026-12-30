@@ -22,6 +22,10 @@ func _run() -> void:
 		root.add_child(view)
 		var scene: Node = (load(job.scene) as PackedScene).instantiate()
 		view.add_child(scene)
+		if not scene.has_node("Abilities"):
+			var abilities := ShowcaseAbilities.new()
+			abilities.name = "Abilities"
+			scene.add_child(abilities)
 		var camera := Camera3D.new()
 		camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		view.add_child(camera)
@@ -31,12 +35,12 @@ func _run() -> void:
 			camera.position = _vector(shot.at)
 			camera.look_at(_vector(shot.look))
 			camera.current = true
-			for request: Array in shot.get("call", []):
-				scene.get_node(request[0]).callv(request[1], request.slice(2))
 			for change: Array in shot.get("set", []):
 				scene.get_node(change[0]).set_indexed(change[1], change[2])
+			for request: Array in shot.get("call", []):
+				scene.get_node(request[0]).callv(request[1], request.slice(2).map(_argument))
 			view.msaa_3d = shot.get("msaa", 2)
-			await create_timer(shot.get("wait", 0.6)).timeout
+			await create_timer(shot.get("wait", 0.6), true, false, true).timeout
 			await RenderingServer.frame_post_draw
 			view.get_texture().get_image().save_png(shot.out)
 			if job.get("measure", false):
@@ -53,6 +57,11 @@ func _run() -> void:
 		view.queue_free()
 		await process_frame
 	quit()
+
+
+## A list of three numbers in a call stands for a Vector3.
+func _argument(value: Variant) -> Variant:
+	return _vector(value) if value is Array and value.size() == 3 and value[0] is float else value
 
 
 func _vector(list: Array) -> Vector3:

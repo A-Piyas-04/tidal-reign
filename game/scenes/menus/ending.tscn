@@ -1,12 +1,23 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/water/sea_state.gd" id="sea_state"]
 [ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="sea"]
-[ext_resource type="Resource" path="res://resources/environments/sea/glass.tres" id="state"]
 [ext_resource type="Environment" path="res://resources/environments/calm_dawn.tres" id="env"]
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="theme"]
 [ext_resource type="Script" path="res://scripts/menus/ending.gd" id="script"]
-[ext_resource type="Script" path="res://scripts/enemies/boss/sovereign_visual.gd" id="whale"]
-[ext_resource type="PackedScene" path="res://scenes/levels/greybox_block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/sovereign_visual.tscn" id="whale"]
+[ext_resource type="PackedScene" path="res://scenes/menus/skerry.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/environment/reef/sea_stack_a.tscn" id="stack_a"]
+[ext_resource type="PackedScene" path="res://scenes/environment/reef/sea_stack_c.tscn" id="stack_c"]
+
+[sub_resource type="Resource" id="state"]
+script = ExtResource("sea_state")
+wave_height = 0.08
+wave_length = 22.0
+wave_speed = 2.0
+crest_sharpness = 1.0
+ripple_strength = 0.09
+shore_foam_width = 0.12
 
 [node name="Ending" type="Node3D" node_paths=PackedStringArray("hero_stand", "sovereign", "camera", "shots")]
 script = ExtResource("script")
@@ -19,26 +30,31 @@ shots = [NodePath("Shot1"), NodePath("Shot2"), NodePath("Shot3")]
 environment = ExtResource("env")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.3, 2.9, 0)
+rotation = Vector3(-0.15, 2.5, 0)
 light_color = Color(1, 0.8, 0.62, 1)
 light_energy = 1.7
 shadow_enabled = true
 directional_shadow_max_distance = 80.0
 
 [node name="Sea" parent="." instance=ExtResource("sea")]
-sea_state = ExtResource("state")
+sea_state = SubResource("state")
 
-[node name="Rock" parent="." instance=ExtResource("block")]
-position = Vector3(0, 0.1, 1)
-size = Vector3(4.5, 1.4, 5)
+[node name="Rock" parent="." instance=ExtResource("rock")]
+position = Vector3(0, 0.95, 0)
+
+[node name="StackNear" parent="." instance=ExtResource("stack_a")]
+position = Vector3(-46, 0, -95)
+
+[node name="StackFar" parent="." instance=ExtResource("stack_c")]
+position = Vector3(62, -3, -150)
+rotation = Vector3(0, 1.2, 0)
 
 [node name="Hero" type="Node3D" parent="."]
 position = Vector3(0, 0.8, 0)
 
-[node name="Sovereign" type="Node3D" parent="."]
-position = Vector3(2, -1.2, -16)
+[node name="Sovereign" parent="." instance=ExtResource("whale")]
+position = Vector3(2, -0.3, -16)
 rotation = Vector3(0, 1.9, 0)
-script = ExtResource("whale")
 
 [node name="Shot1" type="Marker3D" parent="."]
 position = Vector3(2.6, 2.3, 4.6)
@@ -71,13 +87,13 @@ mouse_filter = 2
 [node name="Speaker" type="Label" parent="Ui/Root"]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0
+anchor_left = 0.5
 anchor_top = 1
-anchor_right = 1
+anchor_right = 0.5
 anchor_bottom = 1
-offset_left = 0
-offset_top = -240
-offset_right = 0
+offset_left = -560
+offset_top = -236
+offset_right = 560
 offset_bottom = -200
 horizontal_alignment = 1
 theme_type_variation = &"SpeakerLabel"
@@ -92,7 +108,7 @@ anchor_bottom = 1
 offset_left = -560
 offset_top = -200
 offset_right = 560
-offset_bottom = -110
+offset_bottom = -155
 horizontal_alignment = 1
 autowrap_mode = 2
 theme_type_variation = &"SubtitleLabel"

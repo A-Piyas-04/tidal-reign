@@ -1,10 +1,11 @@
 class_name FallingDebris
 extends Node3D
-## Wreckage from the storm above. A light shaft marks where it will land.
+## Wreckage from the storm above. A shaft of light and a closing ring mark where it
+## will land.
 
 @export var warning: float = 1.1
 @export var speed: float = 17.0
-@export var damage: float = 16.0
+@export var damage: float = 15.0
 @export var radius: float = 1.7
 @export var marker: Node3D
 @export var body: Node3D
@@ -17,8 +18,20 @@ var _has_hit: bool = false
 var _spin: Vector3 = Vector3(randf_range(-1.5, 1.5), randf_range(-1.0, 1.0), randf_range(-1.5, 1.5))
 
 
+func _ready() -> void:
+	var pieces := body.find_children("Piece*", "Node3D", true, false)
+	var chosen: Node = pieces.pick_random()
+	for piece: Node3D in pieces:
+		piece.visible = piece == chosen
+	body.rotation = Vector3(randf(), randf(), randf()) * TAU
+	marker.global_position.y = floor_height + 0.15
+
+
 func _physics_process(delta: float) -> void:
 	_age += delta
+	var landing := warning + (global_position.y - floor_height - 0.6) / speed
+	for part: GeometryInstance3D in marker.find_children("*", "GeometryInstance3D", true, false):
+		part.set_instance_shader_parameter(&"age", clampf(_age / landing, 0.0, 1.0))
 	body.rotation += _spin * delta
 	if _age < warning:
 		body.global_position.y = global_position.y
@@ -30,6 +43,6 @@ func _physics_process(delta: float) -> void:
 			_has_hit = true
 			player.receive_hit(HitInfo.create(damage, &"boss", body.global_position, Vector3.DOWN * 7.0, source, 0.35))
 	if body.global_position.y <= floor_height + 0.6:
-		Fx.spawn(&"bubbles_burst", body.global_position, Vector3.UP, 2.0)
+		Fx.spawn(&"debris_impact", body.global_position)
 		Audio.play(&"metal_groan", body.global_position)
 		queue_free()

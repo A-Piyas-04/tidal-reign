@@ -11,12 +11,16 @@ const ANGRY := Color(1.0, 0.1, 0.03)
 ## Finished materials by the name they have in the model.
 @export var paints: Dictionary[StringName, Material] = {}
 
+## Pitch of the shell and its eye, in radians. Up is positive.
+var tip: float = 0.0
+
 var _pods: Array[Node3D] = []
 var _lens: Node3D
 var _glow: StandardMaterial3D
 var _telegraph: float = 0.0
 var _knock: Vector3 = Vector3.ZERO
 var _recoil: float = 0.0
+var _lean: Vector3 = Vector3.ZERO
 var _is_dead: bool = false
 var _time: float = randf() * 10.0
 
@@ -42,8 +46,11 @@ func set_motion(local_velocity: Vector3, delta: float) -> void:
 	_knock = _knock.lerp(Vector3.ZERO, 1.0 - exp(-5.0 * delta))
 	_recoil = lerpf(_recoil, 0.0, 1.0 - exp(-9.0 * delta))
 	var goal := Vector3(lean.z, 0.0, -lean.x) + _knock
-	model.rotation = model.rotation.lerp(goal, 1.0 - exp(-6.0 * delta))
-	model.position = Vector3(0.0, sin(_time * 1.7) * 0.05, _recoil)
+	_lean = _lean.lerp(goal, 1.0 - exp(-6.0 * delta))
+	if _is_dead:
+		tip = lerpf(tip, 0.0, 1.0 - exp(-3.0 * delta))
+	model.rotation = _lean + Vector3(tip, 0.0, 0.0)
+	model.position = Vector3(0.0, sin(_time * 1.7) * 0.05, 0.0) + Vector3(0.0, 0.0, _recoil).rotated(Vector3.RIGHT, tip)
 	for i in _pods.size():
 		_pods[i].rotation.x = lerpf(_pods[i].rotation.x, clampf(local_velocity.z * 0.09, -0.7, 0.7), 1.0 - exp(-8.0 * delta))
 		_pods[i].rotation.y = lerpf(_pods[i].rotation.y, clampf(-local_velocity.x * 0.09, -0.7, 0.7), 1.0 - exp(-8.0 * delta))
@@ -74,4 +81,4 @@ func play_action(id: StringName) -> void:
 
 
 func get_muzzle() -> Vector3:
-	return global_transform * Vector3(0.0, -0.42, -0.75)
+	return model.global_transform * Vector3(0.0, -0.42, -0.75)

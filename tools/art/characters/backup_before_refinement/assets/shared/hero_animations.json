@@ -1,0 +1,366 @@
+{
+ "clips": {
+  "idle": {
+   "loop": true,
+   "length": 2.5,
+   "events": []
+  },
+  "walk": {
+   "loop": true,
+   "length": 1.3333,
+   "events": [
+    [
+     0.0,
+     "footstep_l"
+    ],
+    [
+     0.6667,
+     "footstep_r"
+    ]
+   ]
+  },
+  "jog": {
+   "loop": true,
+   "length": 0.9333,
+   "events": [
+    [
+     0.0,
+     "footstep_l"
+    ],
+    [
+     0.4667,
+     "footstep_r"
+    ]
+   ]
+  },
+  "sprint": {
+   "loop": true,
+   "length": 0.6667,
+   "events": [
+    [
+     0.0,
+     "footstep_l"
+    ],
+    [
+     0.3333,
+     "footstep_r"
+    ]
+   ]
+  },
+  "hit": {
+   "loop": false,
+   "length": 0.3333,
+   "events": []
+  },
+  "hit_heavy": {
+   "loop": false,
+   "length": 0.8333,
+   "events": []
+  },
+  "death": {
+   "loop": false,
+   "length": 2.4,
+   "events": []
+  },
+  "interact": {
+   "loop": false,
+   "length": 1.4,
+   "events": []
+  },
+  "dodge_forward": {
+   "loop": false,
+   "length": 0.8667,
+   "events": []
+  },
+  "swim_idle": {
+   "loop": true,
+   "length": 3.3333,
+   "events": []
+  },
+  "swim_forward": {
+   "loop": true,
+   "length": 1.3333,
+   "events": []
+  },
+  "swim_fast": {
+   "loop": true,
+   "length": 0.8667,
+   "events": []
+  },
+  "surf": {
+   "loop": true,
+   "length": 2.4,
+   "events": []
+  },
+  "dodge_swim_forward": {
+   "loop": false,
+   "length": 0.6,
+   "events": []
+  },
+  "hydro_shot": {
+   "loop": false,
+   "length": 0.6,
+   "events": []
+  },
+  "shield_start": {
+   "loop": false,
+   "length": 0.3333,
+   "events": []
+  },
+  "shield_hold": {
+   "loop": true,
+   "length": 2.0,
+   "events": []
+  },
+  "shield_end": {
+   "loop": false,
+   "length": 0.3333,
+   "events": []
+  },
+  "grasp_start": {
+   "loop": false,
+   "length": 0.3667,
+   "events": []
+  },
+  "grasp_hold": {
+   "loop": true,
+   "length": 2.0,
+   "events": []
+  },
+  "stance": {
+   "loop": true,
+   "length": 0.0333,
+   "events": []
+  },
+  "menu_idle": {
+   "loop": true,
+   "length": 6.0,
+   "events": []
+  },
+  "jump_start": {
+   "loop": false,
+   "length": 0.3,
+   "events": []
+  },
+  "rising": {
+   "loop": true,
+   "length": 1.0,
+   "events": []
+  },
+  "peak": {
+   "loop": true,
+   "length": 1.0,
+   "events": []
+  },
+  "falling": {
+   "loop": true,
+   "length": 1.0,
+   "events": []
+  },
+  "leap_rising": {
+   "loop": true,
+   "length": 1.0,
+   "events": []
+  },
+  "leap_peak": {
+   "loop": true,
+   "length": 1.0,
+   "events": []
+  },
+  "jump_land": {
+   "loop": false,
+   "length": 0.4667,
+   "events": []
+  },
+  "dodge_back": {
+   "loop": false,
+   "length": 0.7333,
+   "events": []
+  },
+  "dodge_left": {
+   "loop": false,
+   "length": 0.6667,
+   "events": []
+  },
+  "dodge_right": {
+   "loop": false,
+   "length": 0.6667,
+   "events": []
+  },
+  "dodge_swim_left": {
+   "loop": false,
+   "length": 0.6333,
+   "events": []
+  },
+  "dodge_swim_right": {
+   "loop": false,
+   "length": 0.6333,
+   "events": []
+  },
+  "dodge_swim_back": {
+   "loop": false,
+   "length": 0.6333,
+   "events": []
+  },
+  "blade_1": {
+   "loop": false,
+   "length": 0.6667,
+   "events": []
+  },
+  "blade_2": {
+   "loop": false,
+   "length": 0.6333,
+   "events": []
+  },
+  "blade_3": {
+   "loop": false,
+   "length": 0.7,
+   "events": []
+  },
+  "blade_4": {
+   "loop": false,
+   "length": 0.7667,
+   "events": []
+  },
+  "blade_5": {
+   "loop": false,
+   "length": 1.0333,
+   "events": []
+  },
+  "blade_swim_1": {
+   "loop": false,
+   "length": 0.6333,
+   "events": []
+  },
+  "blade_swim_2": {
+   "loop": false,
+   "length": 0.6333,
+   "events": []
+  },
+  "blade_swim_3": {
+   "loop": false,
+   "length": 0.6667,
+   "events": []
+  },
+  "hydro_shot_left": {
+   "loop": false,
+   "length": 0.6,
+   "events": []
+  },
+  "hydro_shot_spin": {
+   "loop": false,
+   "length": 0.6667,
+   "events": []
+  },
+  "shield_wave": {
+   "loop": false,
+   "length": 0.5333,
+   "events": []
+  },
+  "shield_burst": {
+   "loop": false,
+   "length": 0.4,
+   "events": []
+  },
+  "grasp_throw": {
+   "loop": false,
+   "length": 0.7667,
+   "events": []
+  },
+  "vortex_cast": {
+   "loop": false,
+   "length": 0.8,
+   "events": []
+  },
+  "vortex_hold": {
+   "loop": true,
+   "length": 2.4,
+   "events": []
+  },
+  "vortex_end": {
+   "loop": false,
+   "length": 0.9,
+   "events": []
+  },
+  "surf_low": {
+   "loop": true,
+   "length": 2.4,
+   "events": []
+  },
+  "surf_cut_left": {
+   "loop": false,
+   "length": 0.6,
+   "events": []
+  },
+  "surf_cut_right": {
+   "loop": false,
+   "length": 0.6,
+   "events": []
+  },
+  "air_flip": {
+   "loop": false,
+   "length": 0.9,
+   "events": []
+  },
+  "air_spin": {
+   "loop": false,
+   "length": 0.9,
+   "events": []
+  },
+  "dive": {
+   "loop": true,
+   "length": 1.0,
+   "events": []
+  },
+  "hydro_shot_up": {
+   "loop": false,
+   "length": 0.6,
+   "events": []
+  },
+  "hydro_shot_left_up": {
+   "loop": false,
+   "length": 0.6,
+   "events": []
+  },
+  "shield_start_up": {
+   "loop": false,
+   "length": 0.3333,
+   "events": []
+  },
+  "shield_hold_up": {
+   "loop": true,
+   "length": 2.0,
+   "events": []
+  },
+  "shield_end_up": {
+   "loop": false,
+   "length": 0.3333,
+   "events": []
+  },
+  "grasp_start_up": {
+   "loop": false,
+   "length": 0.3667,
+   "events": []
+  },
+  "grasp_hold_up": {
+   "loop": true,
+   "length": 2.0,
+   "events": []
+  },
+  "hit_up": {
+   "loop": false,
+   "length": 0.3333,
+   "events": []
+  },
+  "interact_up": {
+   "loop": false,
+   "length": 1.4,
+   "events": []
+  }
+ },
+ "strides": {
+  "walk": 1.74,
+  "jog": 6.42,
+  "sprint": 6.343
+ }
+}

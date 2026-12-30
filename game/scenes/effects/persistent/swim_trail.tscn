@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/swim_trail_effect.gd" id="1_6rfhc"]
+[ext_resource type="Material" path="res://resources/materials/effects/swim_ribbon.tres" id="2_ckcbe"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effects/swim_ribbon.res" id="3_3mnku"]
+[ext_resource type="Material" path="res://resources/materials/effects/bubble.tres" id="4_s3nko"]
+[ext_resource type="Material" path="res://resources/materials/effects/mist.tres" id="5_p4xa3"]
+
+[sub_resource type="Gradient" id="Gradient_qqh8a"]
+offsets = PackedFloat32Array(0, 0.03, 0.6, 1)
+colors = PackedColorArray(0.86, 0.97, 1, 0, 0.86, 0.97, 1, 0.8, 0.86, 0.97, 1, 0.8, 0.86, 0.97, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n0d5e"]
+gradient = SubResource("Gradient_qqh8a")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2thxo"]
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 0.28
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.7
+gravity = Vector3(0, 0.9, 0)
+damping_min = 0.6
+damping_max = 0.78
+scale_min = 0.02
+scale_max = 0.075
+color_ramp = SubResource("GradientTexture1D_n0d5e")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_noise_scale = 2.2
+turbulence_influence_max = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_c0trx"]
+
+[sub_resource type="Gradient" id="Gradient_m1kuj"]
+offsets = PackedFloat32Array(0, 0.001, 0.5, 1)
+colors = PackedColorArray(0.9, 1, 1, 0.75, 0.9, 1, 1, 0.75, 0.9, 1, 1, 0.75, 0.9, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xjbvk"]
+gradient = SubResource("Gradient_m1kuj")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s3x24"]
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 0.22
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0.5, 0)
+damping_min = 0.8
+damping_max = 1.04
+scale_min = 0.008
+scale_max = 0.024
+color_ramp = SubResource("GradientTexture1D_xjbvk")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_bdovk"]
+
+[sub_resource type="Gradient" id="Gradient_816ip"]
+offsets = PackedFloat32Array(0, 0.15, 0.4, 1)
+colors = PackedColorArray(0.75, 0.95, 1, 0, 0.75, 0.95, 1, 0.13, 0.75, 0.95, 1, 0.13, 0.75, 0.95, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ko5in"]
+gradient = SubResource("Gradient_816ip")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_mjw4x"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(1, 1.6), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a3is4"]
+curve = SubResource("Curve_mjw4x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d1rb5"]
+lifetime_randomness = 0.4
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.3
+gravity = Vector3(0, 0, 0)
+scale_min = 0.35
+scale_max = 0.6
+scale_curve = SubResource("CurveTexture_a3is4")
+color_ramp = SubResource("GradientTexture1D_ko5in")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_knvpf"]
+
+[node name="SwimTrail" type="Node3D" unique_id=1443317978 node_paths=PackedStringArray("ribbons", "bubbles")]
+script = ExtResource("1_6rfhc")
+ribbons = [NodePath("Ribbon0"), NodePath("Ribbon1"), NodePath("Ribbon2")]
+bubbles = [NodePath("Bubbles"), NodePath("Fizz"), NodePath("Cloud")]
+
+[node name="Ribbon0" type="MeshInstance3D" parent="." unique_id=1104170491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.35)
+material_override = ExtResource("2_ckcbe")
+cast_shadow = 0
+instance_shader_parameters/seed = 0.0
+mesh = ExtResource("3_3mnku")
+
+[node name="Ribbon1" type="MeshInstance3D" parent="." unique_id=963351334]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0.95, 0.35)
+material_override = ExtResource("2_ckcbe")
+cast_shadow = 0
+instance_shader_parameters/seed = 0.41
+mesh = ExtResource("3_3mnku")
+
+[node name="Ribbon2" type="MeshInstance3D" parent="." unique_id=55543607]
+transform = Transform3D(-0.4999999, 0.86602545, 0, -0.86602545, -0.4999999, 0, 0, 0, 1, 0, 0.95, 0.35)
+material_override = ExtResource("2_ckcbe")
+cast_shadow = 0
+instance_shader_parameters/seed = 0.82
+mesh = ExtResource("3_3mnku")
+
+[node name="Bubbles" type="GPUParticles3D" parent="." unique_id=1107429171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.5)
+material_override = ExtResource("4_s3nko")
+cast_shadow = 0
+amount = 90
+lifetime = 1.3
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_2thxo")
+draw_pass_1 = SubResource("QuadMesh_c0trx")
+
+[node name="Fizz" type="GPUParticles3D" parent="." unique_id=434655298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.4)
+material_override = ExtResource("4_s3nko")
+cast_shadow = 0
+amount = 150
+lifetime = 0.8
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_s3x24")
+draw_pass_1 = SubResource("QuadMesh_bdovk")
+
+[node name="Cloud" type="GPUParticles3D" parent="." unique_id=314501633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.6)
+material_override = ExtResource("5_p4xa3")
+cast_shadow = 0
+amount = 16
+lifetime = 0.7
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_d1rb5")
+draw_pass_1 = SubResource("QuadMesh_knvpf")

@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/lighting/sunrise_clearing.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/environment/showcase_ground.gd" id="3"]
+[ext_resource type="Material" path="res://resources/materials/terrain_coast.tres" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/steel_deck_4x4.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/steel_post_4m.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/railing_4m.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/steel_ramp_4x6.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/container_a.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/container_c.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/container_b.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/container_open.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/resonance_beacon.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/gate_console.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/light_mast.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/steel_stairs_3m.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/gantry_leg.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/valve_wheel.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/radio_set.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/wooden_military_crate.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/barrel_02.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/barrel_01.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/environment/props/portable_generator.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/sea_gate_frame.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://scenes/environment/industrial/sea_gate_door.tscn" id="25"]
+
+[node name="OutpostShowcase" type="Node3D"]
+
+[node name="Lighting" parent="." instance=ExtResource("1")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 0.000, 0.000, 0.000)
+
+[node name="Water" parent="." instance=ExtResource("2")]
+size = Vector2(1000, 1000)
+depth = 60.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+script = ExtResource("3")
+ground_material = ExtResource("4")
+
+
+[node name="SteelDeck4X42" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -10.000, 1.600, -16.000)
+
+[node name="SteelPost4M3" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -12.000, -2.500, -18.000)
+
+[node name="SteelDeck4X44" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -10.000, 1.600, -12.000)
+
+[node name="SteelDeck4X45" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -10.000, 1.600, -8.000)
+
+[node name="SteelPost4M6" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -12.000, -2.500, -10.000)
+
+[node name="SteelDeck4X47" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -6.000, 1.600, -16.000)
+
+[node name="SteelDeck4X48" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -6.000, 1.600, -12.000)
+
+[node name="SteelPost4M9" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -8.000, -2.500, -14.000)
+
+[node name="SteelDeck4X410" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -6.000, 1.600, -8.000)
+
+[node name="SteelDeck4X411" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -2.000, 1.600, -16.000)
+
+[node name="SteelPost4M12" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -4.000, -2.500, -18.000)
+
+[node name="SteelDeck4X413" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -2.000, 1.600, -12.000)
+
+[node name="SteelDeck4X414" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -2.000, 1.600, -8.000)
+
+[node name="SteelPost4M15" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -4.000, -2.500, -10.000)
+
+[node name="SteelDeck4X416" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 2.000, 1.600, -16.000)
+
+[node name="SteelDeck4X417" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 2.000, 1.600, -12.000)
+
+[node name="SteelPost4M18" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 0.000, -2.500, -14.000)
+
+[node name="SteelDeck4X419" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 2.000, 1.600, -8.000)
+
+[node name="SteelDeck4X420" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 6.000, 1.600, -16.000)
+
+[node name="SteelPost4M21" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 4.000, -2.500, -18.000)
+
+[node name="SteelDeck4X422" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 6.000, 1.600, -12.000)
+
+[node name="SteelDeck4X423" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 6.000, 1.600, -8.000)
+
+[node name="SteelPost4M24" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 4.000, -2.500, -10.000)
+
+[node name="SteelDeck4X425" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 10.000, 1.600, -16.000)
+
+[node name="SteelDeck4X426" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 10.000, 1.600, -12.000)
+
+[node name="SteelPost4M27" parent="." instance=ExtResource("6")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 8.000, -2.500, -14.000)
+
+[node name="SteelDeck4X428" parent="." instance=ExtResource("5")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 10.000, 1.600, -8.000)
+
+[node name="Railing4M29" parent="." instance=ExtResource("7")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -10.000, 1.600, -17.900)
+
+[node name="Railing4M30" parent="." instance=ExtResource("7")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -6.000, 1.600, -17.900)
+
+[node name="Railing4M31" parent="." instance=ExtResource("7")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -2.000, 1.600, -17.900)
+
+[node name="Railing4M32" parent="." instance=ExtResource("7")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 2.000, 1.600, -17.900)
+
+[node name="Railing4M33" parent="." instance=ExtResource("7")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 6.000, 1.600, -17.900)
+
+[node name="Railing4M34" parent="." instance=ExtResource("7")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 10.000, 1.600, -17.900)
+
+[node name="SteelRamp4X635" parent="." instance=ExtResource("8")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, -10.000, -0.900, -3.000)
+
+[node name="ContainerA36" parent="." instance=ExtResource("9")]
+transform = Transform3D(0.9976, 0.0000, 0.0698, 0.0000, 1.0000, -0.0000, -0.0698, 0.0000, 0.9976, -7.000, 1.600, -15.600)
+
+[node name="ContainerC37" parent="." instance=ExtResource("10")]
+transform = Transform3D(0.9986, -0.0000, -0.0523, 0.0000, 1.0000, -0.0000, 0.0523, 0.0000, 0.9986, -6.400, 4.200, -15.400)
+
+[node name="ContainerB38" parent="." instance=ExtResource("11")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 0.200, 1.600, -16.000)
+
+[node name="ContainerOpen39" parent="." instance=ExtResource("12")]
+transform = Transform3D(-0.9397, -0.0000, -0.3420, 0.0000, 1.0000, -0.0000, 0.3420, -0.0000, -0.9397, 8.400, 1.600, -15.000)
+
+[node name="Beacon" parent="." instance=ExtResource("13")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 3.400, 1.600, -9.200)
+
+[node name="GateConsole41" parent="." instance=ExtResource("14")]
+transform = Transform3D(-0.9397, -0.0000, -0.3420, 0.0000, 1.0000, -0.0000, 0.3420, -0.0000, -0.9397, 7.200, 1.600, -9.500)
+
+[node name="LightMast42" parent="." instance=ExtResource("15")]
+transform = Transform3D(-0.9397, 0.0000, 0.3420, 0.0000, 1.0000, -0.0000, -0.3420, -0.0000, -0.9397, -1.800, 1.600, -12.400)
+
+[node name="SteelStairs3M43" parent="." instance=ExtResource("16")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.0000, -0.0000, 0.0000, 1.0000, 11.500, 1.600, -10.500)
+
+[node name="GantryLeg44" parent="." instance=ExtResource("17")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, -0.0000, -1.0000, 0.0000, 0.0000, 15.500, 0.600, -8.000)
+
+[node name="GantryLeg45" parent="." instance=ExtResource("17")]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, -0.0000, -1.0000, 0.0000, 0.0000, 15.500, 0.600, -14.000)
+
+[node name="ValveWheel46" parent="." instance=ExtResource("18")]
+transform = Transform3D(0.7660, 0.0000, 0.6428, 0.0000, 1.0000, -0.0000, -0.6428, 0.0000, 0.7660, 0.600, 1.600, -7.400)
+
+[node name="RadioSet47" parent="." instance=ExtResource("19")]
+transform = Transform3D(-0.9397, -0.0000, -0.3420, 0.0000, 1.0000, -0.0000, 0.3420, -0.0000, -0.9397, -3.200, 2.060, -8.000)
+
+[node name="WoodenMilitaryCrate48" parent="." instance=ExtResource("20")]
+transform = Transform3D(0.9848, 0.0000, 0.1736, 0.0000, 1.0000, -0.0000, -0.1736, 0.0000, 0.9848, -3.200, 1.600, -8.000)
+
+[node name="Barrel0249" parent="." instance=ExtResource("21")]
+transform = Transform3D(0.9848, 0.0000, 0.1736, 0.0000, 1.0000, -0.0000, -0.1736, 0.0000, 0.9848, -5.000, 1.600, -8.600)
+
+[node name="Barrel0150" parent="." instance=ExtResource("22")]
+transform = Transform3D(0.1736, 0.0000, 0.9848, 0.0000, 1.0000, -0.0000, -0.9848, 0.0000, 0.1736, -5.600, 1.600, -8.100)
+
+[node name="PortableGenerator51" parent="." instance=ExtResource("23")]
+transform = Transform3D(0.8660, 0.0000, 0.5000, 0.0000, 1.0000, -0.0000, -0.5000, 0.0000, 0.8660, -1.000, 1.600, -11.200)
+
+[node name="SeaGateFrame52" parent="." instance=ExtResource("24")]
+transform = Transform3D(-0.9397, -0.0000, -0.3420, 0.0000, 1.0000, -0.0000, 0.3420, -0.0000, -0.9397, 24.000, -2.000, -34.000)
+
+[node name="SeaGateDoor53" parent="." instance=ExtResource("25")]
+transform = Transform3D(-0.9397, -0.0000, -0.3420, 0.0000, 1.0000, -0.0000, 0.3420, -0.0000, -0.9397, 24.000, 0.500, -34.000)

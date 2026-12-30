@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/environment/showcase_effects.gd" id="3"]
 
+[ext_resource type="Script" path="res://scripts/environment/showcase_abilities.gd" id="4"]
+
 [sub_resource type="StandardMaterial3D" id="floor"]
 albedo_color = Color(0.13, 0.15, 0.17, 1)
 roughness = 0.7
@@ -42,3 +44,6 @@ mesh = SubResource("person")
 [node name="Person2" type="MeshInstance3D" parent="."]
 position = Vector3(-8.8, 1.2, 19)
 mesh = SubResource("person")
+
+[node name="Abilities" type="Node3D" parent="."]
+script = ExtResource("4")

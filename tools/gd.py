@@ -3,6 +3,7 @@
     python tools/gd.py import            import assets and refresh class names
     python tools/gd.py headless <args>   run without a window
     python tools/gd.py window <args>     run in a window
+    python tools/gd.py export            build the Windows game into builds/windows
 
 Overlapping imports corrupt the shared .godot cache, so an import waits for
 running games and blocks new ones. This uses operating-system file locks on one
@@ -35,6 +36,11 @@ def try_lock(handle, start, count):
         return False
 
 
+def release(handle, start):
+    handle.seek(start)
+    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 def play(command):
     limit = os.environ.get("GD_LIMIT")
     process = subprocess.Popen(command)
@@ -47,23 +53,31 @@ def play(command):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("import", "headless", "window"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("import", "headless", "window", "export"):
         sys.exit(__doc__)
     mode, extra = sys.argv[1], sys.argv[2:]
     os.makedirs(os.path.join(ROOT, "temp"), exist_ok=True)
     path = os.path.join(ROOT, "temp", "godot.lock")
     with open(path, "a+b") as handle:
-        deadline = time.time() + 600
+        deadline = time.time() + 900
+        announced = locked = False
         while True:
-            if mode == "import":
-                locked = try_lock(handle, 0, SLOTS)
-            else:
-                locked = any(try_lock(handle, slot, 1) for slot in range(SLOTS))
+            # A waiting import holds the byte after the slots, which keeps new runs from
+            # starting, so that it cannot be put off for ever.
+            if mode in ("import", "export"):
+                announced = announced or try_lock(handle, SLOTS, 1)
+                locked = announced and try_lock(handle, 0, SLOTS)
+            elif try_lock(handle, SLOTS, 1):
+                slot = next((slot for slot in range(SLOTS) if try_lock(handle, slot, 1)), None)
+                locked = slot is not None
+                # Runs beside each other keep their test saves and settings apart.
+                os.environ["GAME_TEST_SLOT"] = str(slot)
+                release(handle, SLOTS)
             if locked:
                 break
             if time.time() > deadline:
-                sys.exit("gd.py: waited 10 minutes for the Godot lock")
-            time.sleep(0.25)
+                sys.exit("gd.py: waited 15 minutes for the Godot lock")
+            time.sleep(0.1)
 
         command = [GODOT, "--path", os.path.join(ROOT, "game")]
         if mode == "window":
@@ -73,10 +87,17 @@ def main():
         command.insert(1, "--headless")
         if mode == "headless":
             return play(command + extra)
-        result = subprocess.run(command + ["--import"] + extra, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        task = ["--import"]
+        if mode == "export":
+            os.makedirs(os.path.join(ROOT, "builds", "windows"), exist_ok=True)
+            task = ["--export-release", "Windows", os.path.join(ROOT, "builds", "windows", "Tidal Reign.exe")]
+        result = subprocess.run(command + task + extra, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         for line in result.stdout.decode("utf-8", "replace").splitlines():
             if not NOISE.search(line):
                 print(line)
+        if mode == "export" and result.returncode == 0:
+            texts = os.path.join(ROOT, "builds", "windows", "LICENSES.txt")
+            subprocess.run(command + ["--script", "res://editor/write_licenses.gd", "--", texts])
         return result.returncode
 
 

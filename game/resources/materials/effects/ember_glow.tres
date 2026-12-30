@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/resonance_core.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/color = Color(1, 0.4, 0.12, 1)
+shader_parameter/heart = Color(0, 0, 0, 1)
+shader_parameter/ring_strength = 0.0
+shader_parameter/energy = 0.8
+shader_parameter/flicker_speed = 7.0

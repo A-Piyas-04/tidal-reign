@@ -31,12 +31,18 @@ for path in sys.argv[sys.argv.index("--") + 1:]:
                 hit = tree.ray_cast(o, Vector(q), reach)
                 tot += 1.0 if hit[3] is None else (hit[3] / reach) ** 0.7
             ao[j] = tot / RAYS
+        if s["material"] == "skin_body":  # skin under a hem must not bleed its darkness in ragged points past the edge
+            f = inv[s["f"]]; ao = np.maximum(ao, 0.50); m = len(first); e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]]); cnt = np.maximum(np.bincount(e[:, 0], minlength=m), 1)
+            for _ in range(5):
+                ao = 0.4 * ao + 0.6 * np.bincount(e[:, 0], ao[e[:, 1]], m) / cnt
         ao = ao[inv]
         col = s.get("color")
         if col is None:
             col = np.ones((len(ao), 4))
         col = np.array(col, float); base = col[:, 0].copy() if hair else 1.0
         col[:, 0] = np.clip((0.12 + 0.88 * ao ** (0.8 if hair else 1.0)) * base * (1.25 if hair else 1.06), 0, 1)
+        if s.get("morph") is not None:  # the folded part of a lid is only seen when it is drawn out into the light
+            slide = np.clip(np.linalg.norm(s["morph"][:, 0], axis=1) / 0.004, 0, 1); col[:, 0] += (np.maximum(col[:, 0], 0.88) - col[:, 0]) * slide
         s["color"] = col
         print(s["material"], "ao mean %.2f" % ao.mean())
     pickle.dump(d, open(path, "wb"))

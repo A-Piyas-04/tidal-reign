@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/armor.gdshader" id="1_yx03h"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/armor_detail.png" id="2_6eer4"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/armor_normal.png" id="3_kha2w"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_yx03h")
+shader_parameter/paint_color = Color(0.215, 0.225, 0.24, 1)
+shader_parameter/metal_color = null
+shader_parameter/grime_color = null
+shader_parameter/flash_color = null
+shader_parameter/detail_map = ExtResource("2_6eer4")
+shader_parameter/detail_normal = ExtResource("3_kha2w")
+shader_parameter/metal = null
+shader_parameter/paint_roughness = null
+shader_parameter/wear = null

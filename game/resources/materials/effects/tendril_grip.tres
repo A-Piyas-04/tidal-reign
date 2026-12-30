@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/water_body.gdshader" id="1_75wun"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/flow.png" id="2_6jck8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_75wun")
+shader_parameter/water_tint = null
+shader_parameter/deep_tint = null
+shader_parameter/power_color = null
+shader_parameter/power = 0.6
+shader_parameter/churn = 0.5
+shader_parameter/bend = null
+shader_parameter/murk = null
+shader_parameter/flow_texture = ExtResource("2_6jck8")
+shader_parameter/ripple = 0.22
+shader_parameter/speed = 4.0
+shader_parameter/tail = null

@@ -6,7 +6,7 @@ extends AnimatableBody3D
 @export var speed: float = 8.5
 @export var turn_rate: float = 1.0
 @export var lifetime: float = 8.0
-@export var damage: float = 14.0
+@export var damage: float = 11.0
 @export var radius: float = 0.7
 
 var _velocity: Vector3 = Vector3.ZERO
@@ -64,6 +64,6 @@ func _physics_process(delta: float) -> void:
 
 func _pop() -> void:
 	_is_done = true
-	Fx.spawn(&"bubbles_burst", global_position, Vector3.UP, 1.4)
+	Fx.spawn(&"resonance_burst", global_position)
 	Audio.play(&"boss_orb_burst", global_position)
 	queue_free()

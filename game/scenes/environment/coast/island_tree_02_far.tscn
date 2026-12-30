@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/coast/island_tree_02_far.res" id="1_0fmhk"]
+
+[node name="IslandTree02Far" type="Node3D" unique_id=1004464355]
+metadata/surface = "wood"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=375281961]
+mesh = ExtResource("1_0fmhk")

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/characters/shared/shaders/hair.gdshader" id="1_s68fl"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/hair_normal.png" id="2_k4jks"]
+[ext_resource type="Texture2D" path="res://assets/characters/shared/textures/hair_strands.png" id="3_2an3j"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_s68fl")
+shader_parameter/root_color = Color(0.065, 0.065, 0.11, 1)
+shader_parameter/tip_color = Color(0.092, 0.092, 0.152, 1)
+shader_parameter/shine_color = Color(0.6, 0.61, 0.76, 1)
+shader_parameter/under_color = Color(0.33, 0.34, 0.5, 1)
+shader_parameter/strands = ExtResource("3_2an3j")
+shader_parameter/strand_normal = ExtResource("2_k4jks")
+shader_parameter/solid = 1.0
+shader_parameter/shine = null
+shader_parameter/idle_sway = null

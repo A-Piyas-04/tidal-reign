@@ -5,12 +5,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lbu5i"]
 size = Vector3(0.52910095, 0.46395454, 1.1663258)
 
-[node name="WoodenCrate02" type="StaticBody3D" unique_id=1703159547]
+[node name="WoodenCrate02" type="StaticBody3D" unique_id=1873009770]
 collision_mask = 0
+metadata/surface = "wood"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1687335039]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1849425943]
 mesh = ExtResource("1_v0ogr")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=311118505]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=897200123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23197727, 0)
 shape = SubResource("BoxShape3D_lbu5i")

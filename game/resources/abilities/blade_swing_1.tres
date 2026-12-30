@@ -4,3 +4,14 @@
 
 [resource]
 script = ExtResource("1")
+animation = &"blade_1"
+damage = 20.0
+startup = 0.12
+active = 0.16
+recovery = 0.14
+reach = 2.6
+arc = 170.0
+lunge = 1.7
+force = 5.0
+stagger = 0.32
+hit_stop = 0.035

@@ -16,22 +16,22 @@ points = PackedVector3Array(0, 3.1, -1.6, -0.6123728, 3.1, -1.4784652, 0, 6.1, -
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xh0hh"]
 points = PackedVector3Array(0, 6, -2.2, -0.8420125, 6, -2.0328896, 0, 9, -2.2, 0.8415818, 6, -2.0328896, -0.8420125, 9, -2.0328896, -1.5556774, 6, -1.5556774, 0.8415818, 9, -2.0328896, 1.5552468, 6, -1.5556774, -1.5556774, 9, -1.5556774, -2.0328896, 6, -0.8420125, 1.5552468, 9, -1.5556774, 2.032459, 6, -0.8420125, -2.0328896, 9, -0.8420125, -2.2, 6, 0, 2.032459, 9, -0.8420125, 2.2, 6, 0, -2.2, 9, 0, -2.0328896, 6, 0.8415818, 2.2, 9, 0, 2.032459, 6, 0.8415818, -2.0328896, 9, 0.8415818, -1.5556774, 6, 1.5552468, 2.032459, 9, 0.8415818, 1.5552468, 6, 1.5552468, -1.5556774, 9, 1.5552468, -0.8420125, 6, 2.032459, 1.5552468, 9, 1.5552468, 0.8415818, 6, 2.032459, -0.8420125, 9, 2.032459, 0, 6, 2.2, 0.8415818, 9, 2.032459, 0, 9, 2.2)
 
-[node name="PumpCore" type="StaticBody3D" unique_id=2080652866]
+[node name="PumpCore" type="StaticBody3D" unique_id=2100738762]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1426299385]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1336784425]
 mesh = ExtResource("1_vhrgo")
 
-[node name="Impeller" type="MeshInstance3D" parent="." unique_id=875688387]
+[node name="Impeller" type="MeshInstance3D" parent="." unique_id=2074315700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 mesh = ExtResource("2_xivpf")
 
-[node name="Glow" type="MeshInstance3D" parent="." unique_id=1211263798]
+[node name="Glow" type="MeshInstance3D" parent="." unique_id=1600177870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
 mesh = ExtResource("3_pjlew")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=1978537723]
+[node name="Light" type="OmniLight3D" parent="." unique_id=384280366]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
 light_color = Color(0.2, 0.8, 1, 1)
 light_energy = 3.5
@@ -41,14 +41,14 @@ distance_fade_begin = 45.0
 distance_fade_length = 15.0
 omni_range = 13.0
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1932305007]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1462776409]
 shape = SubResource("ConvexPolygonShape3D_hsppx")
 
-[node name="Collision2" type="CollisionShape3D" parent="." unique_id=1131387518]
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=1726419466]
 shape = SubResource("ConvexPolygonShape3D_mpqot")
 
-[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1613543841]
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=750523751]
 shape = SubResource("ConvexPolygonShape3D_dqcsu")
 
-[node name="Collision4" type="CollisionShape3D" parent="." unique_id=2142540277]
+[node name="Collision4" type="CollisionShape3D" parent="." unique_id=1767648567]
 shape = SubResource("ConvexPolygonShape3D_xh0hh")

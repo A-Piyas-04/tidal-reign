@@ -38,6 +38,11 @@ uniform vec3 growth_color_a : source_color = vec3(0.55, 0.16, 0.24);
 uniform vec3 growth_color_b : source_color = vec3(0.62, 0.42, 0.14);
 uniform sampler2D noise_texture : filter_linear_mipmap_anisotropic, repeat_enable;
 
+group_uniforms heat;
+// Vertex colour green glows with this: the throats of vents.
+uniform vec3 hot_color : source_color = vec3(1.0, 0.3, 0.07);
+uniform float hot_energy = 0.0;
+
 varying vec3 world_position;
 varying vec3 world_normal;
 
@@ -48,6 +53,14 @@ void vertex() {
 
 void fragment() {
 	vec3 normal = normalize(world_normal);
+	// Seen through this much water nothing is left of it but the water's own colour.
+	float eye_above = CAMERA_POSITION_WORLD.y - water_height;
+	float drop = water_height - world_position.y;
+	bool is_hidden = eye_above > 1.5 && drop > 2.0 && drop / (drop + eye_above) * length(VERTEX) > 34.0;
+	if (is_hidden) {
+		ALBEDO = rock_tint * 0.1;
+		ROUGHNESS = 1.0;
+	} else {
 	vec3 weights = triplanar_weights(normal, 5.0);
 	vec3 p = world_position * rock_scale;
 	vec3 rock = triplanar(rock_albedo, p, weights);
@@ -58,16 +71,18 @@ void fragment() {
 	}
 	float light_and_dark = dot(rock, vec3(0.3, 0.6, 0.1));
 	rock = mix(vec3(light_and_dark), rock, rock_saturation) * rock_tint;
-	vec3 broad = triplanar(noise_texture, world_position * 0.035, weights);
+	// Broad stains need no triplanar care: height slants the one reading.
+	vec3 broad = texture(noise_texture, (world_position.xz + world_position.y * vec2(0.73, 0.41)) * 0.035).rgb;
 	rock *= mix(0.72, 1.22, broad.b);
-	vec3 bent = triplanar_normal(rock_normal, p, weights, normal, normal_strength);
+	// Bumps are finer than a pixel in the distance.
+	vec3 bent = far_blend < 0.99 ? triplanar_normal(rock_normal, p, weights, normal, normal_strength) : normal;
 
 	float shade = COLOR.r;
 	vec3 albedo = rock;
 	float roughness = mix(roughness_high, roughness_low, clamp(light_and_dark * 1.4, 0.0, 1.0));
 
 	if (growth_amount > 0.0) {
-		vec3 patches = triplanar(noise_texture, world_position * 0.16 + 0.2, weights);
+		vec3 patches = texture(noise_texture, (world_position.xz + world_position.y * vec2(0.73, 0.41)) * 0.16 + 0.2).rgb;
 		float a = smoothstep(0.62 - growth_amount * 0.25, 0.72, patches.b);
 		float b = smoothstep(0.62 - growth_amount * 0.2, 0.75, 1.0 - broad.b + (patches.g - 0.5) * 0.35);
 		albedo = mix(albedo, growth_color_a * (0.45 + light_and_dark * 1.5), a * 0.75);
@@ -98,5 +113,10 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.25;
 	ROUGHNESS = roughness;
 	SPECULAR = 0.4;
+	if (hot_energy > 0.0) {
+		float heat = COLOR.g * COLOR.g * (0.65 + 0.35 * sin(TIME * 2.3 + world_position.x));
+		EMISSION = hot_color * hot_energy * heat * smoothstep(0.15, 0.7, broad.b * 0.5 + COLOR.g);
+	}
 	NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
+}
 }

@@ -5,12 +5,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_ctich"]
 size = Vector3(0.08654473, 0.1774776, 0.25785008)
 
-[node name="AmmoBox" type="StaticBody3D" unique_id=282623299]
+[node name="AmmoBox" type="StaticBody3D" unique_id=1451309962]
 collision_mask = 0
+metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=675939410]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1819165901]
 mesh = ExtResource("1_wwl4o")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=163696728]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1155265637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0887388, 0)
 shape = SubResource("BoxShape3D_ctich")

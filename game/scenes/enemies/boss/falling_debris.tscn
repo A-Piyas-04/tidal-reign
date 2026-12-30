@@ -1,48 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/enemies/boss/falling_debris.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="metal"]
-
-
-shading_mode = 1
-albedo_color = Color(0.2, 0.22, 0.24, 1)
-emission_enabled = false
-emission = Color(0.2, 0.22, 0.24, 1)
-emission_energy_multiplier = 0
-
-[sub_resource type="StandardMaterial3D" id="light"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-albedo_color = Color(1, 0.55, 0.3, 0.13)
-emission_enabled = false
-emission = Color(1, 0.55, 0.3, 1)
-emission_energy_multiplier = 0
-
-[sub_resource type="BoxMesh" id="a"]
-material = SubResource("metal")
-size = Vector3(1.8, 0.5, 2.4)
-
-[sub_resource type="CylinderMesh" id="b"]
-material = SubResource("light")
-top_radius = 1.7
-bottom_radius = 1.7
-height = 60.0
-radial_segments = 20
-rings = 1
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/debris_look.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/effects/debris_marker.tscn" id="3"]
 
 [node name="FallingDebris" type="Node3D" node_paths=PackedStringArray("marker", "body")]
 script = ExtResource("1")
 marker = NodePath("Marker")
 body = NodePath("Body")
 
-[node name="Marker" type="MeshInstance3D" parent="."]
-position = Vector3(0, -20, 0)
-cast_shadow = 0
-mesh = SubResource("b")
+[node name="Marker" parent="." instance=ExtResource("3")]
 
-[node name="Body" type="Node3D" parent="."]
-
-[node name="Mesh" type="MeshInstance3D" parent="Body"]
-mesh = SubResource("a")
+[node name="Body" parent="." instance=ExtResource("2")]

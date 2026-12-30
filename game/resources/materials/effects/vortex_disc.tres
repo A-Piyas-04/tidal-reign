@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/foam_disc.gdshader" id="1_hd42n"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="2_v07cw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hd42n")
+shader_parameter/foam_texture = ExtResource("2_v07cw")
+shader_parameter/foam_color = null
+shader_parameter/power_color = null
+shader_parameter/spin = null
+shader_parameter/pull = null
+shader_parameter/glow = null

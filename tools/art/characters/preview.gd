@@ -3,6 +3,7 @@ extends SceneTree
 ## screenshots. Run with:
 ##   python tools/gd.py window --script <this file> -- key=value ...
 ## glb=path[,path] out=prefix light=day|under|menu tex=folder id=name anim=glb:clip:time,...
+## shape=blink:1,look_x:0.5
 ## shots=name:yaw:height:distance:fov[:pitch] separated by commas
 
 var _args: Dictionary[String, String] = {}
@@ -55,6 +56,9 @@ func _run() -> void:
 			clay.roughness = 0.6
 			for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 				mesh.material_override = clay
+	for pair: String in str(_args.get("shape", "")).split(",", false):
+		for mesh: MeshInstance3D in view.find_children("Face", "MeshInstance3D", true, false):
+			mesh.set("blend_shapes/" + pair.get_slice(":", 0), float(pair.get_slice(":", 1)))
 	var cam := Camera3D.new()
 	view.add_child(cam)
 	cam.near = 0.02

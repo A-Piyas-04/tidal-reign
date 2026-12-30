@@ -152,7 +152,8 @@ class Clip:
     def pitch(self, deg, pivot):
         """Rotate everything about the lateral axis (positive leans forward)."""
         m = R.from_euler("x", deg, degrees=True).as_matrix(); c = self.copy()
-        c.W = m @ c.W; c.p = (c.p - pivot) @ m.T + pivot; return c
+        c.W = m @ c.W; c.p = (c.p - pivot) @ m.T + pivot; c.W[:, self.sk.i("Root")] = self.sk.rot[self.sk.i("Root")]  # only the body turns, not the ground it is measured from
+        return c
 
     def locals(self):
         """Local rotations, with twist bones solved."""

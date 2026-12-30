@@ -30,7 +30,7 @@ void fragment() {
 	vec4 s = texture(strands, UV);
 	vec3 base = mix(root_color, tip_color, clamp(COLOR.g * 0.75 + 0.1, 0.0, 1.0) * (1.0 - 0.6 * solid));
 	occlusion = mix(0.30, 1.0, COLOR.r) * mix(0.5, 1.0, s.b);
-	ALBEDO = base * mix(0.55, 1.5, s.r) * (COLOR.b * 1.25) * mix(1.0, 0.55, wet) * mix(0.55, 1.0, COLOR.r);
+	ALBEDO = base * mix(0.55, 1.5, s.r) * (COLOR.b * 1.25) * mix(1.0, 0.55, wet) * mix(0.78, 1.0, COLOR.r);
 	strand_id = s.g;
 	vec3 n = texture(strand_normal, UV).rgb;
 	n.xy = n.xy * 2.0 - 1.0;
@@ -39,13 +39,22 @@ void fragment() {
 	strand_dir = normalize(BINORMAL + geo * (s.g - 0.5) * 0.28);
 	ROUGHNESS = mix(0.52, 0.34, wet);
 	SPECULAR = 0.5;
-	AO = mix(0.45, 1.0, occlusion);
+	AO = mix(0.66, 1.0, occlusion);
 	// Sky light catching the outer strands keeps the shape readable in shade.
 	EMISSION = under_color * pow(1.0 - clamp(dot(geo, VIEW), 0.0, 1.0), 3.0) * 0.025 * s.r * occlusion;
+	// Sheen of the open sky along each strand: keeps the back of the head, which
+	// the player sees most, from turning into one dark shape.
+	vec3 sky = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz + VIEW * 0.8);
+	float along = dot(normalize(strand_dir + geo * (s.g - 0.5) * 0.35), sky);
+	EMISSION += shine_color * pow(max(1.0 - along * along, 0.0), 7.0) * (0.25 + s.r) * 0.020 * occlusion;
 	AO_LIGHT_AFFECT = 0.5;
 	// The cap thins out strand by strand at the hairline.
 	float edge = clamp((COLOR.g * 1.5 - s.g) * 4.0, 0.0, 1.0);
-	ALPHA = mix(s.a, edge, solid);
+	// Fine wisps close into one point and wide locks stop short of the last loose
+	// texels; otherwise the tips break up into floating specks.
+	float wisp = step(0.5, fract(UV.x)) * smoothstep(0.45, 0.75, COLOR.g);
+	float cover = max(s.a, wisp) * mix(smoothstep(0.99, 0.90, COLOR.g), 1.0, wisp);
+	ALPHA = mix(cover, edge, solid);
 	ALPHA_SCISSOR_THRESHOLD = 0.35;
 	ALPHA_ANTIALIASING_EDGE = 0.25;
 	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(strands, 0));

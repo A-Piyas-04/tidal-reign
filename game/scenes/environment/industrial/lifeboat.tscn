@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/lifeboat.res" id="1_7frtv"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fuqxi"]
+points = PackedVector3Array(3, 3.5500002, 0.25, 3, 3.5500002, -2.05, -3, 3.5500002, 0.25, 3, 1.2500001, 0.25, 3, 1.2500001, -2.05, -3, 3.5500002, -2.05, -3, 1.2500001, 0.25, -3, 1.2500001, -2.05)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a8kcx"]
+points = PackedVector3Array(-1.75, 3.6, 1.1, -2.05, 3.6, 1.1, -1.75, 0, 1.1, -1.75, 3.6, 0.29999998, -2.05, 3.6, 0.29999998, -2.05, 0, 1.1, -1.75, 0, 0.29999998, -2.05, 0, 0.29999998)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a4f33"]
+points = PackedVector3Array(2.05, 3.6, 1.1, 1.75, 3.6, 1.1, 2.05, 0, 1.1, 2.05, 3.6, 0.29999998, 1.75, 3.6, 0.29999998, 1.75, 0, 1.1, 2.05, 0, 0.29999998, 1.75, 0, 0.29999998)
+
+[node name="Lifeboat" type="StaticBody3D" unique_id=1867894399]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=873481306]
+mesh = ExtResource("1_7frtv")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1048829974]
+shape = SubResource("ConvexPolygonShape3D_fuqxi")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=634367042]
+shape = SubResource("ConvexPolygonShape3D_a8kcx")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=344781737]
+shape = SubResource("ConvexPolygonShape3D_a4f33")

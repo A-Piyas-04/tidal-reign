@@ -16,22 +16,22 @@ points = PackedVector3Array(-0.8805106, 0.22669283, 0.41594958, -0.774371, 0.123
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tpeex"]
 points = PackedVector3Array(0.19336092, 0.81322956, 0.2040024, 0.27333555, 0.81322956, 0.065449, 0.69432896, 0.12385696, 0.49322185, 0.8004685, 0.22669283, 0.5545511, 0.2995005, 0.916143, 0.2652838, 0.37947512, 0.916143, 0.1267304, 0.8805104, 0.22669283, 0.41594985, 0.77430356, 0.12385696, 0.35466844)
 
-[node name="ResonanceBeacon" type="StaticBody3D" unique_id=1389091422]
+[node name="ResonanceBeacon" type="StaticBody3D" unique_id=1945434050]
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=92440878]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1587193669]
 mesh = ExtResource("1_eg718")
 
-[node name="Spinner" type="MeshInstance3D" parent="." unique_id=959773058]
+[node name="Spinner" type="MeshInstance3D" parent="." unique_id=1277386921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 mesh = ExtResource("2_5rc6r")
 
-[node name="Glow" type="MeshInstance3D" parent="." unique_id=1484603976]
+[node name="Glow" type="MeshInstance3D" parent="." unique_id=131230361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
 mesh = ExtResource("3_iq0bk")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=1864010643]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1071578863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 light_color = Color(1, 0.42, 0.14, 1)
 light_energy = 3.0
@@ -41,14 +41,14 @@ distance_fade_begin = 45.0
 distance_fade_length = 15.0
 omni_range = 10.0
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1318084230]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1996020373]
 shape = SubResource("ConvexPolygonShape3D_dbbbm")
 
-[node name="Collision2" type="CollisionShape3D" parent="." unique_id=517710980]
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=818430235]
 shape = SubResource("ConvexPolygonShape3D_rwddh")
 
-[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1656860294]
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=318099538]
 shape = SubResource("ConvexPolygonShape3D_oylqa")
 
-[node name="Collision4" type="CollisionShape3D" parent="." unique_id=849604588]
+[node name="Collision4" type="CollisionShape3D" parent="." unique_id=1110917791]
 shape = SubResource("ConvexPolygonShape3D_tpeex")

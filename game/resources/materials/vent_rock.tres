@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/rock.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/low_tide_rocks/low_tide_rocks_diff.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/low_tide_rocks/low_tide_rocks_nor.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/aerial_beach_01/aerial_beach_01_diff.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="5"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/rock_albedo = ExtResource("2")
+shader_parameter/rock_normal = ExtResource("3")
+shader_parameter/rock_scale = 0.4
+shader_parameter/rock_tint = Color(0.42, 0.42, 0.46, 1)
+shader_parameter/rock_saturation = 0.2
+shader_parameter/normal_strength = 1.5
+shader_parameter/top_albedo = ExtResource("4")
+shader_parameter/top_amount = 0.0
+shader_parameter/growth_amount = 0.25
+shader_parameter/growth_color_a = Color(0.42, 0.38, 0.3, 1)
+shader_parameter/growth_color_b = Color(0.34, 0.17, 0.1, 1)
+shader_parameter/hot_color = Color(1, 0.3, 0.07, 1)
+shader_parameter/hot_energy = 4.0
+shader_parameter/noise_texture = ExtResource("5")
+shader_parameter/water_height = 1000.0
+shader_parameter/wet_reach = 0.0

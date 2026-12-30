@@ -16,6 +16,10 @@ func sections() -> Dictionary[String, Callable]:
 		"crossing": _crossing,
 		"surfing": _surfing,
 		"dashing": _dashing,
+		"dodging": _dodging,
+		"waves": _waves,
+		"steps": _steps,
+		"rebinding": _rebinding,
 		"camera": _camera,
 		"smooth": _smooth,
 		"controls": _controls,
@@ -155,6 +159,22 @@ func _surface() -> void:
 	await _tap(KEY_SPACE)
 	await _ticks(180)
 	_check("hops out and settles back at the surface", transitions == [AIR, SURFACE] and _highest > 0.4, "%s, feet reached %.2f m" % [transitions, _highest])
+	# A rock a metre out of the water, straight ahead.
+	var rock := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(6, 6, 6)
+	shape.shape = box
+	rock.add_child(shape)
+	player.get_parent().add_child(rock)
+	rock.global_position = OPEN_WATER * Vector3(1, 0, 1) + Vector3(0, -2.0, -6)
+	await _place(OPEN_WATER, 0.0, 120)
+	_press(KEY_W)
+	await _ticks(150)
+	_release_all()
+	await _ticks(30)
+	_check("climbs out by swimming at a low ledge", player.get_state_id() == GROUND and player.global_position.y > 0.9, "feet at %.2f m, %s" % [player.global_position.y, MovementState.Id.keys()[player.get_state_id()]])
+	rock.free()
 
 
 func _underwater() -> void:
@@ -282,15 +302,15 @@ func _crossing() -> void:
 	_track()
 	_press(KEY_W)
 	var fastest := 0.0
+	_press(KEY_SPACE)
+	var rising := true
 	for i in 900:
-		var rising := (i / 50) % 2 == 0
-		rig.pitch = deg_to_rad(40.0 if rising else -35.0)
-		if i % 100 == 0:
-			_release(KEY_CTRL)
-			_press(KEY_SPACE)
-		elif i % 100 == 50:
-			_release(KEY_SPACE)
-			_press(KEY_CTRL)
+		var depth := player.water_depth
+		if rising and depth < 0.0 or not rising and depth > 4.0:
+			rising = not rising
+			rig.pitch = deg_to_rad(40.0 if rising else -35.0)
+			_release(KEY_CTRL if rising else KEY_SPACE)
+			_press(KEY_SPACE if rising else KEY_CTRL)
 		rig.yaw = PI if player.global_position.z < -60.0 else (0.0 if player.global_position.z > -15.0 else rig.yaw)
 		if i % 120 == 0:
 			_press(KEY_SHIFT)
@@ -373,6 +393,228 @@ func _dashing() -> void:
 	var landed := player.receive_hit(HitInfo.create(10.0, &"bullet", player.global_position, Vector3.ZERO, null))
 	_check("hits miss during a dash and land after it", evaded and landed and player.health.current == 90.0)
 	player.health.reset()
+
+
+func _dodging() -> void:
+	_section("Dodging four ways")
+	var seen: Array[StringName] = []
+	var note := func(way: StringName, medium: StringName) -> void: seen.append(StringName("%s_%s" % [medium, way]))
+	player.dashed.connect(note)
+	# Which way each key goes, seen from a camera that looks along -Z.
+	var ways := {KEY_W: [&"forward", Vector3.FORWARD], KEY_S: [&"back", Vector3.BACK], KEY_A: [&"left", Vector3.LEFT], KEY_D: [&"right", Vector3.RIGHT]}
+	for place: Array in [["ground", Vector3(0, 2.1, 50)], ["underwater", Vector3(0, -7, -20)]]:
+		for key: Key in ways:
+			await _place(place[1], 0.0)
+			await _ticks(40)
+			player.facing_yaw = 0.0
+			seen.clear()
+			var start := player.global_position
+			_press(key)
+			await _tap(KEY_F, 2)
+			_release(key)
+			await _ticks(22)
+			var moved := player.global_position - start
+			var goal: Vector3 = ways[key][1]
+			var straight := moved.normalized().dot(goal) > 0.95 and moved.length() > 2.2
+			var turned := absf(angle_difference(player.facing_yaw, 0.0))
+			_check("%s dodge %s" % [place[0], ways[key][0]], seen == [StringName("%s_%s" % [place[0], ways[key][0]])] and straight and turned < 0.1, "%.1f m, turned %.2f rad, %s" % [moved.length(), turned, seen])
+	await _place(Vector3(0, 2.1, 50), 0.0)
+	await _tap(KEY_SPACE)
+	await _ticks(8)
+	seen.clear()
+	await _tap(KEY_F)
+	await _ticks(28)
+	player.stamina.refill()
+	await _tap(KEY_F)
+	await _ticks(2)
+	_check("dodges once in the air", seen.size() == 1 and seen[0] == &"air_forward", str(seen))
+	await _place(OPEN_WATER, 0.0, 60)
+	seen.clear()
+	_track()
+	_press(KEY_A)
+	await _tap(KEY_F)
+	_release(KEY_A)
+	await _ticks(60)
+	_check("flips over the water surface", seen == [&"surface_left"] and _highest > -0.6 and player.get_state_id() == SURFACE, "%s, feet at %.1f m" % [seen, _highest])
+	player.dashed.disconnect(note)
+
+
+func _waves() -> void:
+	_section("Riding waves")
+	var sea := WaterRegion.find_at(OPEN_WATER)
+	sea.apply_sea_state(load("res://resources/environments/sea/swell.tres"))
+	var crests: Array[int] = [0]
+	var count := func() -> void: crests[0] += 1
+	player.crested.connect(count)
+	var from_crest: Array[bool] = []
+	var note := func(crest: bool) -> void: from_crest.append(crest)
+	player.launched.connect(note)
+	await _place(OPEN_WATER, 0.0, 60)
+	_press(KEY_W)
+	_press(KEY_SHIFT)
+	var speeds := Vector2(INF, 0.0)
+	var tilt := 0.0
+	var states := {}
+	for i in 1200:
+		await _ticks(1)
+		player.stamina.refill()
+		rig.yaw = PI if player.global_position.z < -70.0 else (0.0 if player.global_position.z > -12.0 else rig.yaw)
+		if i > 60:
+			states[player.get_state_id()] = true
+		if i > 120 and player.get_state_id() == SURF:
+			speeds = Vector2(minf(speeds.x, _planar_speed()), maxf(speeds.y, _planar_speed()))
+			tilt = maxf(tilt, rad_to_deg(player.presentation.basis.y.angle_to(Vector3.UP)))
+	_check("waves throw the rider into the air", crests[0] >= 2 and crests[0] <= 9, "%d times in 20 s" % crests[0])
+	_check("waves change the speed", speeds.y - speeds.x > 1.0, "%.1f to %.1f m/s" % [speeds.x, speeds.y])
+	_check("the body tilts with the waves", tilt > 5.0 and tilt < 45.0, "%.0f degrees" % tilt)
+	_check("keeps riding without sinking", not states.has(SURFACE) and not states.has(UNDERWATER), str(states.keys()))
+	# Jump as soon as a crest comes, and compare with a jump between the waves.
+	var surf := player._states[SURF] as SurfState
+	for i in 900:
+		await _ticks(1)
+		player.stamina.refill()
+		rig.yaw = PI if player.global_position.z < -70.0 else (0.0 if player.global_position.z > -12.0 else rig.yaw)
+		if player.get_state_id() == SURF and surf._crest_left > 0.1:
+			break
+	from_crest.clear()
+	_track()
+	await _tap(KEY_SPACE)
+	await _ticks(50)
+	var high := _highest
+	_check("a jump on a crest leaps much higher", from_crest == [true] and high > 4.2, "%.1f m, %s" % [high, from_crest])
+	# The same just after a wave threw the rider up by itself.
+	await _ticks(90)
+	var thrown: Array[bool] = [false]
+	var notice := func() -> void: thrown[0] = true
+	player.crested.connect(notice)
+	for i in 1200:
+		await _ticks(1)
+		player.stamina.refill()
+		rig.yaw = PI if player.global_position.z < -70.0 else (0.0 if player.global_position.z > -12.0 else rig.yaw)
+		if thrown[0]:
+			break
+	player.crested.disconnect(notice)
+	await _ticks(10)
+	from_crest.clear()
+	_track()
+	await _tap(KEY_SPACE)
+	await _ticks(50)
+	_check("a jump just after the crest still leaps high", from_crest == [true] and _highest > 4.2, "%.1f m, %s" % [_highest, from_crest])
+	# Dive out of that leap.
+	_track()
+	_press(KEY_CTRL)
+	await _ticks(4)
+	var posed := player.is_diving
+	await _ticks(70)
+	_check("holding dive in the air plunges head first", posed and transitions.has(UNDERWATER) and not transitions.has(SURF) and _deepest < -4.0, "%s, %.1f m deep" % [transitions, -_deepest])
+	_release(KEY_CTRL)
+	rig.pitch = deg_to_rad(50.0)
+	_track()
+	_press(KEY_SPACE)
+	for i in 240:
+		await _ticks(1)
+		player.stamina.refill()
+		if player.get_state_id() == AIR:
+			_release(KEY_SPACE)
+			rig.pitch = 0.0
+	_check("swimming up fast leads back to surfing", transitions.has(AIR) and player.get_state_id() == SURF, str(transitions))
+	sea.apply_sea_state(null)
+	sea.wave_height = 0.15
+	sea.wave_length = 16.0
+	sea.wave_speed = 2.4
+	sea.crest_sharpness = 1.2
+	sea.apply_sea_state(null)
+	await _place(OPEN_WATER, 0.0, 60)
+	_press(KEY_W)
+	_press(KEY_SHIFT)
+	await _ticks(120)
+	var start := player.global_position
+	var speed := _planar_speed()
+	_press(KEY_D)
+	await _tap(KEY_F, 2)
+	_release(KEY_D)
+	await _ticks(24)
+	_check("a dodge while surfing cuts to the side", player.global_position.x - start.x > 1.8 and player.get_state_id() == SURF and _planar_speed() > speed - 2.0, "%.1f m" % (player.global_position.x - start.x))
+	_release_all()
+	player.crested.disconnect(count)
+	player.launched.disconnect(note)
+
+
+func _steps() -> void:
+	_section("Low edges")
+	for height: float in [0.14, 0.33, 0.6]:
+		var block := StaticBody3D.new()
+		var shape := CollisionShape3D.new()
+		shape.shape = BoxShape3D.new()
+		(shape.shape as BoxShape3D).size = Vector3(4, 1, 2)
+		block.add_child(shape)
+		level.add_child(block)
+		block.global_position = Vector3(4, 2.0 + height - 0.5, 46)
+		for sprinting: bool in [false, true]:
+			await _place(Vector3(4, 2.1, 49.5), 0.0)
+			_press(KEY_W)
+			if sprinting:
+				_press(KEY_SHIFT)
+			_track()
+			await _ticks(60)
+			_release_all()
+			var past := player.global_position.z < 46.0
+			_check("%s a %d cm edge%s" % ["walks over" if height < 0.4 else "is stopped by", roundi(height * 100), " at a run" if sprinting else ""], past == (height < 0.4), "z %.1f" % player.global_position.z)
+		block.queue_free()
+		await _ticks(2)
+
+
+func _rebinding() -> void:
+	_section("Changing the controls")
+	var panel := SettingsPanel.new()
+	hud.get_parent().add_child(panel)
+	panel.open_controls()
+	var choose := func(action: StringName, pad: bool) -> void:
+		for entry in panel._bindings:
+			if entry[1] == action and entry[2] == pad:
+				(entry[0] as Button).pressed.emit()
+	var press := func(event: InputEvent) -> void:
+		event.device = TEST_DEVICE
+		panel._input(event)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_Q
+	key.pressed = true
+	choose.call(&"dash", false)
+	press.call(key)
+	_check("a taken key makes the two actions swap", InputPrompt.label(&"dash", false) == "Q" and InputPrompt.label(&"shield", false) == "F", "dodge %s, shield %s" % [InputPrompt.label(&"dash", false), InputPrompt.label(&"shield", false)])
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	choose.call(&"ability_vortex", false)
+	press.call(wheel)
+	_check("the mouse wheel works for a power", InputPrompt.label(&"ability_vortex", false) == "Wheel up")
+	choose.call(&"shield", false)
+	press.call(wheel)
+	_check("but not for something held down", InputPrompt.label(&"shield", false) == "F")
+	var escape := InputEventKey.new()
+	escape.physical_keycode = KEY_ESCAPE
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	press.call(escape)
+	_check("Esc cancels", panel._waiting_action == &"" and InputPrompt.label(&"shield", false) == "F")
+	var pull := InputEventJoypadMotion.new()
+	pull.axis = JOY_AXIS_TRIGGER_RIGHT
+	pull.axis_value = 0.9
+	choose.call(&"dash", true)
+	press.call(pull)
+	_check("a trigger can be chosen", InputPrompt.label(&"dash", true) == "RT" and InputPrompt.label(&"attack", true) == "RB", "dodge %s, attack %s" % [InputPrompt.label(&"dash", true), InputPrompt.label(&"attack", true)])
+	# As after a restart: forget everything, then read the file again.
+	InputMap.load_from_project_settings()
+	Settings._ready()
+	_check("the choices survive a restart", InputPrompt.label(&"dash", false) == "Q" and InputPrompt.label(&"shield", false) == "F" and InputPrompt.label(&"dash", true) == "RT")
+	await _place(Vector3(0, 2.1, 50), 0.0)
+	_track()
+	await _tap(KEY_Q)
+	_check("the new key works in play", transitions.has(DASH), str(transitions))
+	Settings.reset_controls()
+	Settings.save()
+	_check("they can be reset", InputPrompt.label(&"dash", false) == "F" and InputPrompt.label(&"shield", false) == "Q")
+	panel.queue_free()
 
 
 func _camera() -> void:

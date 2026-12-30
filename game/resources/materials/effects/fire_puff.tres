@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/soft_sprite.gdshader" id="1_g0wmd"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/smoke_puff.png" id="2_yqmyg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_g0wmd")
+shader_parameter/sheet = Vector2i(4, 4)
+shader_parameter/facing_mode = null
+shader_parameter/play_sheet = false
+shader_parameter/foot = null
+shader_parameter/albedo_texture = ExtResource("2_yqmyg")
+shader_parameter/soft_distance = 0.6
+shader_parameter/self_light = 2.3
+shader_parameter/near_fade = null

@@ -2,6 +2,8 @@ class_name OneShotEffect
 extends Node3D
 ## A pooled effect made of particles, [EffectShape] meshes and [EffectFlash] lights.
 ## Fx calls [method restart]; the effect emits [signal finished] when it is over.
+##
+## Parts with the metadata "medium" only play in the air ("air") or under water ("water").
 
 signal finished
 
@@ -9,6 +11,9 @@ signal finished
 @export var duration: float = 1.5
 ## Plays once when added to a scene on its own.
 @export var autoplay: bool = false
+
+## Deeper than this counts as under water. Splashes lie on the surface itself.
+const UNDER := 0.7
 
 var _age: float = 0.0
 var _parts: Array[Node] = []
@@ -31,10 +36,17 @@ func restart() -> void:
 	_age = 0.0
 	visible = true
 	var size := global_basis.get_scale().y
+	var medium := "water" if WaterRegion.depth_at(global_position) > UNDER else "air"
 	for particles in _particles:
-		particles.set_instance_shader_parameter(&"size_scale", size)
-		particles.restart()
-		particles.emitting = true
+		var fits: bool = particles.get_meta(&"medium", medium) == medium
+		particles.visible = fits
+		particles.emitting = fits
+		if fits:
+			particles.set_instance_shader_parameter(&"size_scale", size)
+			particles.restart()
+			particles.emitting = true
+	for part in _parts:
+		part.set(&"wanted", part.get_meta(&"medium", medium) == medium)
 	_show(0.0)
 	set_process(true)
 

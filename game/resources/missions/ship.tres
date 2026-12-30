@@ -51,9 +51,9 @@ objective = "Destroy the transmitter"
 targets = Array[NodePath]([NodePath("Ship/Hull/Transmitter")])
 checkpoint = &"bridge"
 start_lines = Array[StringName]([&"mast"])
-start_calls = Array[String](["Ship/Hull/Transmitter:enable"])
+start_calls = Array[String](["Ship/Hull/Transmitter:enable", "Ship/MastGuard:begin"])
 end_lines = Array[StringName]([&"ship_break"])
-end_calls = Array[String](["Ship/Hull:sink"])
+end_calls = Array[String](["Ship/MastGuard:shut_down", "Ship/Hull:sink"])
 
 [sub_resource type="Resource" id="dive"]
 script = ExtResource("step")

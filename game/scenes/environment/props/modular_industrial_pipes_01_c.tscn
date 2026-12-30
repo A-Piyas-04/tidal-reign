@@ -5,12 +5,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_3n0jb"]
 size = Vector3(0.59864867, 1.3143847, 0.20637682)
 
-[node name="ModularIndustrialPipes01C" type="StaticBody3D" unique_id=1783194821]
+[node name="ModularIndustrialPipes01C" type="StaticBody3D" unique_id=141256369]
 collision_mask = 0
+metadata/surface = "metal"
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1616912904]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1486501297]
 mesh = ExtResource("1_utrnw")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1375286528]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=829059781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.65719235, 0)
 shape = SubResource("BoxShape3D_3n0jb")

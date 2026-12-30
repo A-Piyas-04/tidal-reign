@@ -1,0 +1,43 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/terrain_blend.gdshader" id="1_pv0pl"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_diff.jpg" id="2_pptrw"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_nor.jpg" id="3_1eutr"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="4_28kkv"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_boulder_dry/rock_boulder_dry_diff.jpg" id="5_ibamt"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_boulder_dry/rock_boulder_dry_arm.jpg" id="6_tnjy7"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_boulder_dry/rock_boulder_dry_nor.jpg" id="7_wl621"]
+[ext_resource type="Texture2D" path="res://assets/textures/dense_sand/dense_sand_diff.jpg" id="8_vwr87"]
+[ext_resource type="Texture2D" path="res://assets/textures/dense_sand/dense_sand_arm.jpg" id="9_jlehe"]
+[ext_resource type="Texture2D" path="res://assets/textures/dense_sand/dense_sand_nor.jpg" id="10_6gkkm"]
+[ext_resource type="Texture2D" path="res://assets/textures/aerial_beach_01/aerial_beach_01_diff.jpg" id="11_0e3uo"]
+[ext_resource type="Texture2D" path="res://assets/textures/aerial_beach_01/aerial_beach_01_nor.jpg" id="12_cppc0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pv0pl")
+shader_parameter/sand_albedo = ExtResource("8_vwr87")
+shader_parameter/sand_normal = ExtResource("10_6gkkm")
+shader_parameter/sand_arm = ExtResource("9_jlehe")
+shader_parameter/sand_scale = 0.33
+shader_parameter/sand_tint = Color(1, 0.95, 0.88, 1)
+shader_parameter/seabed_albedo = ExtResource("11_0e3uo")
+shader_parameter/seabed_normal = ExtResource("12_cppc0")
+shader_parameter/seabed_scale = 0.13
+shader_parameter/seabed_tint = Color(0.9, 0.9, 0.82, 1)
+shader_parameter/rock_albedo = ExtResource("5_ibamt")
+shader_parameter/rock_normal = ExtResource("7_wl621")
+shader_parameter/rock_arm = ExtResource("6_tnjy7")
+shader_parameter/rock_scale = 0.22
+shader_parameter/rock_tint = Color(0.62, 0.6, 0.58, 1)
+shader_parameter/rock_start = 0.22
+shader_parameter/rock_full = 0.42
+shader_parameter/grass_albedo = ExtResource("2_pptrw")
+shader_parameter/grass_normal = ExtResource("3_1eutr")
+shader_parameter/grass_scale = 0.3
+shader_parameter/grass_tint = Color(0.7, 0.86, 0.52, 1)
+shader_parameter/grass_height = 3.5
+shader_parameter/grass_blend = 1.5
+shader_parameter/water_height = 0.0
+shader_parameter/wet_reach = 0.55
+shader_parameter/noise_texture = ExtResource("4_28kkv")
