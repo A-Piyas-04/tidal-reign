@@ -1,0 +1,104 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://cdk1qkm6fw0bo"]
+
+[sub_resource type="AudioEffectHardLimiter" id="limiter"]
+resource_name = "Limiter"
+ceiling_db = -1.0
+release = 0.12
+
+[sub_resource type="AudioEffectLowPassFilter" id="music_water"]
+resource_name = "Underwater"
+cutoff_hz = 20500.0
+
+[sub_resource type="AudioEffectCompressor" id="glue"]
+resource_name = "Glue"
+threshold = -14.0
+ratio = 2.5
+gain = 1.0
+attack_us = 4000.0
+release_ms = 160.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="world_water"]
+resource_name = "Underwater"
+cutoff_hz = 20500.0
+db = 1
+
+[sub_resource type="AudioEffectReverb" id="world_room"]
+resource_name = "Room"
+predelay_msec = 40.0
+predelay_feedback = 0.1
+room_size = 0.6
+hipass = 0.15
+wet = 0.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="air_water"]
+resource_name = "Underwater"
+cutoff_hz = 20500.0
+db = 1
+
+[resource]
+bus/0/effect/0/effect = SubResource("limiter")
+bus/0/effect/0/enabled = true
+bus/1/name = &"Music"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("music_water")
+bus/1/effect/0/enabled = false
+bus/2/name = &"SFX"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("glue")
+bus/2/effect/0/enabled = true
+bus/3/name = &"World"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"SFX"
+bus/3/effect/0/effect = SubResource("world_water")
+bus/3/effect/0/enabled = false
+bus/3/effect/1/effect = SubResource("world_room")
+bus/3/effect/1/enabled = false
+bus/4/name = &"Player"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"World"
+bus/5/name = &"Combat"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"World"
+bus/6/name = &"UI"
+bus/6/solo = false
+bus/6/mute = false
+bus/6/bypass_fx = false
+bus/6/volume_db = 0.0
+bus/6/send = &"SFX"
+bus/7/name = &"Environment"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = 0.0
+bus/7/send = &"Master"
+bus/7/effect/0/effect = SubResource("air_water")
+bus/7/effect/0/enabled = false
+bus/8/name = &"Underwater"
+bus/8/solo = false
+bus/8/mute = false
+bus/8/bypass_fx = false
+bus/8/volume_db = 0.0
+bus/8/send = &"Master"
+bus/9/name = &"Voice"
+bus/9/solo = false
+bus/9/mute = false
+bus/9/bypass_fx = false
+bus/9/volume_db = 0.0
+bus/9/send = &"Master"

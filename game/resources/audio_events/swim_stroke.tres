@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/swim_stroke_1.ogg" id="s1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/swim_stroke_2.ogg" id="s2"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/swim_stroke_3.wav" id="s3"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/swim_stroke_4.ogg" id="s4"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/swim_stroke_5.ogg" id="s5"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/swim_stroke_6.ogg" id="s6"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4"), ExtResource("s5"), ExtResource("s6")])
+bus = &"Player"
+volume_db = -10.5
+pitch_variation = 0.07
+looping = false
+positional = true
+unit_size = 6.0
+maximum_distance = 40.0
+maximum_voices = 2
+cooldown = 0.15
+priority = 0

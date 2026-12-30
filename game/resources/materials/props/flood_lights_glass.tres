@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/flood_lights/flood_lights_glass_diff.jpg" id="1_hmx15"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/flood_lights/flood_lights_glass_nor.jpg" id="2_nkeec"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/flood_lights/flood_lights_glass_arm.jpg" id="3_4nwy1"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_hmx15")
+orm_texture = ExtResource("3_4nwy1")
+normal_enabled = true
+normal_texture = ExtResource("2_nkeec")
+texture_filter = 5

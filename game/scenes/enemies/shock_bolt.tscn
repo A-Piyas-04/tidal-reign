@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_projectile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="m"]
+shading_mode = 0
+albedo_color = Color(1, 0.45, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.2, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CapsuleMesh" id="c"]
+material = SubResource("m")
+radius = 0.2
+height = 0.42
+radial_segments = 12
+rings = 4
+
+[node name="ShockBolt" type="Node3D"]
+script = ExtResource("1")
+impact_effect = &"drone_sparks"
+impact_sound = &"drone_hurt"
+radius = 0.25
+blast_radius = 1.8
+
+[node name="Core" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+cast_shadow = 0
+mesh = SubResource("c")

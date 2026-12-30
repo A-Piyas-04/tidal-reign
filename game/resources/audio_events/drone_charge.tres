@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/drone_charge_1.wav" id="s1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/drone_charge_2.ogg" id="s2"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2")])
+bus = &"Combat"
+volume_db = 3.2
+pitch_variation = 0.01
+looping = false
+positional = true
+unit_size = 11.0
+maximum_distance = 80.0
+maximum_voices = 3
+cooldown = 0.05
+priority = 6

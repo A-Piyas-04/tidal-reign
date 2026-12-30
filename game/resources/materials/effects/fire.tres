@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/soft_sprite.gdshader" id="1_0janl"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/mist.png" id="2_lvehf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0janl")
+shader_parameter/sheet = Vector2i(4, 4)
+shader_parameter/facing_mode = null
+shader_parameter/play_sheet = null
+shader_parameter/albedo_texture = ExtResource("2_lvehf")
+shader_parameter/soft_distance = 0.4
+shader_parameter/self_light = 5.0

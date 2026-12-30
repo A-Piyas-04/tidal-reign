@@ -1,0 +1,504 @@
+{
+ "footstep_sand": {
+  "footstep_sand_1.wav": -16.0,
+  "footstep_sand_2.wav": -16.3,
+  "footstep_sand_3.wav": -16.0,
+  "footstep_sand_4.wav": -17.1,
+  "footstep_sand_5.wav": -16.4,
+  "footstep_sand_6.wav": -16.7,
+  "footstep_sand_7.wav": -16.0,
+  "footstep_sand_8.wav": -16.0
+ },
+ "footstep_rock": {
+  "footstep_rock_1.wav": -22.3,
+  "footstep_rock_2.wav": -22.3,
+  "footstep_rock_3.wav": -22.3,
+  "footstep_rock_4.wav": -22.3,
+  "footstep_rock_5.wav": -23.8,
+  "footstep_rock_6.wav": -22.3,
+  "footstep_rock_7.wav": -22.3,
+  "footstep_rock_8.wav": -22.3
+ },
+ "footstep_metal": {
+  "footstep_metal_1.wav": -21.0,
+  "footstep_metal_2.wav": -22.5,
+  "footstep_metal_3.wav": -21.0,
+  "footstep_metal_4.wav": -21.0,
+  "footstep_metal_5.wav": -21.0,
+  "footstep_metal_6.wav": -21.0,
+  "footstep_metal_7.wav": -21.0,
+  "footstep_metal_8.wav": -21.0
+ },
+ "footstep_wood": {
+  "footstep_wood_1.wav": -21.3,
+  "footstep_wood_2.wav": -19.8,
+  "footstep_wood_3.wav": -19.8,
+  "footstep_wood_4.wav": -20.8,
+  "footstep_wood_5.wav": -20.5,
+  "footstep_wood_6.wav": -19.8,
+  "footstep_wood_7.wav": -19.8,
+  "footstep_wood_8.wav": -20.4
+ },
+ "footstep_wade": {
+  "footstep_wade_1.wav": -16.0,
+  "footstep_wade_2.wav": -16.6,
+  "footstep_wade_3.wav": -16.7,
+  "footstep_wade_4.wav": -16.0,
+  "footstep_wade_5.wav": -16.2,
+  "footstep_wade_6.wav": -16.3,
+  "footstep_wade_7.wav": -17.1
+ },
+ "jump": {
+  "jump_1.wav": -22.2,
+  "jump_2.wav": -23.7,
+  "jump_3.wav": -22.2,
+  "jump_4.wav": -22.2
+ },
+ "land_soft": {
+  "land_soft_1.wav": -20.6,
+  "land_soft_2.wav": -21.2,
+  "land_soft_3.wav": -22.1,
+  "land_soft_4.wav": -22.1
+ },
+ "land_hard": {
+  "land_hard_1.wav": -20.5,
+  "land_hard_2.wav": -19.0,
+  "land_hard_3.ogg": -19.0,
+  "land_hard_4.wav": -19.0
+ },
+ "water_enter_light": {
+  "water_enter_light_1.ogg": -18.1,
+  "water_enter_light_2.ogg": -18.5,
+  "water_enter_light_3.ogg": -17.8,
+  "water_enter_light_4.ogg": -18.2
+ },
+ "water_enter_heavy": {
+  "water_enter_heavy_1.ogg": -16.0,
+  "water_enter_heavy_2.ogg": -16.0,
+  "water_enter_heavy_3.ogg": -16.0,
+  "water_enter_heavy_4.ogg": -16.0
+ },
+ "water_exit": {
+  "water_exit_1.ogg": -16.0,
+  "water_exit_2.ogg": -16.0,
+  "water_exit_3.ogg": -16.0,
+  "water_exit_4.ogg": -16.0
+ },
+ "surf_start": {
+  "surf_start_1.ogg": -16.0,
+  "surf_start_2.ogg": -16.0,
+  "surf_start_3.ogg": -16.0
+ },
+ "surf_loop": {
+  "surf_loop_1.ogg": -20.0
+ },
+ "swim_stroke": {
+  "swim_stroke_1.ogg": -16.5,
+  "swim_stroke_2.ogg": -17.2,
+  "swim_stroke_3.wav": -16.1,
+  "swim_stroke_4.ogg": -16.5,
+  "swim_stroke_5.ogg": -16.4,
+  "swim_stroke_6.ogg": -17.3
+ },
+ "swim_fast_loop": {
+  "swim_fast_loop_1.ogg": -20.0
+ },
+ "dash": {
+  "dash_1.wav": -16.0,
+  "dash_2.ogg": -16.0,
+  "dash_3.wav": -16.2
+ },
+ "launch": {
+  "launch_1.ogg": -16.0,
+  "launch_2.ogg": -16.0,
+  "launch_3.ogg": -16.0,
+  "launch_4.ogg": -16.0
+ },
+ "stamina_empty": {
+  "stamina_empty_1.wav": -16.0
+ },
+ "stamina_ready": {
+  "stamina_ready_1.ogg": -16.0
+ },
+ "player_hurt": {
+  "player_hurt_1.wav": -20.6,
+  "player_hurt_2.wav": -20.9,
+  "player_hurt_3.wav": -20.6,
+  "player_hurt_4.wav": -22.1
+ },
+ "player_hurt_heavy": {
+  "player_hurt_heavy_1.wav": -19.7,
+  "player_hurt_heavy_2.ogg": -19.7,
+  "player_hurt_heavy_3.wav": -19.7,
+  "player_hurt_heavy_4.ogg": -21.2
+ },
+ "player_death": {
+  "player_death_1.ogg": -16.0,
+  "player_death_2.ogg": -16.0,
+  "player_death_3.ogg": -16.0
+ },
+ "player_hurt__protagonist_male": {
+  "player_hurt__protagonist_male_1.wav": -20.6,
+  "player_hurt__protagonist_male_2.wav": -20.6,
+  "player_hurt__protagonist_male_3.wav": -20.6,
+  "player_hurt__protagonist_male_4.wav": -22.1
+ },
+ "player_hurt_heavy__protagonist_male": {
+  "player_hurt_heavy__protagonist_male_1.wav": -19.1,
+  "player_hurt_heavy__protagonist_male_2.ogg": -19.1,
+  "player_hurt_heavy__protagonist_male_3.wav": -19.1,
+  "player_hurt_heavy__protagonist_male_4.wav": -20.6
+ },
+ "player_death__protagonist_male": {
+  "player_death__protagonist_male_1.ogg": -16.0,
+  "player_death__protagonist_male_2.ogg": -16.0
+ },
+ "heal": {
+  "heal_1.ogg": -16.0,
+  "heal_2.ogg": -16.0
+ },
+ "hydro_shot_fire": {
+  "hydro_shot_fire_1.wav": -18.4,
+  "hydro_shot_fire_2.wav": -18.8,
+  "hydro_shot_fire_3.wav": -19.9
+ },
+ "hydro_shot_impact": {
+  "hydro_shot_impact_1.wav": -24.1,
+  "hydro_shot_impact_2.wav": -22.6,
+  "hydro_shot_impact_3.wav": -22.6,
+  "hydro_shot_impact_4.wav": -23.8
+ },
+ "hydro_shot_impact_armor": {
+  "hydro_shot_impact_armor_1.wav": -17.7,
+  "hydro_shot_impact_armor_2.wav": -16.4,
+  "hydro_shot_impact_armor_3.wav": -16.4
+ },
+ "blade_swing": {
+  "blade_swing_1.wav": -18.4,
+  "blade_swing_2.wav": -18.4,
+  "blade_swing_3.wav": -19.9,
+  "blade_swing_4.wav": -18.4
+ },
+ "blade_hit_flesh": {
+  "blade_hit_flesh_1.wav": -19.5,
+  "blade_hit_flesh_2.wav": -20.4,
+  "blade_hit_flesh_3.wav": -20.8,
+  "blade_hit_flesh_4.wav": -19.5,
+  "blade_hit_flesh_5.wav": -20.4
+ },
+ "blade_hit_armor": {
+  "blade_hit_armor_1.wav": -16.2,
+  "blade_hit_armor_2.wav": -16.2,
+  "blade_hit_armor_3.wav": -16.9,
+  "blade_hit_armor_4.wav": -17.7,
+  "blade_hit_armor_5.wav": -16.2
+ },
+ "shield_up": {
+  "shield_up_1.ogg": -16.0,
+  "shield_up_2.ogg": -16.0
+ },
+ "shield_loop": {
+  "shield_loop_1.ogg": -20.0
+ },
+ "shield_block": {
+  "shield_block_1.wav": -16.0,
+  "shield_block_2.wav": -16.0,
+  "shield_block_3.wav": -16.0
+ },
+ "shield_break": {
+  "shield_break_1.ogg": -16.0,
+  "shield_break_2.ogg": -16.0,
+  "shield_break_3.ogg": -16.0
+ },
+ "shield_down": {
+  "shield_down_1.wav": -20.3,
+  "shield_down_2.wav": -18.8
+ },
+ "vortex_cast": {
+  "vortex_cast_1.ogg": -16.0,
+  "vortex_cast_2.ogg": -16.0,
+  "vortex_cast_3.ogg": -16.0
+ },
+ "vortex_loop": {
+  "vortex_loop_1.ogg": -20.0
+ },
+ "vortex_end": {
+  "vortex_end_1.ogg": -16.0,
+  "vortex_end_2.ogg": -16.0,
+  "vortex_end_3.ogg": -16.0
+ },
+ "grasp_cast": {
+  "grasp_cast_1.wav": -20.5,
+  "grasp_cast_2.wav": -20.5,
+  "grasp_cast_3.wav": -22.0
+ },
+ "grasp_loop": {
+  "grasp_loop_1.ogg": -23.6
+ },
+ "grasp_throw": {
+  "grasp_throw_1.ogg": -16.0,
+  "grasp_throw_2.ogg": -16.0,
+  "grasp_throw_3.ogg": -16.0
+ },
+ "ability_denied": {
+  "ability_denied_1.wav": -18.3,
+  "ability_denied_2.wav": -18.6
+ },
+ "ability_unlock": {
+  "ability_unlock_1.ogg": -16.0
+ },
+ "razorfin_idle": {
+  "razorfin_idle_1.ogg": -16.0,
+  "razorfin_idle_2.ogg": -16.0,
+  "razorfin_idle_3.ogg": -16.0,
+  "razorfin_idle_4.ogg": -16.0
+ },
+ "razorfin_charge": {
+  "razorfin_charge_1.ogg": -16.0,
+  "razorfin_charge_2.ogg": -16.0,
+  "razorfin_charge_3.ogg": -16.0,
+  "razorfin_charge_4.ogg": -16.0
+ },
+ "razorfin_bite": {
+  "razorfin_bite_1.wav": -25.7,
+  "razorfin_bite_2.wav": -24.2,
+  "razorfin_bite_3.wav": -24.4
+ },
+ "razorfin_hurt": {
+  "razorfin_hurt_1.wav": -16.0,
+  "razorfin_hurt_2.wav": -16.0,
+  "razorfin_hurt_3.wav": -16.0,
+  "razorfin_hurt_4.wav": -16.0
+ },
+ "razorfin_death": {
+  "razorfin_death_1.ogg": -16.0,
+  "razorfin_death_2.ogg": -16.0,
+  "razorfin_death_3.ogg": -16.0,
+  "razorfin_death_4.ogg": -16.0
+ },
+ "rifle_fire": {
+  "rifle_fire_1.ogg": -16.0,
+  "rifle_fire_2.ogg": -16.1,
+  "rifle_fire_3.ogg": -16.7,
+  "rifle_fire_4.ogg": -16.0
+ },
+ "bullet_impact": {
+  "bullet_impact_1.wav": -23.7,
+  "bullet_impact_2.wav": -23.7,
+  "bullet_impact_3.wav": -25.2,
+  "bullet_impact_4.wav": -23.7,
+  "bullet_impact_5.wav": -23.7
+ },
+ "bullet_whiz": {
+  "bullet_whiz_1.wav": -18.8,
+  "bullet_whiz_2.wav": -18.9,
+  "bullet_whiz_3.wav": -18.8,
+  "bullet_whiz_4.wav": -20.3
+ },
+ "operative_alert": {
+  "operative_alert_1.wav": -16.0,
+  "operative_alert_2.wav": -16.0,
+  "operative_alert_3.wav": -16.0,
+  "operative_alert_4.wav": -16.0
+ },
+ "operative_hurt": {
+  "operative_hurt_1.wav": -16.3,
+  "operative_hurt_2.wav": -16.0,
+  "operative_hurt_3.wav": -16.0,
+  "operative_hurt_4.wav": -16.0
+ },
+ "operative_death": {
+  "operative_death_1.ogg": -16.9,
+  "operative_death_2.ogg": -16.0,
+  "operative_death_3.ogg": -17.2,
+  "operative_death_4.ogg": -16.0
+ },
+ "drone_hum_loop": {
+  "drone_hum_loop_1.ogg": -20.0
+ },
+ "drone_alert": {
+  "drone_alert_1.wav": -16.0,
+  "drone_alert_2.wav": -16.0,
+  "drone_alert_3.ogg": -16.0,
+  "drone_alert_4.wav": -16.0
+ },
+ "drone_charge": {
+  "drone_charge_1.wav": -26.0,
+  "drone_charge_2.ogg": -24.5
+ },
+ "drone_fire": {
+  "drone_fire_1.wav": -16.7,
+  "drone_fire_2.wav": -17.7
+ },
+ "drone_hurt": {
+  "drone_hurt_1.wav": -17.9,
+  "drone_hurt_2.wav": -16.9,
+  "drone_hurt_3.wav": -16.4
+ },
+ "drone_explode": {
+  "drone_explode_1.ogg": -16.0,
+  "drone_explode_2.ogg": -16.0,
+  "drone_explode_3.ogg": -16.2
+ },
+ "boss_roar": {
+  "boss_roar_1.ogg": -16.0,
+  "boss_roar_2.ogg": -16.0,
+  "boss_roar_3.ogg": -16.0
+ },
+ "boss_lunge_warn": {
+  "boss_lunge_warn_1.ogg": -16.0,
+  "boss_lunge_warn_2.ogg": -16.0,
+  "boss_lunge_warn_3.ogg": -16.0
+ },
+ "boss_lunge": {
+  "boss_lunge_1.ogg": -16.0,
+  "boss_lunge_2.ogg": -16.0,
+  "boss_lunge_3.ogg": -16.0
+ },
+ "boss_bite": {
+  "boss_bite_1.ogg": -16.1,
+  "boss_bite_2.ogg": -17.3,
+  "boss_bite_3.ogg": -16.8,
+  "boss_bite_4.ogg": -17.4
+ },
+ "boss_tail_warn": {
+  "boss_tail_warn_1.ogg": -16.0,
+  "boss_tail_warn_2.ogg": -16.0,
+  "boss_tail_warn_3.ogg": -16.0
+ },
+ "boss_tail": {
+  "boss_tail_1.ogg": -16.0,
+  "boss_tail_2.ogg": -16.0,
+  "boss_tail_3.ogg": -16.0
+ },
+ "boss_orb_fire": {
+  "boss_orb_fire_1.ogg": -16.0,
+  "boss_orb_fire_2.ogg": -16.0,
+  "boss_orb_fire_3.ogg": -16.0
+ },
+ "boss_orb_burst": {
+  "boss_orb_burst_1.ogg": -16.1,
+  "boss_orb_burst_2.ogg": -16.0,
+  "boss_orb_burst_3.ogg": -17.4
+ },
+ "boss_beam_warn": {
+  "boss_beam_warn_1.ogg": -16.0,
+  "boss_beam_warn_2.ogg": -16.0
+ },
+ "boss_beam_loop": {
+  "boss_beam_loop_1.ogg": -20.0
+ },
+ "boss_stunned": {
+  "boss_stunned_1.ogg": -16.0,
+  "boss_stunned_2.ogg": -16.0,
+  "boss_stunned_3.ogg": -16.0
+ },
+ "boss_hurt": {
+  "boss_hurt_1.ogg": -16.0,
+  "boss_hurt_2.ogg": -16.0,
+  "boss_hurt_3.ogg": -16.0,
+  "boss_hurt_4.ogg": -16.0
+ },
+ "boss_pylon_break": {
+  "boss_pylon_break_1.ogg": -16.0,
+  "boss_pylon_break_2.ogg": -16.0,
+  "boss_pylon_break_3.ogg": -16.0
+ },
+ "boss_phase": {
+  "boss_phase_1.ogg": -16.0,
+  "boss_phase_2.ogg": -16.0,
+  "boss_phase_3.ogg": -16.0
+ },
+ "boss_freed": {
+  "boss_freed_1.ogg": -16.0,
+  "boss_freed_2.ogg": -16.0
+ },
+ "beacon_loop": {
+  "beacon_loop_1.ogg": -20.0
+ },
+ "beacon_shutdown": {
+  "beacon_shutdown_1.ogg": -16.0,
+  "beacon_shutdown_2.ogg": -16.0,
+  "beacon_shutdown_3.ogg": -16.0
+ },
+ "door_open": {
+  "door_open_1.ogg": -21.4,
+  "door_open_2.ogg": -22.9,
+  "door_open_3.ogg": -21.4
+ },
+ "door_close": {
+  "door_close_1.ogg": -16.4,
+  "door_close_2.ogg": -16.0,
+  "door_close_3.ogg": -16.3
+ },
+ "valve_turn": {
+  "valve_turn_1.ogg": -17.9,
+  "valve_turn_2.ogg": -19.4,
+  "valve_turn_3.ogg": -17.9
+ },
+ "lever_pull": {
+  "lever_pull_1.wav": -18.6,
+  "lever_pull_2.wav": -17.9,
+  "lever_pull_3.wav": -18.4
+ },
+ "pickup_health": {
+  "pickup_health_1.ogg": -16.0
+ },
+ "pickup_stamina": {
+  "pickup_stamina_1.ogg": -16.0
+ },
+ "pickup_collectible": {
+  "pickup_collectible_1.ogg": -16.0
+ },
+ "explosion": {
+  "explosion_1.ogg": -16.3,
+  "explosion_2.ogg": -16.0,
+  "explosion_3.ogg": -16.2,
+  "explosion_4.ogg": -16.0
+ },
+ "metal_groan": {
+  "metal_groan_1.ogg": -16.0,
+  "metal_groan_2.ogg": -16.0,
+  "metal_groan_3.ogg": -16.0,
+  "metal_groan_4.ogg": -16.0
+ },
+ "alarm_loop": {
+  "alarm_loop_1.ogg": -20.0
+ },
+ "crystal_shatter": {
+  "crystal_shatter_1.wav": -16.7,
+  "crystal_shatter_2.wav": -16.5,
+  "crystal_shatter_3.wav": -17.9
+ },
+ "console_beep": {
+  "console_beep_1.wav": -16.2,
+  "console_beep_2.wav": -16.3,
+  "console_beep_3.wav": -16.3
+ },
+ "pump_loop": {
+  "pump_loop_1.ogg": -20.0
+ },
+ "checkpoint": {
+  "checkpoint_1.ogg": -16.0
+ },
+ "ui_move": {
+  "ui_move_1.wav": -16.0,
+  "ui_move_2.wav": -16.0,
+  "ui_move_3.wav": -16.0
+ },
+ "ui_confirm": {
+  "ui_confirm_1.ogg": -16.0
+ },
+ "ui_back": {
+  "ui_back_1.ogg": -16.0
+ },
+ "ui_pause": {
+  "ui_pause_1.ogg": -22.1
+ },
+ "ui_objective": {
+  "ui_objective_1.ogg": -16.0
+ },
+ "ui_low_health": {
+  "ui_low_health_1.ogg": -16.0
+ }
+}

@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_military_crate/wooden_military_crate_diff.jpg" id="1_3ndya"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_military_crate/wooden_military_crate_nor.jpg" id="2_lsv5g"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_military_crate/wooden_military_crate_arm.jpg" id="3_1rck1"]
+
+[resource]
+albedo_texture = ExtResource("1_3ndya")
+orm_texture = ExtResource("3_1rck1")
+normal_enabled = true
+normal_texture = ExtResource("2_lsv5g")
+texture_filter = 5

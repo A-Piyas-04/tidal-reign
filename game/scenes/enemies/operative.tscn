@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/operative.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/enemies/operative.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_visual.gd" id="3"]
+
+[sub_resource type="CapsuleShape3D" id="s"]
+radius = 0.38
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="lm"]
+shading_mode = 0
+blend_mode = 1
+transparency = 1
+albedo_color = Color(1, 0.35, 0.12, 0.55)
+
+[sub_resource type="BoxMesh" id="lb"]
+material = SubResource("lm")
+size = Vector3(0.018, 0.018, 1)
+
+[node name="Operative" type="CharacterBody3D" node_paths=PackedStringArray("visual", "laser")]
+script = ExtResource("1")
+tuning = ExtResource("2")
+visual = NodePath("Visual")
+aim_height = 1.1
+hurt_sound = &"operative_hurt"
+death_sound = &"operative_death"
+alert_sound = &"operative_alert"
+laser = NodePath("Laser")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("s")
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("3")
+position = Vector3(0, 0.9, 0)
+
+[node name="Laser" type="MeshInstance3D" parent="."]
+top_level = true
+cast_shadow = 0
+mesh = SubResource("lb")

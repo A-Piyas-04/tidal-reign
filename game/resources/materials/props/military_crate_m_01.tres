@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/old_military_crate/old_military_crate_diff.jpg" id="1_q7hw8"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/old_military_crate/old_military_crate_nor.jpg" id="2_g7lde"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/old_military_crate/old_military_crate_arm.jpg" id="3_07bfd"]
+
+[resource]
+albedo_texture = ExtResource("1_q7hw8")
+orm_texture = ExtResource("3_07bfd")
+normal_enabled = true
+normal_texture = ExtResource("2_g7lde")
+texture_filter = 5

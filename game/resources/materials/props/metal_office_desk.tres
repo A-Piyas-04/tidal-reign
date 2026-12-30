@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/metal_office_desk/metal_office_desk_diff.jpg" id="1_8ak2g"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/metal_office_desk/metal_office_desk_nor.jpg" id="2_vlgni"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/metal_office_desk/metal_office_desk_arm.jpg" id="3_1jw6u"]
+
+[resource]
+albedo_texture = ExtResource("1_8ak2g")
+orm_texture = ExtResource("3_1jw6u")
+normal_enabled = true
+normal_texture = ExtResource("2_vlgni")
+texture_filter = 5

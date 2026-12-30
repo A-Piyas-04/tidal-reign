@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss/sovereign_body.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/creatures/sovereign/sovereign.glb" id="2"]
+[ext_resource type="Material" path="res://resources/materials/creatures/sovereign_skin.tres" id="3"]
+[ext_resource type="Material" path="res://resources/materials/creatures/crown_steel.tres" id="p0"]
+[ext_resource type="Material" path="res://resources/materials/creatures/crown_hazard.tres" id="p1"]
+
+[node name="SovereignBody" type="Node3D" node_paths=PackedStringArray("model", "crown_light", "mouth")]
+script = ExtResource("1")
+model = NodePath("Model")
+paints = Dictionary[StringName, Material]({&"Steel": ExtResource("p0"), &"Hazard": ExtResource("p1")})
+material = ExtResource("3")
+crown_light = NodePath("Model/CrownLight")
+mouth = NodePath("Model/Mouth")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="CrownLight" type="OmniLight3D" parent="Model"]
+position = Vector3(0, 6.2, -5.2)
+omni_range = 16.0
+
+[node name="Mouth" type="Marker3D" parent="Model"]
+position = Vector3(0, 0.2, -8.6)

@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/coast_rocks_01/coast_rocks_01_diff.jpg" id="1_e2xnk"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/coast_rocks_01/coast_rocks_01_nor.jpg" id="2_puw2s"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/coast_rocks_01/coast_rocks_01_arm.jpg" id="3_fh1ya"]
+
+[resource]
+albedo_texture = ExtResource("1_e2xnk")
+orm_texture = ExtResource("3_fh1ya")
+normal_enabled = true
+normal_texture = ExtResource("2_puw2s")
+texture_filter = 5

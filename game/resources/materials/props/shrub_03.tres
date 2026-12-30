@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_hf06u"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_03/shrub_03_diff.jpg" id="2_6tnfi"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_03/shrub_03_arm.jpg" id="3_ja8cc"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/shrub_03/shrub_03_nor.jpg" id="4_mxkhe"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hf06u")
+shader_parameter/albedo_texture = ExtResource("2_6tnfi")
+shader_parameter/normal_texture = ExtResource("4_mxkhe")
+shader_parameter/arm_texture = ExtResource("3_ja8cc")
+shader_parameter/tint = null
+shader_parameter/alpha_cut = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_direction = null
+shader_parameter/stiffness_height = null

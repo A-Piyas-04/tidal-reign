@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/metal_tool_chest/metal_tool_chest_diff.jpg" id="1_nbvfo"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/metal_tool_chest/metal_tool_chest_nor.jpg" id="2_rtlfj"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/metal_tool_chest/metal_tool_chest_arm.jpg" id="3_m4r1e"]
+
+[resource]
+albedo_texture = ExtResource("1_nbvfo")
+orm_texture = ExtResource("3_m4r1e")
+normal_enabled = true
+normal_texture = ExtResource("2_rtlfj")
+texture_filter = 5

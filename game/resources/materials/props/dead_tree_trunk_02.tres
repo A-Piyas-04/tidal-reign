@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/dead_tree_trunk_02/dead_tree_trunk_02_diff.jpg" id="1_j5c25"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dead_tree_trunk_02/dead_tree_trunk_02_nor.jpg" id="2_273p6"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dead_tree_trunk_02/dead_tree_trunk_02_arm.jpg" id="3_10c1g"]
+
+[resource]
+albedo_texture = ExtResource("1_j5c25")
+orm_texture = ExtResource("3_10c1g")
+normal_enabled = true
+normal_texture = ExtResource("2_273p6")
+texture_filter = 5

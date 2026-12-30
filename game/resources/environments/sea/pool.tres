@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SeaState" format=3]
+
+[ext_resource type="Script" path="res://scripts/water/sea_state.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wave_height = 0.03
+wave_length = 6.0
+wave_speed = 0.8
+crest_sharpness = 1.0
+ripple_strength = 0.07
+shore_foam_width = 0.12

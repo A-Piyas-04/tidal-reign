@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/barrel_02/barrel_02_diff.jpg" id="1_3ipda"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/barrel_02/barrel_02_nor.jpg" id="2_ob0v5"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/barrel_02/barrel_02_arm.jpg" id="3_4omcv"]
+
+[resource]
+albedo_texture = ExtResource("1_3ipda")
+orm_texture = ExtResource("3_4omcv")
+normal_enabled = true
+normal_texture = ExtResource("2_ob0v5")
+texture_filter = 5

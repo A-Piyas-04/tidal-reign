@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/steel_frame_shelves_01/steel_frame_shelves_01_diff.jpg" id="1_rsojk"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/steel_frame_shelves_01/steel_frame_shelves_01_nor.jpg" id="2_tvod1"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/steel_frame_shelves_01/steel_frame_shelves_01_arm.jpg" id="3_y3jej"]
+
+[resource]
+albedo_texture = ExtResource("1_rsojk")
+orm_texture = ExtResource("3_y3jej")
+normal_enabled = true
+normal_texture = ExtResource("2_tvod1")
+texture_filter = 5

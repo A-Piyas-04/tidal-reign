@@ -1,0 +1,251 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="sea"]
+[ext_resource type="Resource" path="res://resources/environments/sea/calm.tres" id="state"]
+[ext_resource type="Environment" path="res://resources/environments/sunrise_clearing.tres" id="env"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/menus/main_menu.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="settings"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo_wave.svg" id="logo"]
+[ext_resource type="PackedScene" path="res://scenes/levels/greybox_block.tscn" id="block"]
+
+[sub_resource type="Gradient" id="shade"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.01, 0.06, 0.11, 0.82, 0.01, 0.06, 0.11, 0)
+
+[sub_resource type="GradientTexture2D" id="from_left"]
+gradient = SubResource("shade")
+
+[sub_resource type="GradientTexture2D" id="from_top"]
+gradient = SubResource("shade")
+fill_to = Vector2(0, 1)
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.42, 2.7, 0)
+light_color = Color(1, 0.84, 0.68, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 80.0
+
+[node name="Sea" parent="." instance=ExtResource("sea")]
+sea_state = ExtResource("state")
+
+[node name="Set" type="Node3D" parent="."]
+
+[node name="Ledge" parent="Set" instance=ExtResource("block")]
+position = Vector3(0, 0.35, 0)
+size = Vector3(5.2, 0.9, 2.6)
+
+[node name="Heroes" type="Node3D" parent="."]
+position = Vector3(0, 0.8, 0)
+
+[node name="Female" type="Node3D" parent="Heroes"]
+position = Vector3(-0.75, 0, 0)
+rotation = Vector3(0, 3.0215899999999998, 0)
+
+[node name="Light" type="SpotLight3D" parent="Heroes/Female"]
+position = Vector3(0.68, 3.2, -2.4)
+rotation = Vector3(-0.75, 2.79159, 0)
+light_color = Color(0.7, 0.92, 1, 1)
+light_energy = 0.8
+spot_range = 7.0
+spot_angle = 32.0
+
+[node name="Male" type="Node3D" parent="Heroes"]
+position = Vector3(0.75, 0, 0)
+rotation = Vector3(0, 3.26159, 0)
+
+[node name="Light" type="SpotLight3D" parent="Heroes/Male"]
+position = Vector3(-0.68, 3.2, -2.4)
+rotation = Vector3(-0.75, 3.49159, 0)
+light_color = Color(0.7, 0.92, 1, 1)
+light_energy = 0.8
+spot_range = 7.0
+spot_angle = 32.0
+
+[node name="TitleView" type="Marker3D" parent="."]
+position = Vector3(-2.6, 1.9, 5.6)
+rotation = Vector3(-0.02, -0.12, 0)
+
+[node name="SelectionView" type="Marker3D" parent="."]
+position = Vector3(0, 1.95, 3.6)
+rotation = Vector3(-0.06, 0, 0)
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 48.0
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="Ui"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="TitleShade" type="TextureRect" parent="Ui/Root"]
+layout_mode = 1
+unique_name_in_owner = true
+anchor_right = 0.55
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+texture = SubResource("from_left")
+expand_mode = 1
+
+
+[node name="Title" type="VBoxContainer" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 130
+offset_top = 150
+offset_right = 730
+offset_bottom = -90
+theme_override_constants/separation = 10
+
+[node name="Logo" type="TextureRect" parent="Ui/Root/Title"]
+layout_mode = 2
+custom_minimum_size = Vector2(96, 96)
+size_flags_horizontal = 0
+texture = ExtResource("logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Ui/Root/Title"]
+layout_mode = 2
+text = "Tidal Reign"
+theme_type_variation = &"TitleLabel"
+
+[node name="Gap" type="Control" parent="Ui/Root/Title"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 70)
+
+[node name="Buttons" type="VBoxContainer" parent="Ui/Root/Title"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="Selection" type="Control" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Top" type="TextureRect" parent="Ui/Root/Selection"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.26
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+texture = SubResource("from_top")
+expand_mode = 1
+
+
+[node name="Bottom" type="TextureRect" parent="Ui/Root/Selection"]
+layout_mode = 1
+anchor_top = 0.72
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+texture = SubResource("from_top")
+expand_mode = 1
+flip_v = true
+
+[node name="Heading" type="Label" parent="Ui/Root/Selection"]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 80
+offset_right = 0
+offset_bottom = 160
+text = "Who answers the sea?"
+horizontal_alignment = 1
+theme_type_variation = &"HeadingLabel"
+
+[node name="Names" type="HBoxContainer" parent="Ui/Root/Selection"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -480
+offset_top = -150
+offset_right = 480
+offset_bottom = -84
+theme_override_constants/separation = 60
+
+[node name="Settings" type="PanelContainer" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490
+offset_top = -380
+offset_right = 490
+offset_bottom = 380
+script = ExtResource("settings")
+
+[node name="Credits" type="PanelContainer" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -460
+offset_top = 110
+offset_right = 460
+offset_bottom = -110
+
+[node name="CreditsText" type="RichTextLabel" parent="Ui/Root/Credits"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+horizontal_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(0.008, 0.02, 0.035, 1)

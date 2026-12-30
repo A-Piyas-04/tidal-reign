@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/modular_chainlink_fence_d.res" id="1_ctrty"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4iih3"]
+size = Vector3(0.11500049, 0.05, 0.1150763)
+
+[node name="ModularChainlinkFenceD" type="StaticBody3D" unique_id=1181585795]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1120343869]
+mesh = ExtResource("1_ctrty")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=7204769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00999999, 1.1920929e-07)
+shape = SubResource("BoxShape3D_4iih3")

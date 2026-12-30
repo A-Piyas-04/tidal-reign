@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/ability_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/hydro_shield.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hydro_shield"
+display_name = "Hydro Shield"
+description = "Hold to block. Raise it just before a hit lands for a perfect block that restores stamina."
+icon = ExtResource("2")
+input_action = &"shield"
+cooldown = 0.35
+stamina_drain = 6.0
+startup = 0.08
+movement_factor = 0.5

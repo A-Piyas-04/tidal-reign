@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/lateral_sea_marker/lateral_sea_marker_diff.jpg" id="1_bri12"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/lateral_sea_marker/lateral_sea_marker_nor.jpg" id="2_sjx5p"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/lateral_sea_marker/lateral_sea_marker_arm.jpg" id="3_e5txm"]
+
+[resource]
+albedo_texture = ExtResource("1_bri12")
+orm_texture = ExtResource("3_e5txm")
+normal_enabled = true
+normal_texture = ExtResource("2_sjx5p")
+texture_filter = 5

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/wooden_military_crate.res" id="1_i5dxk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2auli"]
+size = Vector3(1.2420655, 0.46469977, 0.5197786)
+
+[node name="WoodenMilitaryCrate" type="StaticBody3D" unique_id=1994843889]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=820715078]
+mesh = ExtResource("1_i5dxk")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1867134385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23234989, 0)
+shape = SubResource("BoxShape3D_2auli")

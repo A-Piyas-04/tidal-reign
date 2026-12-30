@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/sea_gate_frame.res" id="1_ai4wu"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dln7b"]
+points = PackedVector3Array(-3, 9.7, 1.3, -4.5, 9.7, 1.3, -3, 0, 1.3, -3, 9.7, -1.3, -4.5, 9.7, -1.3, -4.5, 0, 1.3, -3, 0, -1.3, -4.5, 0, -1.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xytw4"]
+points = PackedVector3Array(4.5, 9.7, 1.3, 3, 9.7, 1.3, 4.5, 0, 1.3, 4.5, 9.7, -1.3, 3, 9.7, -1.3, 3, 0, 1.3, 4.5, 0, -1.3, 3, 0, -1.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5772o"]
+points = PackedVector3Array(4.5, 9.75, 1.3, 4.5, 9.75, -1.3, -4.5, 9.75, 1.3, 4.5, 7.0499997, 1.3, 4.5, 7.0499997, -1.3, -4.5, 9.75, -1.3, -4.5, 7.0499997, 1.3, -4.5, 7.0499997, -1.3)
+
+[node name="SeaGateFrame" type="StaticBody3D" unique_id=1753437051]
+collision_mask = 0
+metadata/surface = "rock"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=781281740]
+mesh = ExtResource("1_ai4wu")
+
+[node name="LightLeft" type="OmniLight3D" parent="." unique_id=479059599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4.4, -1.7)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 1.4
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 7.0
+
+[node name="LightRight" type="OmniLight3D" parent="." unique_id=572995381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 4.4, -1.7)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 1.4
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 7.0
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=381813012]
+shape = SubResource("ConvexPolygonShape3D_dln7b")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=2073669370]
+shape = SubResource("ConvexPolygonShape3D_xytw4")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=397472137]
+shape = SubResource("ConvexPolygonShape3D_5772o")

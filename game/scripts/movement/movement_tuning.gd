@@ -40,6 +40,8 @@ extends Resource
 @export var breach_speed: float = 6.0
 ## Vertical speed multiplier for that leap.
 @export var breach_boost: float = 1.3
+## Upper limit on that leap, reached by dashing upwards.
+@export var maximum_breach_speed: float = 16.0
 ## Free depth needed below the feet to dive.
 @export var dive_clearance: float = 1.0
 @export var dive_speed: float = 4.5
@@ -47,13 +49,38 @@ extends Resource
 @export_group("Surface Swimming")
 @export var float_depth: float = 1.4
 @export var surface_speed: float = 4.0
-@export var surface_sprint_speed: float = 7.0
 @export var surface_response: float = 4.0
 @export var surface_turn_speed: float = 7.0
-@export var surface_sprint_cost: float = 14.0
 @export var buoyancy_stiffness: float = 40.0
 @export var buoyancy_damping: float = 12.0
 @export var surface_jump_velocity: float = 9.8
+
+@export_group("Surfing")
+@export var surf_speed: float = 15.0
+@export var surf_acceleration: float = 11.0
+## Speed lost per second when coasting without sprint.
+@export var surf_coast_drag: float = 5.0
+## Below this speed the water stops holding the player up.
+@export var surf_minimum_speed: float = 6.0
+## Radians per second that the path can bend.
+@export var surf_steering: float = 2.6
+@export var surf_cost: float = 9.0
+## How strongly wave slopes speed up or slow down the player.
+@export var surf_slope_pull: float = 0.7
+## Running into water deeper than this starts surfing.
+@export var surf_start_depth: float = 0.4
+@export var launch_velocity: float = 12.5
+@export var launch_cost: float = 14.0
+
+@export_group("Dash")
+@export var ground_dash_speed: float = 13.0
+@export var ground_dash_time: float = 0.24
+@export var underwater_dash_speed: float = 20.0
+@export var underwater_dash_time: float = 0.28
+@export var dash_cost: float = 16.0
+@export var dash_cooldown: float = 0.55
+## Seconds at the start of a dash in which hits miss.
+@export var dash_evade_time: float = 0.2
 
 @export_group("Underwater Swimming")
 @export var underwater_speed: float = 5.0

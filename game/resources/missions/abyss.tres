@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="MissionPlan" format=3]
+
+[ext_resource type="Script" path="res://scripts/missions/mission_plan.gd" id="plan"]
+[ext_resource type="Script" path="res://scripts/missions/mission_step.gd" id="step"]
+
+[sub_resource type="Resource" id="descend"]
+script = ExtResource("step")
+id = &"descend"
+kind = 0
+objective = "Descend past the wreck"
+targets = Array[NodePath]([NodePath("Zones/ArenaEdge")])
+checkpoint = &"descent"
+music = &"mus_underwater"
+ambience = &"amb_abyss"
+end_lines = Array[StringName]([&"abyss_1", &"abyss_2"])
+
+[sub_resource type="Resource" id="arrival"]
+script = ExtResource("step")
+id = &"arrival"
+kind = 5
+objective = "Approach the Sovereign"
+checkpoint = &"arena"
+marker = NodePath("Boss")
+
+[sub_resource type="Resource" id="boss"]
+script = ExtResource("step")
+id = &"boss"
+kind = 2
+objective = "Break the Crown"
+targets = Array[NodePath]([NodePath("Fight")])
+checkpoint = &"boss"
+end_lines = Array[StringName]([&"freed"])
+
+[sub_resource type="Resource" id="calm"]
+script = ExtResource("step")
+id = &"calm"
+kind = 5
+show_marker = false
+
+[sub_resource type="Resource" id="rest"]
+script = ExtResource("step")
+id = &"rest"
+kind = 4
+seconds = 3.0
+show_marker = false
+next_level = &"ending"
+
+[resource]
+script = ExtResource("plan")
+steps = Array[ExtResource("step")]([SubResource("descend"), SubResource("arrival"), SubResource("boss"), SubResource("calm"), SubResource("rest")])

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/reef/kelp_medium.res" id="1_5u6nv"]
+
+[node name="KelpMedium" type="Node3D" unique_id=77945215]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1537421059]
+mesh = ExtResource("1_5u6nv")

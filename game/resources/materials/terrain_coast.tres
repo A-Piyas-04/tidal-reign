@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/terrain_blend.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/dense_sand/dense_sand_diff.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/dense_sand/dense_sand_nor.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/dense_sand/dense_sand_arm.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_boulder_dry/rock_boulder_dry_diff.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_boulder_dry/rock_boulder_dry_nor.jpg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_boulder_dry/rock_boulder_dry_arm.jpg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_diff.jpg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_nor.jpg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/textures/aerial_beach_01/aerial_beach_01_diff.jpg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/textures/aerial_beach_01/aerial_beach_01_nor.jpg" id="12"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/sand_albedo = ExtResource("2")
+shader_parameter/sand_normal = ExtResource("3")
+shader_parameter/sand_arm = ExtResource("4")
+shader_parameter/rock_albedo = ExtResource("5")
+shader_parameter/rock_normal = ExtResource("6")
+shader_parameter/rock_arm = ExtResource("7")
+shader_parameter/grass_albedo = ExtResource("8")
+shader_parameter/grass_normal = ExtResource("9")
+shader_parameter/noise_texture = ExtResource("10")
+shader_parameter/grass_height = 3.5
+shader_parameter/seabed_albedo = ExtResource("11")
+shader_parameter/seabed_normal = ExtResource("12")
+shader_parameter/sand_tint = Color(1, 0.95, 0.88, 1)
+shader_parameter/rock_tint = Color(0.62, 0.6, 0.58, 1)
+shader_parameter/seabed_tint = Color(0.9, 0.9, 0.82, 1)

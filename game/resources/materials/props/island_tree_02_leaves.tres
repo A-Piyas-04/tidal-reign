@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_8ul1i"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_02/island_tree_02_leaves_diff.jpg" id="2_ii6gw"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_02/island_tree_02_leaves_arm.jpg" id="3_j5kko"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_02/island_tree_02_leaves_nor.jpg" id="4_o8wvy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8ul1i")
+shader_parameter/albedo_texture = ExtResource("2_ii6gw")
+shader_parameter/normal_texture = ExtResource("4_o8wvy")
+shader_parameter/arm_texture = ExtResource("3_j5kko")
+shader_parameter/tint = null
+shader_parameter/alpha_cut = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_direction = null
+shader_parameter/stiffness_height = null

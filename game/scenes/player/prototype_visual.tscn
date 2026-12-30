@@ -1,7 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="v"]
+
 [sub_resource type="StandardMaterial3D" id="suit"]
-albedo_color = Color(0.1, 0.3, 0.38, 1)
+albedo_color = Color(0.93, 0.5, 0.24, 1)
 roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="skin"]
@@ -9,7 +11,7 @@ albedo_color = Color(0.8, 0.62, 0.5, 1)
 roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="accent"]
-albedo_color = Color(0.95, 0.62, 0.25, 1)
+albedo_color = Color(0.08, 0.25, 0.32, 1)
 roughness = 0.5
 
 [sub_resource type="CapsuleMesh" id="torso"]
@@ -36,6 +38,7 @@ material = SubResource("accent")
 size = Vector3(0.2, 0.4, 0.08)
 
 [node name="PrototypeVisual" type="Node3D"]
+script = ExtResource("v")
 
 [node name="Torso" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.18, 0)

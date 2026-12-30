@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+health = 54.0
+resistances = Dictionary[StringName, float]({&"projectile": 0.75, &"blade": 1.25, &"grasp": 1.5})
+weight = 0.35
+stagger_factor = 0.7
+armored = true
+move_speed = 2.5
+chase_speed = 5.0
+acceleration = 9.0
+sight_range = 34.0
+sight_cone = 160.0
+damage = 18.0
+attack_range = 24.0
+telegraph = 1.05
+recovery = 0.8
+attack_interval = Vector2(2.0, 3.6)
+projectile_speed = 22.0
+preferred_range = Vector2(7.0, 13.0)
+attack_stagger = 0.35

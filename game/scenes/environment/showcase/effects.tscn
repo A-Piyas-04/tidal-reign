@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/lighting/sunrise_clearing.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/environment/showcase_effects.gd" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.13, 0.15, 0.17, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="box"]
+material = SubResource("floor")
+size = Vector3(30, 1, 8)
+
+[sub_resource type="CapsuleMesh" id="person"]
+material = SubResource("floor")
+radius = 0.3
+height = 1.8
+
+[node name="EffectsShowcase" type="Node3D"]
+
+[node name="Lighting" parent="." instance=ExtResource("1")]
+
+[node name="Water" parent="." instance=ExtResource("2")]
+size = Vector2(600, 600)
+
+[node name="Effects" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="Platform" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.2, 20)
+mesh = SubResource("box")
+
+[node name="DryEffects" type="Node3D" parent="."]
+position = Vector3(0, 0.3, 20)
+script = ExtResource("3")
+
+[node name="Person" type="MeshInstance3D" parent="."]
+position = Vector3(-8.8, 0.4, -1)
+mesh = SubResource("person")
+
+[node name="Person2" type="MeshInstance3D" parent="."]
+position = Vector3(-8.8, 1.2, 19)
+mesh = SubResource("person")

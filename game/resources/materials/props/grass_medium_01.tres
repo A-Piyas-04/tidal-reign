@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_atnkk"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/grass_medium_01/grass_medium_01_diff.jpg" id="2_xdm2s"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/grass_medium_01/grass_medium_01_arm.jpg" id="3_56knh"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/grass_medium_01/grass_medium_01_nor.jpg" id="4_sjpms"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_atnkk")
+shader_parameter/albedo_texture = ExtResource("2_xdm2s")
+shader_parameter/normal_texture = ExtResource("4_sjpms")
+shader_parameter/arm_texture = ExtResource("3_56knh")
+shader_parameter/tint = null
+shader_parameter/alpha_cut = null
+shader_parameter/wind_strength = null
+shader_parameter/wind_speed = null
+shader_parameter/wind_direction = null
+shader_parameter/stiffness_height = null

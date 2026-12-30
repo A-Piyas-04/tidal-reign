@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/foam_ring.gdshader" id="1_jamqd"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="2_ctipt"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jamqd")
+shader_parameter/foam_texture = ExtResource("2_ctipt")
+shader_parameter/ring_color = Color(0.25, 0.85, 1, 1)
+shader_parameter/glow = 2.2
+shader_parameter/start_radius = null
+shader_parameter/thickness = 0.16
+shader_parameter/centre_foam = 0.15

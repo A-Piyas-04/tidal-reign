@@ -7,6 +7,24 @@
 [ext_resource type="Script" path="res://scripts/player/stamina.gd" id="5"]
 [ext_resource type="Resource" path="res://resources/tuning/player_stamina.tres" id="6"]
 [ext_resource type="Script" path="res://scripts/player/character_presentation.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/abilities/ability_controller.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/player/player_feedback.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/abilities/hydro_shot.gd" id="20"]
+[ext_resource type="Resource" path="res://resources/abilities/hydro_shot.tres" id="21"]
+[ext_resource type="Script" path="res://scripts/abilities/tidal_blade.gd" id="22"]
+[ext_resource type="Resource" path="res://resources/abilities/tidal_blade.tres" id="23"]
+[ext_resource type="Script" path="res://scripts/abilities/hydro_shield.gd" id="24"]
+[ext_resource type="Resource" path="res://resources/abilities/hydro_shield.tres" id="25"]
+[ext_resource type="Script" path="res://scripts/abilities/vortex.gd" id="26"]
+[ext_resource type="Resource" path="res://resources/abilities/vortex.tres" id="27"]
+[ext_resource type="Script" path="res://scripts/abilities/water_grasp.gd" id="28"]
+[ext_resource type="Resource" path="res://resources/abilities/water_grasp.tres" id="29"]
+[ext_resource type="Script" path="res://scripts/abilities/blade_swing.gd" id="40"]
+[ext_resource type="Resource" path="res://resources/abilities/blade_swing_1.tres" id="41"]
+[ext_resource type="Resource" path="res://resources/abilities/blade_swing_2.tres" id="42"]
+[ext_resource type="Resource" path="res://resources/abilities/blade_swing_3.tres" id="43"]
+[ext_resource type="Script" path="res://scripts/interaction/interactor.gd" id="13"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.35
@@ -33,4 +51,41 @@ tuning = ExtResource("6")
 [node name="Presentation" type="Node3D" parent="." node_paths=PackedStringArray("player")]
 position = Vector3(0, 0.9, 0)
 script = ExtResource("7")
+player = NodePath("..")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("10")
+grace_time = 0.4
+
+[node name="Abilities" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("11")
+player = NodePath("..")
+
+[node name="HydroShot" type="Node" parent="Abilities"]
+script = ExtResource("20")
+definition = ExtResource("21")
+
+[node name="TidalBlade" type="Node" parent="Abilities"]
+script = ExtResource("22")
+definition = ExtResource("23")
+swings = Array[ExtResource("40")]([ExtResource("41"), ExtResource("42"), ExtResource("43")])
+
+[node name="HydroShield" type="Node" parent="Abilities"]
+script = ExtResource("24")
+definition = ExtResource("25")
+
+[node name="Vortex" type="Node" parent="Abilities"]
+script = ExtResource("26")
+definition = ExtResource("27")
+
+[node name="WaterGrasp" type="Node" parent="Abilities"]
+script = ExtResource("28")
+definition = ExtResource("29")
+
+[node name="Feedback" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("12")
+player = NodePath("..")
+
+[node name="Interactor" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("13")
 player = NodePath("..")

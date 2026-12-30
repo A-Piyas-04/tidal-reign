@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/foam_ring.gdshader" id="1_gjp06"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="2_tlgro"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gjp06")
+shader_parameter/foam_texture = ExtResource("2_tlgro")
+shader_parameter/ring_color = null
+shader_parameter/glow = null
+shader_parameter/start_radius = null
+shader_parameter/thickness = null
+shader_parameter/centre_foam = null

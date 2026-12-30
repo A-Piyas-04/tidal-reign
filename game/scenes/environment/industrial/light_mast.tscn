@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/light_mast.res" id="1_joqk1"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wkfui"]
+points = PackedVector3Array(0, 0, -0.34, -0.17, 0, -0.2944714, 0, 0.3, -0.34, 0.16999999, 0, -0.2944714, -0.17, 0.3, -0.2944714, -0.2944714, 0, -0.17, 0.16999999, 0.3, -0.2944714, 0.2944049, 0, -0.17, -0.2944714, 0.3, -0.17, -0.34, 0, 0, 0.2944049, 0.3, -0.17, 0.34, 0, 0, -0.34, 0.3, 0, -0.2944714, 0, 0.16999999, 0.34, 0.3, 0, 0.2944049, 0, 0.16999999, -0.2944714, 0.3, 0.16999999, -0.17, 0, 0.2944049, 0.2944049, 0.3, 0.16999999, 0.16999999, 0, 0.2944049, -0.17, 0.3, 0.2944049, 0, 0, 0.34, 0.16999999, 0.3, 0.2944049, 0, 0.3, 0.34)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bckq5"]
+points = PackedVector3Array(-0.1, 0, -0.1, -0.1, 0, 0.1, -0.1, 5.7994328, -0.1, 0.1, 0, -0.1, 0.1, 0, 0.1, -0.1, 5.7994328, 0.1, 0.1, 5.7994328, -0.1, 0.1, 5.7994328, 0.1)
+
+[node name="LightMast" type="StaticBody3D" unique_id=1322708176]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1720178266]
+mesh = ExtResource("1_joqk1")
+
+[node name="Light" type="SpotLight3D" parent="." unique_id=1000179152]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, 0.6156615, 0, -0.6156615, 0.7880108, 0, 5.75, -0.35)
+light_color = Color(0.82, 0.92, 1, 1)
+light_energy = 5.0
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+spot_range = 20.0
+spot_angle = 52.0
+spot_angle_attenuation = 1.4
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=626407204]
+shape = SubResource("ConvexPolygonShape3D_wkfui")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=560612901]
+shape = SubResource("ConvexPolygonShape3D_bckq5")

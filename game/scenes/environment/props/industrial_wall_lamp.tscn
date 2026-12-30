@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/industrial_wall_lamp.res" id="1_tcaom"]
+
+[node name="IndustrialWallLamp" type="Node3D" unique_id=1234999176]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1511465677]
+mesh = ExtResource("1_tcaom")

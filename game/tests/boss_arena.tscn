@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://resources/environments/underwater.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/levels/greybox_block.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/player/third_person_camera.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_ui.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/sovereign.tscn" id="8"]
+
+[node name="BossArena" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-1.1, 0.4, 0)
+
+[node name="Water" parent="." instance=ExtResource("3")]
+depth = 60.0
+
+[node name="Centre" type="Marker3D" parent="."]
+position = Vector3(0, -50, 0)
+
+[node name="Floor" parent="." instance=ExtResource("4")]
+position = Vector3(0, -52, 0)
+size = Vector3(120, 4, 120)
+
+[node name="Pillar0" parent="." groups=["boss_pillar"] instance=ExtResource("4")]
+position = Vector3(0.00, -39, 17.00)
+size = Vector3(4, 22, 4)
+
+[node name="Pillar1" parent="." groups=["boss_pillar"] instance=ExtResource("4")]
+position = Vector3(14.72, -39, 8.50)
+size = Vector3(4, 22, 4)
+
+[node name="Pillar2" parent="." groups=["boss_pillar"] instance=ExtResource("4")]
+position = Vector3(14.72, -39, -8.50)
+size = Vector3(4, 22, 4)
+
+[node name="Pillar3" parent="." groups=["boss_pillar"] instance=ExtResource("4")]
+position = Vector3(0.00, -39, -17.00)
+size = Vector3(4, 22, 4)
+
+[node name="Pillar4" parent="." groups=["boss_pillar"] instance=ExtResource("4")]
+position = Vector3(-14.72, -39, -8.50)
+size = Vector3(4, 22, 4)
+
+[node name="Pillar5" parent="." groups=["boss_pillar"] instance=ExtResource("4")]
+position = Vector3(-14.72, -39, 8.50)
+size = Vector3(4, 22, 4)
+
+[node name="Player" parent="." instance=ExtResource("5")]
+position = Vector3(0, -42, 10)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("6")]
+target = NodePath("../Player")
+
+[node name="Boss" parent="." node_paths=PackedStringArray("arena") instance=ExtResource("8")]
+position = Vector3(0, -40, -20)
+arena = NodePath("../Centre")
+
+[node name="GameUi" parent="." node_paths=PackedStringArray("player") instance=ExtResource("7")]
+player = NodePath("../Player")

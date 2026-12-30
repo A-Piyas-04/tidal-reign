@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/life_jacket.res" id="1_ipvjj"]
+
+[node name="LifeJacket" type="Node3D" unique_id=1852769659]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2003446311]
+mesh = ExtResource("1_ipvjj")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/ability_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/tidal_blade.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"tidal_blade"
+display_name = "Tidal Blade"
+description = "Attack up close to strike with a blade of water. Press again to chain three hits."
+icon = ExtResource("2")
+input_action = &"attack"
+cooldown = 0.05
+startup = 0.0
+movement_factor = 0.35
+range = 3.0
+damage = 18.0

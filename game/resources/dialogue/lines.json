@@ -1,0 +1,222 @@
+{
+ "wake": {
+  "speaker": "protagonist",
+  "text": "Still breathing. The sea spat me out again."
+ },
+ "radio_1": {
+  "speaker": "mentor",
+  "text": "This channel was dead for two years. If you can hear me, you came in with the storm."
+ },
+ "radio_2": {
+  "speaker": "protagonist",
+  "text": "I came because of the storm. It has a heartbeat. I can feel it from here."
+ },
+ "radio_3": {
+  "speaker": "mentor",
+  "text": "Then you are exactly who I hoped would never come. Three beacons are forcing the tide. Shut them down, and we can talk."
+ },
+ "surf_hint": {
+  "speaker": "mentor",
+  "text": "Do not swim it. Run. The water knows you. Let it hold you up."
+ },
+ "beacon_1": {
+  "speaker": "mentor",
+  "text": "One down. The swell is already easing."
+ },
+ "beacon_2": {
+  "speaker": "protagonist",
+  "text": "That sound underneath the beacon. It was not a machine."
+ },
+ "beacon_3": {
+  "speaker": "mentor",
+  "text": "That is all three. Now listen. Under the noise. There is something on the reef that has been calling you."
+ },
+ "dive": {
+  "speaker": "protagonist",
+  "text": "It is louder down here. Almost like singing."
+ },
+ "shrine": {
+  "speaker": "protagonist",
+  "text": "It is not teaching me. It is reminding me."
+ },
+ "shot_hint": {
+  "speaker": "mentor",
+  "text": "Focus, then release. Pressure is a blade if you hold it long enough."
+ },
+ "razorfins": {
+  "speaker": "mentor",
+  "text": "Movement, all around you. They are not hunting. They are panicking. They will bite all the same."
+ },
+ "razorfins_done": {
+  "speaker": "protagonist",
+  "text": "They were running from something. Something under the island."
+ },
+ "lagoon": {
+  "speaker": "mentor",
+  "text": "You are inside Meridian's perimeter. They patrol in pairs, and they will not ask questions."
+ },
+ "blade_hint": {
+  "speaker": "mentor",
+  "text": "Up close, shape the water along your arm. Do not swing it. Let it follow."
+ },
+ "rifles": {
+  "speaker": "mentor",
+  "text": "Rifles on the gantry! Raise the water. Let it take the hit for you."
+ },
+ "outpost_clear": {
+  "speaker": "protagonist",
+  "text": "Yard is quiet. That gate goes straight down."
+ },
+ "director_1": {
+  "speaker": "director",
+  "text": "Attention, all stations. A swimmer has entered the intake. Seal the pump hall, and wake the sentinels."
+ },
+ "facility_in": {
+  "speaker": "mentor",
+  "text": "I designed half of these corridors. I am sorry, in advance, for what is at the end of them."
+ },
+ "vortex_hint": {
+  "speaker": "mentor",
+  "text": "The pump core turns the whole hall. Take that turning and make it yours."
+ },
+ "lab_1": {
+  "speaker": "director",
+  "text": "Recording nine. The specimen's song moves the tide by eleven metres. We no longer predict the sea. We conduct it."
+ },
+ "lab_2": {
+  "speaker": "director",
+  "text": "Recording fourteen. It has begun to resist the Crown. Increase the current until it stops."
+ },
+ "lab_3": {
+  "speaker": "protagonist",
+  "text": "It is alive. All this time, it has been screaming."
+ },
+ "lab_4": {
+  "speaker": "mentor",
+  "text": "I built the Crown. I told myself it was a listening device. I left the day I heard it cry."
+ },
+ "grasp_hint": {
+  "speaker": "mentor",
+  "text": "You can hold more than you think. Reach out, and close your hand."
+ },
+ "valve_1": {
+  "speaker": "mentor",
+  "text": "First valve is open. Pressure is building."
+ },
+ "valve_2": {
+  "speaker": "director",
+  "text": "You are drowning a miracle, and you have no idea what you are setting loose."
+ },
+ "valve_3": {
+  "speaker": "mentor",
+  "text": "That is the last one. Containment is failing. Get out of there, now!"
+ },
+ "flood": {
+  "speaker": "director",
+  "text": "Flood the ring. If I cannot keep the sea, neither will you."
+ },
+ "facility_out": {
+  "speaker": "protagonist",
+  "text": "I am out. The storm just got worse."
+ },
+ "ship_1": {
+  "speaker": "mentor",
+  "text": "He has put the Crown's transmitter on the control ship. If it reaches deep water, he can steer the creature from anywhere."
+ },
+ "ship_2": {
+  "speaker": "protagonist",
+  "text": "Then it does not reach deep water."
+ },
+ "ship_3": {
+  "speaker": "director",
+  "text": "Every coastline on earth will pay for calm seas. All I need is one more hour."
+ },
+ "mast": {
+  "speaker": "mentor",
+  "text": "The transmitter is on the mast. Break it, and be ready to swim."
+ },
+ "ship_break": {
+  "speaker": "director",
+  "text": "No. No! It is answering you. Why is it answering you?"
+ },
+ "sinking": {
+  "speaker": "mentor",
+  "text": "The hull is going. Dive! Follow the light down!"
+ },
+ "abyss_1": {
+  "speaker": "protagonist",
+  "text": "There you are."
+ },
+ "abyss_2": {
+  "speaker": "mentor",
+  "text": "The Crown is still burning on its own power. It cannot stop itself. You will have to break it piece by piece."
+ },
+ "boss_1": {
+  "speaker": "mentor",
+  "text": "Make it strike the pillars. It will not see them through the pain."
+ },
+ "boss_2": {
+  "speaker": "mentor",
+  "text": "First pylon is gone! It is pulling the storm down with it. Watch for loose cables."
+ },
+ "boss_3": {
+  "speaker": "mentor",
+  "text": "One left. When that beam burns, the Crown burns with it. Wait, and then hit it with everything."
+ },
+ "boss_low": {
+  "speaker": "protagonist",
+  "text": "Hold on. Almost there. I have got you."
+ },
+ "freed": {
+  "speaker": "protagonist",
+  "text": "It is over. You can stop singing now."
+ },
+ "ending_1": {
+  "speaker": "mentor",
+  "text": "Every tide gauge on the planet just went flat. It is calm. All of it."
+ },
+ "ending_2": {
+  "speaker": "protagonist",
+  "text": "It says the tide needs a keeper."
+ },
+ "ending_3": {
+  "speaker": "mentor",
+  "text": "And what did you say?"
+ },
+ "ending_4": {
+  "speaker": "protagonist",
+  "text": "I said I would listen."
+ },
+ "ending_5": {
+  "speaker": "mentor",
+  "text": "Wait. I am picking up another signal. Six of them. Different oceans. They are answering."
+ },
+ "guard_alert_1": {
+  "speaker": "operative",
+  "text": "Contact! In the water!"
+ },
+ "guard_alert_2": {
+  "speaker": "operative",
+  "text": "There, on the left!"
+ },
+ "guard_alert_3": {
+  "speaker": "operative",
+  "text": "It's the swimmer! Open fire!"
+ },
+ "guard_search_1": {
+  "speaker": "operative",
+  "text": "Lost sight."
+ },
+ "guard_search_2": {
+  "speaker": "operative",
+  "text": "Where did they go?"
+ },
+ "guard_search_3": {
+  "speaker": "operative",
+  "text": "Check the waterline."
+ },
+ "low_health": {
+  "speaker": "mentor",
+  "text": "You are hurt. Get clear and breathe."
+ }
+}

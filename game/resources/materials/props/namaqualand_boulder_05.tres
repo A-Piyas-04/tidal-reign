@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/namaqualand_boulder_05/namaqualand_boulder_05_diff.jpg" id="1_gqcbk"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/namaqualand_boulder_05/namaqualand_boulder_05_nor.jpg" id="2_27our"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/namaqualand_boulder_05/namaqualand_boulder_05_arm.jpg" id="3_gto8c"]
+
+[resource]
+albedo_texture = ExtResource("1_gqcbk")
+orm_texture = ExtResource("3_gto8c")
+normal_enabled = true
+normal_texture = ExtResource("2_27our")
+texture_filter = 5

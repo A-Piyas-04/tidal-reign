@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/coast/shrub_03_a.res" id="1_m3sio"]
+
+[node name="Shrub03A" type="Node3D" unique_id=1504672228]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2010293966]
+mesh = ExtResource("1_m3sio")

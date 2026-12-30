@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_barrels_01/wooden_barrels_01_pieces_diff.jpg" id="1_5p6y7"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_barrels_01/wooden_barrels_01_pieces_nor.jpg" id="2_7mfyh"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_barrels_01/wooden_barrels_01_pieces_arm.jpg" id="3_hv7ik"]
+
+[resource]
+albedo_texture = ExtResource("1_5p6y7")
+orm_texture = ExtResource("3_hv7ik")
+normal_enabled = true
+normal_texture = ExtResource("2_7mfyh")
+texture_filter = 5

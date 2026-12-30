@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/steel_deck_4x4.res" id="1_rdi3g"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eeuny"]
+points = PackedVector3Array(-2, -0.2, -2, -2, 0, -2, 2, -0.2, -2, -2, -0.2, 2, -2, 0, 2, 2, 0, -2, 2, -0.2, 2, 2, 0, 2)
+
+[node name="SteelDeck4x4" type="StaticBody3D" unique_id=313911326]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=237229896]
+mesh = ExtResource("1_rdi3g")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=885097390]
+shape = SubResource("ConvexPolygonShape3D_eeuny")

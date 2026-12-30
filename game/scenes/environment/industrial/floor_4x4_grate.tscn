@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/floor_4x4_grate.res" id="1_ylh3u"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qemp1"]
+points = PackedVector3Array(-2, -0.24, -2, -2, 1.4901161e-08, -2, 2, -0.24, -2, -2, -0.24, 2, -2, 1.4901161e-08, 2, 2, 1.4901161e-08, -2, 2, -0.24, 2, 2, 1.4901161e-08, 2)
+
+[node name="Floor4x4Grate" type="StaticBody3D" unique_id=1426777787]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1971179471]
+mesh = ExtResource("1_ylh3u")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1045042733]
+shape = SubResource("ConvexPolygonShape3D_qemp1")

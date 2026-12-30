@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/dead_quiver_trunk/dead_quiver_trunk_diff.jpg" id="1_2kgdi"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dead_quiver_trunk/dead_quiver_trunk_nor.jpg" id="2_2m2ih"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dead_quiver_trunk/dead_quiver_trunk_arm.jpg" id="3_t5eco"]
+
+[resource]
+albedo_texture = ExtResource("1_2kgdi")
+orm_texture = ExtResource("3_t5eco")
+normal_enabled = true
+normal_texture = ExtResource("2_2m2ih")
+texture_filter = 5

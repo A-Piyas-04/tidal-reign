@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/corridor_4x4x4.res" id="1_lq6na"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jpwvt"]
+points = PackedVector3Array(-2, -0.24, -2, -2, 1.4901161e-08, -2, 2, -0.24, -2, -2, -0.24, 2, -2, 1.4901161e-08, 2, 2, 1.4901161e-08, -2, 2, -0.24, 2, 2, 1.4901161e-08, 2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_74r12"]
+points = PackedVector3Array(-2, 3.55, -2, -2, 3.95, -2, 2, 3.55, -2, -2, 3.55, 2, -2, 3.95, 2, 2, 3.95, -2, 2, 3.55, 2, 2, 3.95, 2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_msges"]
+points = PackedVector3Array(-1.700039, 3.9, 2, -2.1, 3.9, 2, -1.700039, -0.100000024, 2, -1.700039, 3.9, -2, -2.1, 3.9, -2, -2.1, -0.100000024, 2, -1.700039, -0.100000024, -2, -2.1, -0.100000024, -2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7thm3"]
+points = PackedVector3Array(2.0999608, 3.9, 2, 1.6999999, 3.9, 2, 2.0999608, -0.100000024, 2, 2.0999608, 3.9, -2, 1.6999999, 3.9, -2, 1.6999999, -0.100000024, 2, 2.0999608, -0.100000024, -2, 1.6999999, -0.100000024, -2)
+
+[node name="Corridor4x4x4" type="StaticBody3D" unique_id=1977495781]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=844970467]
+mesh = ExtResource("1_lq6na")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1346724475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+light_color = Color(0.82, 0.93, 1, 1)
+light_energy = 1.5
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 6.5
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1990461254]
+shape = SubResource("ConvexPolygonShape3D_jpwvt")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=834423029]
+shape = SubResource("ConvexPolygonShape3D_74r12")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1192480577]
+shape = SubResource("ConvexPolygonShape3D_msges")
+
+[node name="Collision4" type="CollisionShape3D" parent="." unique_id=1288579580]
+shape = SubResource("ConvexPolygonShape3D_7thm3")

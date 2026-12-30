@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="sea"]
+[ext_resource type="Resource" path="res://resources/environments/sea/glass.tres" id="state"]
+[ext_resource type="Environment" path="res://resources/environments/calm_dawn.tres" id="env"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/menus/ending.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/enemies/boss/sovereign_visual.gd" id="whale"]
+[ext_resource type="PackedScene" path="res://scenes/levels/greybox_block.tscn" id="block"]
+
+[node name="Ending" type="Node3D" node_paths=PackedStringArray("hero_stand", "sovereign", "camera", "shots")]
+script = ExtResource("script")
+hero_stand = NodePath("Hero")
+sovereign = NodePath("Sovereign")
+camera = NodePath("Camera")
+shots = [NodePath("Shot1"), NodePath("Shot2"), NodePath("Shot3")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.3, 2.9, 0)
+light_color = Color(1, 0.8, 0.62, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_max_distance = 80.0
+
+[node name="Sea" parent="." instance=ExtResource("sea")]
+sea_state = ExtResource("state")
+
+[node name="Rock" parent="." instance=ExtResource("block")]
+position = Vector3(0, 0.1, 1)
+size = Vector3(4.5, 1.4, 5)
+
+[node name="Hero" type="Node3D" parent="."]
+position = Vector3(0, 0.8, 0)
+
+[node name="Sovereign" type="Node3D" parent="."]
+position = Vector3(2, -1.2, -16)
+rotation = Vector3(0, 1.9, 0)
+script = ExtResource("whale")
+
+[node name="Shot1" type="Marker3D" parent="."]
+position = Vector3(2.6, 2.3, 4.6)
+rotation = Vector3(-0.05, 0.42, 0)
+
+[node name="Shot2" type="Marker3D" parent="."]
+position = Vector3(-7.5, 2.2, 3.5)
+rotation = Vector3(0.02, -0.75, 0)
+
+[node name="Shot3" type="Marker3D" parent="."]
+position = Vector3(0, 5.2, 13)
+rotation = Vector3(-0.12, 0, 0)
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 45.0
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="Ui"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+mouse_filter = 2
+
+[node name="Speaker" type="Label" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -240
+offset_right = 0
+offset_bottom = -200
+horizontal_alignment = 1
+theme_type_variation = &"SpeakerLabel"
+
+[node name="Line" type="Label" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -560
+offset_top = -200
+offset_right = 560
+offset_bottom = -110
+horizontal_alignment = 1
+autowrap_mode = 2
+theme_type_variation = &"SubtitleLabel"
+
+[node name="Credits" type="ColorRect" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+clip_contents = true
+mouse_filter = 2
+color = Color(0.008, 0.03, 0.05, 0.62)
+
+[node name="Roll" type="RichTextLabel" parent="Ui/Root/Credits"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -500
+offset_top = 0
+offset_right = 500
+offset_bottom = 0
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Skip" type="Label" parent="Ui/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -420
+offset_top = -70
+offset_right = -60
+offset_bottom = -30
+text = "Press Esc to leave"
+horizontal_alignment = 2
+theme_type_variation = &"SmallLabel"
+
+[node name="Fade" type="ColorRect" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(0.008, 0.02, 0.035, 1)

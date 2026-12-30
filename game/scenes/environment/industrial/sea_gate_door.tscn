@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/sea_gate_door.res" id="1_j5ix7"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_iaib4"]
+points = PackedVector3Array(-3.1, 0, -0.2, -3.1, 0, 0.2, -3.1, 7.1, -0.2, 3.1, 0, -0.2, 3.1, 0, 0.2, -3.1, 7.1, 0.2, 3.1, 7.1, -0.2, 3.1, 7.1, 0.2)
+
+[node name="SeaGateDoor" type="StaticBody3D" unique_id=480735878]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1957874325]
+mesh = ExtResource("1_j5ix7")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=2040778614]
+shape = SubResource("ConvexPolygonShape3D_iaib4")

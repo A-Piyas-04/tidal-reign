@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/coral.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/coral_palette.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/coral_mud_01/coral_mud_01_diff.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/coral_mud_01/coral_mud_01_nor.jpg" id="4"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/palette = ExtResource("2")
+shader_parameter/detail_texture = ExtResource("3")
+shader_parameter/detail_normal = ExtResource("4")

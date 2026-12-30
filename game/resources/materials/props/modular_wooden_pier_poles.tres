@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_wooden_pier/modular_wooden_pier_poles_diff.jpg" id="1_ema7b"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_wooden_pier/modular_wooden_pier_poles_nor.jpg" id="2_ds3lu"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_wooden_pier/modular_wooden_pier_poles_arm.jpg" id="3_b32di"]
+
+[resource]
+albedo_texture = ExtResource("1_ema7b")
+orm_texture = ExtResource("3_b32di")
+normal_enabled = true
+normal_texture = ExtResource("2_ds3lu")
+texture_filter = 5

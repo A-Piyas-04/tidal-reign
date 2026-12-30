@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/rollershutter_door/rollershutter_door_diff.jpg" id="1_psmry"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/rollershutter_door/rollershutter_door_nor.jpg" id="2_7k2ul"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/rollershutter_door/rollershutter_door_arm.jpg" id="3_6vj8d"]
+
+[resource]
+albedo_texture = ExtResource("1_psmry")
+orm_texture = ExtResource("3_6vj8d")
+normal_enabled = true
+normal_texture = ExtResource("2_7k2ul")
+texture_filter = 5

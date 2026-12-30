@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/plastic_crate_02.res" id="1_1b8ct"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbyw8"]
+size = Vector3(0.5055014, 0.25408918, 0.40549868)
+
+[node name="PlasticCrate02" type="StaticBody3D" unique_id=1338688608]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1564291181]
+mesh = ExtResource("1_1b8ct")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1533120397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12704459, 0)
+shape = SubResource("BoxShape3D_mbyw8")

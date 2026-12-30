@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1")
 id = &"protagonist_female"
-display_name = "Protagonist (Female)"
+display_name = "Maris Vael"
 visual_scene = ExtResource("2")

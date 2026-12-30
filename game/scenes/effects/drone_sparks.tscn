@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/one_shot_effect.gd" id="1_1cjwq"]
+[ext_resource type="Material" path="res://resources/materials/effects/glow_streak.tres" id="2_g7op5"]
+[ext_resource type="Material" path="res://resources/materials/effects/glow_dot.tres" id="3_iaext"]
+[ext_resource type="Material" path="res://resources/materials/effects/mist.tres" id="4_mcae5"]
+[ext_resource type="Script" path="res://scripts/effects/effect_flash.gd" id="5_dqjxi"]
+
+[sub_resource type="Gradient" id="Gradient_q5d7j"]
+offsets = PackedFloat32Array(0, 0.001, 0.4, 1)
+colors = PackedColorArray(0.75, 0.9, 1, 1, 0.75, 0.9, 1, 1, 0.3, 0.55, 1, 1, 0.3, 0.55, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4q177"]
+gradient = SubResource("Gradient_q5d7j")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ot285"]
+lifetime_randomness = 0.35
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, -8, 0)
+damping_min = 1.5
+damping_max = 1.95
+color_ramp = SubResource("GradientTexture1D_4q177")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_uae10"]
+size = Vector2(0.016, 0.2)
+
+[sub_resource type="Gradient" id="Gradient_rkfl1"]
+offsets = PackedFloat32Array(0, 0.001, 0.3, 1)
+colors = PackedColorArray(0.6, 0.8, 1, 0.8, 0.6, 0.8, 1, 0.8, 0.6, 0.8, 1, 0.8, 0.6, 0.8, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_p02o6"]
+gradient = SubResource("Gradient_rkfl1")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_noq14"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.12
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.3
+scale_max = 0.6
+color_ramp = SubResource("GradientTexture1D_p02o6")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_2tgeh"]
+
+[sub_resource type="Gradient" id="Gradient_xo48i"]
+offsets = PackedFloat32Array(0, 0.05, 0.6, 1)
+colors = PackedColorArray(0.25, 0.26, 0.28, 0, 0.25, 0.26, 0.28, 0.4, 0.25, 0.26, 0.28, 0.4, 0.25, 0.26, 0.28, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0p2w8"]
+gradient = SubResource("Gradient_xo48i")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_78gvv"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(1, 1.8), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_08qk2"]
+curve = SubResource("Curve_78gvv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dmk7b"]
+lifetime_randomness = 0.35
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 40.0
+initial_velocity_min = 0.3
+initial_velocity_max = 0.9
+gravity = Vector3(0, 0.8, 0)
+scale_min = 0.25
+scale_max = 0.45
+scale_curve = SubResource("CurveTexture_08qk2")
+color_ramp = SubResource("GradientTexture1D_0p2w8")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_5cjcr"]
+
+[node name="DroneSparks" type="Node3D" unique_id=227986949]
+script = ExtResource("1_1cjwq")
+duration = 0.8
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=23878456]
+material_override = ExtResource("2_g7op5")
+cast_shadow = 0
+emitting = false
+amount = 24
+lifetime = 0.42
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_ot285")
+draw_pass_1 = SubResource("QuadMesh_uae10")
+
+[node name="Arc" type="GPUParticles3D" parent="." unique_id=1460080955]
+material_override = ExtResource("3_iaext")
+cast_shadow = 0
+emitting = false
+amount = 3
+lifetime = 0.09
+one_shot = true
+explosiveness = 0.4
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_noq14")
+draw_pass_1 = SubResource("QuadMesh_2tgeh")
+
+[node name="Smoke" type="GPUParticles3D" parent="." unique_id=118151365]
+material_override = ExtResource("4_mcae5")
+cast_shadow = 0
+emitting = false
+amount = 4
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_dmk7b")
+draw_pass_1 = SubResource("QuadMesh_5cjcr")
+
+[node name="Flash" type="OmniLight3D" parent="." unique_id=1834880692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+visible = false
+light_color = Color(0.6, 0.8, 1, 1)
+light_specular = 0.6
+omni_range = 3.5
+script = ExtResource("5_dqjxi")
+peak = 2.5
+life = 0.12

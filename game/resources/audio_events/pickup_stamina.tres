@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/pickup_stamina_1.ogg" id="s1"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1")])
+bus = &"World"
+volume_db = -7.0
+pitch_variation = 0.0
+looping = false
+positional = false
+maximum_voices = 1
+cooldown = 0.05
+priority = 5

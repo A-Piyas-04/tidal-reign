@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/steel_stairs_3m.res" id="1_2m78k"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_caomu"]
+points = PackedVector3Array(-0.7, -0.09899998, 1.9216449, 0.699863, -0.09899998, 1.9216449, -0.7, 0.028976917, 2.0180004, -0.7, 2.930714, -2.1180003, 0.699863, 2.930714, -2.1180003, 0.699863, 0.028976917, 2.0180004, -0.7, 3.0589998, -2.0220497, 0.699863, 3.0589998, -2.0220497)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8aewm"]
+points = PackedVector3Array(-0.72999996, 0.04000008, 1.6549971, -0.67, 0.04000008, 1.6549971, -0.72999996, 0.9597573, 2.345, -0.72999996, 3.0398593, -2.345, -0.67, 3.0398593, -2.345, -0.67, 0.9597573, 2.345, -0.72999996, 3.96, -1.6554562, -0.67, 3.96, -1.6554562)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_id7jt"]
+points = PackedVector3Array(0.67, 0.04000008, 1.6549971, 0.72999996, 0.04000008, 1.6549971, 0.67, 0.9597573, 2.345, 0.67, 3.0398593, -2.345, 0.72999996, 3.0398593, -2.345, 0.72999996, 0.9597573, 2.345, 0.67, 3.96, -1.6554562, 0.72999996, 3.96, -1.6554562)
+
+[node name="SteelStairs3m" type="StaticBody3D" unique_id=505397397]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=27231303]
+mesh = ExtResource("1_2m78k")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1590260312]
+shape = SubResource("ConvexPolygonShape3D_caomu")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=169241471]
+shape = SubResource("ConvexPolygonShape3D_8aewm")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1288839036]
+shape = SubResource("ConvexPolygonShape3D_id7jt")

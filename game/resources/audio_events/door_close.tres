@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/door_close_1.ogg" id="s1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/door_close_2.ogg" id="s2"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/door_close_3.ogg" id="s3"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3")])
+bus = &"World"
+volume_db = -4.7
+pitch_variation = 0.02
+looping = false
+positional = true
+unit_size = 10.0
+maximum_distance = 80.0
+maximum_voices = 2
+cooldown = 0.1
+priority = 4

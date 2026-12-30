@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/blade_swing_1.wav" id="s1"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/blade_swing_2.wav" id="s2"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/blade_swing_3.wav" id="s3"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/blade_swing_4.wav" id="s4"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4")])
+bus = &"Combat"
+volume_db = -4.6
+pitch_variation = 0.02
+looping = false
+positional = false
+maximum_voices = 3
+cooldown = 0.05
+priority = 4

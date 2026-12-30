@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/ocean_buoy/ocean_buoy_diff.jpg" id="1_1ivvj"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/ocean_buoy/ocean_buoy_emission.jpg" id="2_y45ju"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/ocean_buoy/ocean_buoy_nor.jpg" id="3_51ojv"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/ocean_buoy/ocean_buoy_arm.jpg" id="4_0dyyg"]
+
+[resource]
+albedo_texture = ExtResource("1_1ivvj")
+orm_texture = ExtResource("4_0dyyg")
+emission_enabled = true
+emission_texture = ExtResource("2_y45ju")
+normal_enabled = true
+normal_texture = ExtResource("3_51ojv")
+texture_filter = 5

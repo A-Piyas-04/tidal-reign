@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_electric_cables/modular_electric_cables_boxes_diff.jpg" id="1_fe72q"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_electric_cables/modular_electric_cables_boxes_nor.jpg" id="2_sq6pr"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_electric_cables/modular_electric_cables_boxes_arm.jpg" id="3_y25g5"]
+
+[resource]
+albedo_texture = ExtResource("1_fe72q")
+orm_texture = ExtResource("3_y25g5")
+normal_enabled = true
+normal_texture = ExtResource("2_sq6pr")
+texture_filter = 5

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/modular_airduct_rectangular_01.res" id="1_sehju"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aj0kf"]
+size = Vector3(7.6631336, 1.2559657, 2.5866454)
+
+[node name="ModularAirductRectangular01" type="StaticBody3D" unique_id=1951047572]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1771381456]
+mesh = ExtResource("1_sehju")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=324680286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62798285, 0)
+shape = SubResource("BoxShape3D_aj0kf")

@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/rock_face_01/rock_face_01_diff.jpg" id="1_l6ojm"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/rock_face_01/rock_face_01_nor.jpg" id="2_xtbjs"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/rock_face_01/rock_face_01_arm.jpg" id="3_xkgh6"]
+
+[resource]
+albedo_texture = ExtResource("1_l6ojm")
+orm_texture = ExtResource("3_xkgh6")
+normal_enabled = true
+normal_texture = ExtResource("2_xtbjs")
+texture_filter = 5

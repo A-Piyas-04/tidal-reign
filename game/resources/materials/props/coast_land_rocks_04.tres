@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/coast_land_rocks_04/coast_land_rocks_04_diff.jpg" id="1_vl7lg"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/coast_land_rocks_04/coast_land_rocks_04_nor.jpg" id="2_wj6cu"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/coast_land_rocks_04/coast_land_rocks_04_arm.jpg" id="3_48yri"]
+
+[resource]
+albedo_texture = ExtResource("1_vl7lg")
+orm_texture = ExtResource("3_48yri")
+normal_enabled = true
+normal_texture = ExtResource("2_wj6cu")
+texture_filter = 5

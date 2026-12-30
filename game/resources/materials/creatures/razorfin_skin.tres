@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creatures/creature_skin.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/shared/detail.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/shared/normal.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/detail = ExtResource("2")
+shader_parameter/normals = ExtResource("3")
+shader_parameter/back_color = Color(0.03, 0.09, 0.15, 1)
+shader_parameter/flank_color = Color(0.09, 0.25, 0.33, 1)
+shader_parameter/belly_color = Color(0.62, 0.72, 0.72, 1)
+shader_parameter/detail_scale = 0.75
+shader_parameter/normal_strength = 0.4
+shader_parameter/glow_energy = 2.4

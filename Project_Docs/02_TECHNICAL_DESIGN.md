@@ -2,7 +2,7 @@
 
 ## 1. Technology baseline
 
-- Engine: Godot 4.x stable release, pinned to an exact version at project creation.
+- Engine: Godot 4.7.2 stable (pinned at project creation, 2026-12-30).
 - Language: GDScript initially.
 - Platform: Windows PC.
 - Renderer: Forward+ as the initial desktop target.

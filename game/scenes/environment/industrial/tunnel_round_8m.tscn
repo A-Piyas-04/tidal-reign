@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/tunnel_round_8m.res" id="1_jt2vv"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3hld7"]
+points = PackedVector3Array(3.2111664, -0.045434415, -4, 3.5589108, 0.04761859, -4, 3.2111664, -0.045434415, 4, 2.758244, 1.6448832, -4, 3.1059103, 1.7381105, -4, 3.5589108, 0.04761859, 4, 2.758244, 1.6448832, 4, 3.1059103, 1.7381105, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xyvjf"]
+points = PackedVector3Array(3.0582366, 1.8207982, 4, 2.803534, 1.5662417, 4, 3.0582366, 1.8207982, -4, 1.8207977, 3.058237, 4, 1.5662413, 2.8035345, 4, 2.803534, 1.5662417, -4, 1.8207977, 3.058237, -4, 1.5662413, 2.8035345, -4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cmwcp"]
+points = PackedVector3Array(1.7381109, 3.1059103, 4, 1.6448834, 2.758244, 4, 1.7381109, 3.1059103, -4, 0.04761889, 3.5589108, 4, -0.045434117, 3.2111664, 4, 1.6448834, 2.758244, -4, 0.04761889, 3.5589108, -4, -0.045434117, 3.2111664, -4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1e8uv"]
+points = PackedVector3Array(0.045434237, 3.2111664, 4, -0.04779327, 3.5589108, 4, -1.6450578, 2.758244, 4, 0.045434237, 3.2111664, -4, -0.04779327, 3.5589108, -4, -1.7381108, 3.1059103, 4, -1.6450578, 2.758244, -4, -1.7381108, 3.1059103, -4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gfqor"]
+points = PackedVector3Array(-1.5662415, 2.8035345, 4, -1.820944, 3.0582368, 4, -2.8036804, 1.5662415, 4, -1.5662415, 2.8035345, -4, -1.820944, 3.0582368, -4, -3.0582368, 1.8207979, 4, -2.8036804, 1.5662415, -4, -3.0582368, 1.8207979, -4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x1o1x"]
+points = PackedVector3Array(-3.2112446, -0.045433998, -4, -3.5589108, 0.047619008, -4, -2.758244, 1.6448835, -4, -3.2112446, -0.045433998, 4, -3.5589108, 0.047619008, 4, -3.1059885, 1.738111, -4, -2.758244, 1.6448835, 4, -3.1059885, 1.738111, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qmu2l"]
+points = PackedVector3Array(-3.105989, -1.7381104, -4, -2.7582445, -1.6450574, -4, -3.105989, -1.7381104, 4, -3.5589108, -0.04779291, -4, -3.2112448, 0.045434594, -4, -2.7582445, -1.6450574, 4, -3.5589108, -0.04779291, 4, -3.2112448, 0.045434594, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6oq78"]
+points = PackedVector3Array(-1.8209444, -3.0582361, -4, -1.5662421, -2.8036797, -4, -1.8209444, -3.0582361, 4, -3.058237, -1.8209431, -4, -2.803681, -1.5662407, -4, -1.5662421, -2.8036797, 4, -3.058237, -1.8209431, 4, -2.803681, -1.5662407, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ojvmn"]
+points = PackedVector3Array(0.045433164, -3.2112443, 4, -0.047794342, -3.5589108, 4, 0.045433164, -3.2112443, -4, -1.6450589, -2.7582436, 4, -1.7381119, -3.1059883, 4, -0.047794342, -3.5589108, -4, -1.6450589, -2.7582436, -4, -1.7381119, -3.1059883, -4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bqju7"]
+points = PackedVector3Array(1.7381094, -3.105989, 4, 1.6448817, -2.7582448, 4, 0.04761728, -3.5589106, 4, 1.7381094, -3.105989, -4, 1.6448817, -2.7582448, -4, -0.045435727, -3.2112448, 4, 0.04761728, -3.5589106, -4, -0.045435727, -3.2112448, -4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oigqx"]
+points = PackedVector3Array(3.0582361, -1.8209448, 4, 2.8035336, -1.5662425, 4, 1.8207971, -3.0582373, 4, 3.0582361, -1.8209448, -4, 2.8035336, -1.5662425, -4, 1.5662407, -2.8036811, 4, 1.8207971, -3.0582373, -4, 1.5662407, -2.8036811, -4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1c2ly"]
+points = PackedVector3Array(3.1059103, -1.7381105, -4, 2.758244, -1.6450576, -4, 3.5589108, -0.04779303, -4, 3.1059103, -1.7381105, 4, 2.758244, -1.6450576, 4, 3.2111664, 0.045434475, -4, 3.5589108, -0.04779303, 4, 3.2111664, 0.045434475, 4)
+
+[node name="TunnelRound8m" type="StaticBody3D" unique_id=870161037]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1333707619]
+mesh = ExtResource("1_jt2vv")
+
+[node name="LightA" type="OmniLight3D" parent="." unique_id=285818974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.1, -2.6)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 1.6
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 6.5
+
+[node name="LightB" type="OmniLight3D" parent="." unique_id=914236668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.1, 2.6)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 1.6
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 6.5
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1453430125]
+shape = SubResource("ConvexPolygonShape3D_3hld7")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=2043089798]
+shape = SubResource("ConvexPolygonShape3D_xyvjf")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1486722808]
+shape = SubResource("ConvexPolygonShape3D_cmwcp")
+
+[node name="Collision4" type="CollisionShape3D" parent="." unique_id=1731261854]
+shape = SubResource("ConvexPolygonShape3D_1e8uv")
+
+[node name="Collision5" type="CollisionShape3D" parent="." unique_id=802288292]
+shape = SubResource("ConvexPolygonShape3D_gfqor")
+
+[node name="Collision6" type="CollisionShape3D" parent="." unique_id=917879177]
+shape = SubResource("ConvexPolygonShape3D_x1o1x")
+
+[node name="Collision7" type="CollisionShape3D" parent="." unique_id=1681969840]
+shape = SubResource("ConvexPolygonShape3D_qmu2l")
+
+[node name="Collision8" type="CollisionShape3D" parent="." unique_id=1474007463]
+shape = SubResource("ConvexPolygonShape3D_6oq78")
+
+[node name="Collision9" type="CollisionShape3D" parent="." unique_id=964150544]
+shape = SubResource("ConvexPolygonShape3D_ojvmn")
+
+[node name="Collision10" type="CollisionShape3D" parent="." unique_id=1161376030]
+shape = SubResource("ConvexPolygonShape3D_bqju7")
+
+[node name="Collision11" type="CollisionShape3D" parent="." unique_id=1939838618]
+shape = SubResource("ConvexPolygonShape3D_oigqx")
+
+[node name="Collision12" type="CollisionShape3D" parent="." unique_id=912127002]
+shape = SubResource("ConvexPolygonShape3D_1c2ly")

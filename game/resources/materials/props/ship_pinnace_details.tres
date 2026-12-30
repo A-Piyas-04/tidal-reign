@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/ship_pinnace/ship_pinnace_details_diff.jpg" id="1_o3kpy"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/ship_pinnace/ship_pinnace_details_nor.jpg" id="2_ehe3r"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/ship_pinnace/ship_pinnace_details_arm.jpg" id="3_m2rsd"]
+
+[resource]
+albedo_texture = ExtResource("1_o3kpy")
+orm_texture = ExtResource("3_m2rsd")
+normal_enabled = true
+normal_texture = ExtResource("2_ehe3r")
+texture_filter = 5

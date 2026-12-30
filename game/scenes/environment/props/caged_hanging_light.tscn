@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/caged_hanging_light.res" id="1_qhual"]
+
+[node name="CagedHangingLight" type="Node3D" unique_id=341572364]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1805261128]
+mesh = ExtResource("1_qhual")

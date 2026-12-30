@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/portable_generator/portable_generator_diff.jpg" id="1_tqbk7"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/portable_generator/portable_generator_nor.jpg" id="2_h0cfo"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/portable_generator/portable_generator_arm.jpg" id="3_now6t"]
+
+[resource]
+albedo_texture = ExtResource("1_tqbk7")
+orm_texture = ExtResource("3_now6t")
+normal_enabled = true
+normal_texture = ExtResource("2_h0cfo")
+texture_filter = 5

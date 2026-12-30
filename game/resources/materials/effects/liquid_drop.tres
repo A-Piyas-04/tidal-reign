@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/liquid_sprite.gdshader" id="1_e7n8h"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/droplet.png" id="2_fmihg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_e7n8h")
+shader_parameter/water_tint = null
+shader_parameter/deep_tint = null
+shader_parameter/power_color = null
+shader_parameter/power = 0.0
+shader_parameter/churn = 0.35
+shader_parameter/bend = 0.03
+shader_parameter/sheet = null
+shader_parameter/facing_mode = 0
+shader_parameter/play_sheet = null
+shader_parameter/shape_texture = ExtResource("2_fmihg")

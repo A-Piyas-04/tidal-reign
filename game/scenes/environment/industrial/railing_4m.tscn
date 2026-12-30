@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/railing_4m.res" id="1_t0fcx"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3f7nc"]
+points = PackedVector3Array(2, 1.12, 0.04, 2, 1.12, -0.04, -2, 1.12, 0.04, 2, 0, 0.04, 2, 0, -0.04, -2, 1.12, -0.04, -2, 0, 0.04, -2, 0, -0.04)
+
+[node name="Railing4m" type="StaticBody3D" unique_id=410452936]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1824557778]
+mesh = ExtResource("1_t0fcx")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1302422140]
+shape = SubResource("ConvexPolygonShape3D_3f7nc")

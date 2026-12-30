@@ -1,0 +1,16 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_chainlink_fence/modular_chainlink_fence_wire_diff.jpg" id="1_ut7s2"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_chainlink_fence/modular_chainlink_fence_wire_nor.jpg" id="2_peudo"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_chainlink_fence/modular_chainlink_fence_wire_arm.jpg" id="3_q1ase"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.4
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_ut7s2")
+orm_texture = ExtResource("3_q1ase")
+normal_enabled = true
+normal_texture = ExtResource("2_peudo")
+texture_filter = 5

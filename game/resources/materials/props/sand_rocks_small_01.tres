@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/sand_rocks_small_01/sand_rocks_small_01_diff.jpg" id="1_4b1ji"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/sand_rocks_small_01/sand_rocks_small_01_nor.jpg" id="2_bquoe"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/sand_rocks_small_01/sand_rocks_small_01_arm.jpg" id="3_7ce73"]
+
+[resource]
+albedo_texture = ExtResource("1_4b1ji")
+orm_texture = ExtResource("3_7ce73")
+normal_enabled = true
+normal_texture = ExtResource("2_bquoe")
+texture_filter = 5

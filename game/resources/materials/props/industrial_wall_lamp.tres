@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/industrial_wall_lamp/industrial_wall_lamp_diff.jpg" id="1_doada"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/industrial_wall_lamp/industrial_wall_lamp_emissive.jpg" id="2_yym3j"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/industrial_wall_lamp/industrial_wall_lamp_nor.jpg" id="3_bruoa"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/industrial_wall_lamp/industrial_wall_lamp_arm.jpg" id="4_8qadb"]
+
+[resource]
+albedo_texture = ExtResource("1_doada")
+orm_texture = ExtResource("4_8qadb")
+emission_enabled = true
+emission_texture = ExtResource("2_yym3j")
+normal_enabled = true
+normal_texture = ExtResource("3_bruoa")
+texture_filter = 5

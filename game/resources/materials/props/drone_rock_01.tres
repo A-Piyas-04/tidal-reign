@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/namaqualand_cliff_01/namaqualand_cliff_01_diff.jpg" id="1_jjk8w"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/namaqualand_cliff_01/namaqualand_cliff_01_nor.jpg" id="2_6gako"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/namaqualand_cliff_01/namaqualand_cliff_01_arm.jpg" id="3_ohkyn"]
+
+[resource]
+albedo_texture = ExtResource("1_jjk8w")
+orm_texture = ExtResource("3_ohkyn")
+normal_enabled = true
+normal_texture = ExtResource("2_6gako")
+texture_filter = 5

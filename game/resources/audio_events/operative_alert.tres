@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/operative_alert_1.wav" id="s1"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/operative_alert_2.wav" id="s2"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/operative_alert_3.wav" id="s3"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/operative_alert_4.wav" id="s4"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4")])
+bus = &"Combat"
+volume_db = -5.0
+pitch_variation = 0.04
+looping = false
+positional = true
+unit_size = 11.0
+maximum_distance = 80.0
+maximum_voices = 2
+cooldown = 0.4
+priority = 5

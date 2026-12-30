@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/lighting/sunrise_clearing.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/levels/water_region.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/environment/showcase_ground.gd" id="3"]
+[ext_resource type="Material" path="res://resources/materials/terrain_coast.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/water/water_wake.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/environment/showcase_mover.gd" id="6"]
+
+[sub_resource type="CapsuleMesh" id="capsule"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="rock"]
+size = Vector3(4, 14, 4)
+
+[node name="OceanShowcase" type="Node3D"]
+
+[node name="Lighting" parent="." instance=ExtResource("1")]
+
+[node name="Water" parent="." instance=ExtResource("2")]
+size = Vector2(1000, 1000)
+depth = 60.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+script = ExtResource("3")
+ground_material = ExtResource("4")
+
+[node name="Rock" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.96, -0.05, 0.26, 0.09, 0.98, -0.14, -0.25, 0.16, 0.95, -13, -3, -18)
+material_override = ExtResource("4")
+mesh = SubResource("rock")
+
+[node name="Mover" type="Node3D" parent="."]
+script = ExtResource("6")
+radius = 9.0
+speed = 9.0
+
+[node name="Body" type="MeshInstance3D" parent="Mover"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("capsule")
+
+[node name="Wake" type="Node3D" parent="Mover"]
+script = ExtResource("5")

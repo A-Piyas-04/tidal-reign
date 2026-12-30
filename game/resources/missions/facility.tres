@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="MissionPlan" format=3]
+
+[ext_resource type="Script" path="res://scripts/missions/mission_plan.gd" id="plan"]
+[ext_resource type="Script" path="res://scripts/missions/mission_step.gd" id="step"]
+
+[sub_resource type="Resource" id="intake"]
+script = ExtResource("step")
+id = &"intake"
+kind = 0
+objective = "Follow the flooded intake"
+targets = Array[NodePath]([NodePath("Zones/IntakeEnd")])
+checkpoint = &"intake"
+start_lines = Array[StringName]([&"director_1"])
+music = &"mus_facility"
+ambience = &"amb_facility_flooded"
+
+[sub_resource type="Resource" id="sentinels"]
+script = ExtResource("step")
+id = &"sentinels"
+kind = 2
+objective = "Fight off the sentinels"
+targets = Array[NodePath]([NodePath("PumpHall/Sentinels")])
+checkpoint = &"pump_hall"
+start_lines = Array[StringName]([&"facility_in"])
+ambience = &"amb_facility"
+hint = "Sentinel armour shrugs off shots. Tidal Blade cuts it"
+
+[sub_resource type="Resource" id="core"]
+script = ExtResource("step")
+id = &"core"
+kind = 1
+objective = "Touch the pump core"
+targets = Array[NodePath]([NodePath("PumpHall/Core")])
+checkpoint = &"core"
+end_lines = Array[StringName]([&"vortex_hint"])
+
+[sub_resource type="Resource" id="vortex"]
+script = ExtResource("step")
+id = &"vortex"
+kind = 2
+objective = "Turn the hall against them"
+targets = Array[NodePath]([NodePath("PumpHall/Swarm")])
+unlocks = Array[StringName]([&"vortex"])
+hint = "Cast Vortex with {ability_vortex} to drag them together"
+hint_seconds = 9.0
+end_calls = Array[String](["PumpHall/LabDoor:open"])
+
+[sub_resource type="Resource" id="lab"]
+script = ExtResource("step")
+id = &"lab"
+kind = 0
+objective = "Enter the laboratory ring"
+targets = Array[NodePath]([NodePath("Zones/Lab")])
+music = &"mus_facility"
+
+[sub_resource type="Resource" id="recording_1"]
+script = ExtResource("step")
+id = &"recording_1"
+kind = 1
+objective = "Play the first recording"
+targets = Array[NodePath]([NodePath("Lab/Recorder1")])
+checkpoint = &"lab"
+end_lines = Array[StringName]([&"lab_1"])
+
+[sub_resource type="Resource" id="recording_2"]
+script = ExtResource("step")
+id = &"recording_2"
+kind = 1
+objective = "Play the second recording"
+targets = Array[NodePath]([NodePath("Lab/Recorder2")])
+end_lines = Array[StringName]([&"lab_2", &"lab_3", &"lab_4"])
+
+[sub_resource type="Resource" id="breakers"]
+script = ExtResource("step")
+id = &"breakers"
+kind = 3
+objective = "Pull the breakers beyond the glass"
+targets = Array[NodePath]([NodePath("Lab/Breaker1"), NodePath("Lab/Breaker2")])
+checkpoint = &"breakers"
+start_lines = Array[StringName]([&"grasp_hint"])
+unlocks = Array[StringName]([&"water_grasp"])
+start_calls = Array[String](["Lab/Breaker1:enable", "Lab/Breaker2:enable"])
+hint = "Hold {ability_grasp} to seize something far away. Let go to throw it"
+hint_seconds = 9.0
+end_calls = Array[String](["Lab/ContainmentDoor:open"])
+
+[sub_resource type="Resource" id="lab_fight"]
+script = ExtResource("step")
+id = &"lab_fight"
+kind = 2
+objective = "Break through the guard"
+targets = Array[NodePath]([NodePath("Lab/Guard")])
+checkpoint = &"lab_guard"
+
+[sub_resource type="Resource" id="valve_1"]
+script = ExtResource("step")
+id = &"valve_1"
+kind = 1
+objective = "Open the first containment valve"
+targets = Array[NodePath]([NodePath("Containment/Valve1")])
+checkpoint = &"containment"
+end_lines = Array[StringName]([&"valve_1"])
+
+[sub_resource type="Resource" id="valve_2"]
+script = ExtResource("step")
+id = &"valve_2"
+kind = 1
+objective = "Open the second containment valve"
+targets = Array[NodePath]([NodePath("Containment/Valve2")])
+end_lines = Array[StringName]([&"valve_2"])
+
+[sub_resource type="Resource" id="containment_fight"]
+script = ExtResource("step")
+id = &"containment_fight"
+kind = 2
+objective = "Hold the ring"
+targets = Array[NodePath]([NodePath("Containment/Defenders")])
+checkpoint = &"valves"
+
+[sub_resource type="Resource" id="valve_3"]
+script = ExtResource("step")
+id = &"valve_3"
+kind = 1
+objective = "Open the last containment valve"
+targets = Array[NodePath]([NodePath("Containment/Valve3")])
+end_lines = Array[StringName]([&"valve_3", &"flood"])
+end_calls = Array[String](["Containment/Flood:begin", "Containment/EscapeGate:open"])
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("step")
+id = &"escape"
+kind = 0
+objective = "Swim out before it collapses"
+targets = Array[NodePath]([NodePath("Zones/Outflow")])
+checkpoint = &"flood"
+music = &"mus_combat"
+end_lines = Array[StringName]([&"facility_out"])
+next_level = &"ship"
+
+[resource]
+script = ExtResource("plan")
+steps = Array[ExtResource("step")]([SubResource("intake"), SubResource("sentinels"), SubResource("core"), SubResource("vortex"), SubResource("lab"), SubResource("recording_1"), SubResource("recording_2"), SubResource("breakers"), SubResource("lab_fight"), SubResource("valve_1"), SubResource("valve_2"), SubResource("containment_fight"), SubResource("valve_3"), SubResource("escape")])

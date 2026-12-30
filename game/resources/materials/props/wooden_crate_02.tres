@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_crate_02/wooden_crate_02_diff.jpg" id="1_0unqi"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_crate_02/wooden_crate_02_nor.jpg" id="2_nx6xr"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/wooden_crate_02/wooden_crate_02_arm.jpg" id="3_1ijuv"]
+
+[resource]
+albedo_texture = ExtResource("1_0unqi")
+orm_texture = ExtResource("3_1ijuv")
+normal_enabled = true
+normal_texture = ExtResource("2_nx6xr")
+texture_filter = 5

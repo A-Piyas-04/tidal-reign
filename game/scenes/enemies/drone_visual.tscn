@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/drone_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/creatures/sentinel_drone/sentinel_drone.glb" id="2"]
+
+[ext_resource type="Material" path="res://resources/materials/creatures/drone_plate.tres" id="p0"]
+[ext_resource type="Material" path="res://resources/materials/creatures/drone_dark.tres" id="p1"]
+[ext_resource type="Material" path="res://resources/materials/creatures/drone_hazard.tres" id="p2"]
+
+[node name="DroneVisual" type="Node3D" node_paths=PackedStringArray("model", "eye_light")]
+script = ExtResource("1")
+model = NodePath("Model")
+paints = Dictionary[StringName, Material]({&"Plate": ExtResource("p0"), &"Dark": ExtResource("p1"), &"Hazard": ExtResource("p2")})
+
+eye_light = NodePath("Model/EyeLight")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="EyeLight" type="OmniLight3D" parent="Model"]
+position = Vector3(0, 0, -0.9)
+omni_range = 5.0

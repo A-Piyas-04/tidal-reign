@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/sentinel_drone.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/enemies/sentinel_drone.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/drone_visual.tscn" id="3"]
+
+[sub_resource type="SphereShape3D" id="s"]
+radius = 0.6
+
+
+[node name="SentinelDrone" type="CharacterBody3D" node_paths=PackedStringArray("visual")]
+script = ExtResource("1")
+tuning = ExtResource("2")
+visual = NodePath("Visual")
+aim_height = 0.0
+hurt_sound = &"drone_hurt"
+death_sound = &"drone_explode"
+alert_sound = &"drone_alert"
+
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("s")
+
+[node name="Visual" parent="." instance=ExtResource("3")]
+

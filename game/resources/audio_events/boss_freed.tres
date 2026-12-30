@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/boss_freed_1.ogg" id="s1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/boss_freed_2.ogg" id="s2"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2")])
+bus = &"Combat"
+volume_db = 0.0
+pitch_variation = 0.0
+looping = false
+positional = true
+unit_size = 50.0
+maximum_distance = 600.0
+maximum_voices = 1
+cooldown = 1.0
+priority = 10

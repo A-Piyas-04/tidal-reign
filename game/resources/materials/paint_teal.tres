@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/industrial.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/green_metal_rust_diff.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/green_metal_rust_nor.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/green_metal_rust_arm.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="5"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/paint_color = Color(0.05, 0.24, 0.27, 1)
+shader_parameter/detail_albedo = ExtResource("2")
+shader_parameter/detail_normal = ExtResource("3")
+shader_parameter/detail_arm = ExtResource("4")
+shader_parameter/detail_level = 0.062
+shader_parameter/noise_texture = ExtResource("5")
+shader_parameter/detail_strength = 0.5
+shader_parameter/roughness = 0.52
+shader_parameter/rust_amount = 0.13

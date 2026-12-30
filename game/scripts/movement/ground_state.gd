@@ -14,6 +14,8 @@ func enter(_previous: Id) -> void:
 func next_state() -> Id:
 	if player.water_depth > tuning.swim_start_depth:
 		return Id.SURFACE
+	if player.water_depth > tuning.surf_start_depth and _wants_surf():
+		return Id.SURF
 	if player.input.consume_jump():
 		player.velocity.y = tuning.jump_velocity
 		player.jumped.emit()
@@ -29,7 +31,7 @@ func physics_update(delta: float) -> void:
 	if direction != Vector3.ZERO and player.try_sprint(tuning.ground_sprint_cost, delta):
 		speed = tuning.ground_sprint_speed
 	var wading := clampf(player.water_depth / tuning.swim_start_depth, 0.0, 1.0)
-	speed *= lerpf(1.0, tuning.wade_speed_factor, wading)
+	speed *= lerpf(1.0, tuning.wade_speed_factor, wading) * player.speed_factor
 
 	var target := direction * speed
 	var planar := _planar_velocity()

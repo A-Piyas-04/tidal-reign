@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/lifebuoy/lifebuoy_diff.jpg" id="1_jkaf0"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/lifebuoy/lifebuoy_nor.jpg" id="2_t5qj3"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/lifebuoy/lifebuoy_arm.jpg" id="3_ehtdf"]
+
+[resource]
+albedo_texture = ExtResource("1_jkaf0")
+orm_texture = ExtResource("3_ehtdf")
+normal_enabled = true
+normal_texture = ExtResource("2_t5qj3")
+texture_filter = 5

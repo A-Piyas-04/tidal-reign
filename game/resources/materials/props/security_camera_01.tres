@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/security_camera_01/security_camera_01_diff.jpg" id="1_ovepe"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/security_camera_01/security_camera_01_nor.jpg" id="2_h22pn"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/security_camera_01/security_camera_01_arm.jpg" id="3_82vgl"]
+
+[resource]
+albedo_texture = ExtResource("1_ovepe")
+orm_texture = ExtResource("3_82vgl")
+normal_enabled = true
+normal_texture = ExtResource("2_h22pn")
+texture_filter = 5

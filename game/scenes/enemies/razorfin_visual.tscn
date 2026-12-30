@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/razorfin_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/creatures/razorfin/razorfin.glb" id="2"]
+[ext_resource type="Material" path="res://resources/materials/creatures/razorfin_skin.tres" id="3"]
+
+[node name="RazorfinVisual" type="Node3D" node_paths=PackedStringArray("model")]
+script = ExtResource("1")
+model = NodePath("Model")
+material = ExtResource("3")
+
+
+[node name="Model" parent="." instance=ExtResource("2")]

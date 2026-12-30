@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/razorfin.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/enemies/razorfin.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/razorfin_visual.tscn" id="3"]
+
+[sub_resource type="SphereShape3D" id="s"]
+radius = 0.65
+
+
+[node name="Razorfin" type="CharacterBody3D" node_paths=PackedStringArray("visual")]
+script = ExtResource("1")
+tuning = ExtResource("2")
+visual = NodePath("Visual")
+aim_height = 0.0
+hurt_sound = &"razorfin_hurt"
+death_sound = &"razorfin_death"
+alert_sound = &"razorfin_idle"
+
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("s")
+
+[node name="Visual" parent="." instance=ExtResource("3")]
+

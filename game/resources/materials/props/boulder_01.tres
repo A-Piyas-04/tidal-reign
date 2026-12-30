@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/boulder_01/boulder_01_diff.jpg" id="1_sylkh"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/boulder_01/boulder_01_nor.jpg" id="2_c26m4"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/boulder_01/boulder_01_arm.jpg" id="3_0jy5s"]
+
+[resource]
+albedo_texture = ExtResource("1_sylkh")
+orm_texture = ExtResource("3_0jy5s")
+normal_enabled = true
+normal_texture = ExtResource("2_c26m4")
+texture_filter = 5

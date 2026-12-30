@@ -22,6 +22,8 @@ func next_state() -> Id:
 		player.velocity.y = tuning.surface_jump_velocity
 		player.jumped.emit()
 		return Id.AIR
+	if _wants_surf():
+		return Id.SURF
 	if player.input.descend_held and _can_dive():
 		return Id.UNDERWATER
 	return id
@@ -29,9 +31,7 @@ func next_state() -> Id:
 
 func physics_update(delta: float) -> void:
 	var direction := player.input.planar_direction()
-	var speed := tuning.surface_speed
-	if direction != Vector3.ZERO and player.try_sprint(tuning.surface_sprint_cost, delta):
-		speed = tuning.surface_sprint_speed
+	var speed := tuning.surface_speed * player.speed_factor
 	var blend := 1.0 - exp(-tuning.surface_response * delta)
 	_set_planar_velocity(_planar_velocity().lerp(direction * speed, blend))
 

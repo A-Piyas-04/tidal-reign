@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/propane_tank/propane_tank_diff.jpg" id="1_ky0al"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/propane_tank/propane_tank_nor.jpg" id="2_6qfcr"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/propane_tank/propane_tank_arm.jpg" id="3_q2l8i"]
+
+[resource]
+albedo_texture = ExtResource("1_ky0al")
+orm_texture = ExtResource("3_q2l8i")
+normal_enabled = true
+normal_texture = ExtResource("2_6qfcr")
+texture_filter = 5

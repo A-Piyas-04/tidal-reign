@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+health = 46.0
+weight = 0.25
+move_speed = 3.5
+chase_speed = 7.5
+acceleration = 16.0
+turn_speed = 4.5
+sight_range = 28.0
+sight_cone = 130.0
+damage = 14.0
+attack_range = 13.0
+telegraph = 0.8
+recovery = 1.1
+attack_interval = Vector2(1.4, 3.2)
+attack_stagger = 0.3

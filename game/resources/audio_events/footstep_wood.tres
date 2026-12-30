@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/footstep_wood_1.wav" id="s1"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/footstep_wood_2.wav" id="s2"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/footstep_wood_3.wav" id="s3"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/footstep_wood_4.wav" id="s4"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/footstep_wood_5.wav" id="s5"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/footstep_wood_6.wav" id="s6"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/footstep_wood_7.wav" id="s7"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/footstep_wood_8.wav" id="s8"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4"), ExtResource("s5"), ExtResource("s6"), ExtResource("s7"), ExtResource("s8")])
+bus = &"Player"
+volume_db = -10.9
+pitch_variation = 0.06
+looping = false
+positional = true
+unit_size = 6.0
+maximum_distance = 40.0
+maximum_voices = 4
+cooldown = 0.08
+priority = 0

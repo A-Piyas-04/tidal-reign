@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_pipes/modular_pipes_pvc_diff.jpg" id="1_xliig"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_pipes/modular_pipes_pvc_nor.jpg" id="2_peplq"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_pipes/modular_pipes_pvc_arm.jpg" id="3_5hsg0"]
+
+[resource]
+albedo_texture = ExtResource("1_xliig")
+orm_texture = ExtResource("3_5hsg0")
+normal_enabled = true
+normal_texture = ExtResource("2_peplq")
+texture_filter = 5

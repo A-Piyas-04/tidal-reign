@@ -32,11 +32,36 @@ func drain(rate: float, delta: float) -> bool:
 		return false
 	_drained_this_tick = true
 	current = maxf(current - rate * delta, 0.0)
-	changed.emit(current, tuning.maximum)
 	if current <= 0.0:
 		is_exhausted = true
 		depleted.emit()
+	changed.emit(current, tuning.maximum)
 	return true
+
+
+## Spends a fixed amount at once. Returns false, spending nothing, if it cannot.
+func spend(amount: float) -> bool:
+	if not can_spend(amount):
+		return false
+	current -= amount
+	_idle_time = 0.0
+	if current <= 0.0:
+		is_exhausted = true
+		depleted.emit()
+	changed.emit(current, tuning.maximum)
+	return true
+
+
+func can_spend(amount: float) -> bool:
+	return not is_exhausted and current >= amount
+
+
+func restore(amount: float) -> void:
+	current = minf(current + amount, tuning.maximum)
+	if is_exhausted and current >= tuning.exhausted_recovery:
+		is_exhausted = false
+		recovered.emit()
+	changed.emit(current, tuning.maximum)
 
 
 ## Called by the player once per physics tick, after movement has run.
@@ -47,7 +72,7 @@ func tick(delta: float) -> void:
 	if _idle_time < tuning.regeneration_delay or current >= tuning.maximum:
 		return
 	current = minf(current + tuning.regeneration_rate * delta, tuning.maximum)
-	changed.emit(current, tuning.maximum)
 	if is_exhausted and current >= tuning.exhausted_recovery:
 		is_exhausted = false
 		recovered.emit()
+	changed.emit(current, tuning.maximum)

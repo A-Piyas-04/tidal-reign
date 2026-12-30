@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/wall_4x4.res" id="1_jxdft"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tm2af"]
+points = PackedVector3Array(2, 4, 0.25, 2, 4, -0.25, -2, 4, 0.25, 2, 0, 0.25, 2, 0, -0.25, -2, 4, -0.25, -2, 0, 0.25, -2, 0, -0.25)
+
+[node name="Wall4x4" type="StaticBody3D" unique_id=834937277]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2121046283]
+mesh = ExtResource("1_jxdft")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1437241320]
+shape = SubResource("ConvexPolygonShape3D_tm2af")

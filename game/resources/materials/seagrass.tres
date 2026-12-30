@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/sea_plant.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/noise_texture = ExtResource("2")
+shader_parameter/root_color = Color(0.03, 0.12, 0.06, 1)
+shader_parameter/tip_color = Color(0.25, 0.55, 0.2, 1)
+shader_parameter/sway = 0.14
+shader_parameter/ripple = 0.04
+shader_parameter/sway_speed = 1.1

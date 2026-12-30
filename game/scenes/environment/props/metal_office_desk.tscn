@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/metal_office_desk.res" id="1_v8vll"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rchqq"]
+size = Vector3(2.0000005, 0.7875, 0.94721353)
+
+[node name="MetalOfficeDesk" type="StaticBody3D" unique_id=1315668926]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=838562220]
+mesh = ExtResource("1_v8vll")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=781788238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39375, 0)
+shape = SubResource("BoxShape3D_rchqq")

@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/life_jacket/life_jacket_diff.jpg" id="1_511su"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/life_jacket/life_jacket_nor.jpg" id="2_xoyni"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/life_jacket/life_jacket_arm.jpg" id="3_llxia"]
+
+[resource]
+albedo_texture = ExtResource("1_511su")
+orm_texture = ExtResource("3_llxia")
+normal_enabled = true
+normal_texture = ExtResource("2_xoyni")
+texture_filter = 5

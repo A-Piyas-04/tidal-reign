@@ -1,34 +1,58 @@
 class_name Hud
-extends CanvasLayer
-## Reads the player and displays it. Nothing in gameplay depends on the HUD.
-
-const STATE_LABELS: Dictionary[MovementState.Id, String] = {
-	MovementState.Id.GROUND: "On foot",
-	MovementState.Id.AIR: "Airborne",
-	MovementState.Id.SURFACE: "At the surface",
-	MovementState.Id.UNDERWATER: "Underwater",
-}
-
-@export var player: Player
-@export var normal_color: Color = Color(0.21, 0.78, 0.8)
-@export var exhausted_color: Color = Color(0.95, 0.55, 0.3)
+extends Control
+## In-game display. Reads the player and session; gameplay never depends on it.
 
 @onready var _name_label: Label = %CharacterName
-@onready var _stamina_bar: ProgressBar = %StaminaBar
+@onready var _health_bar: WaveBar = %HealthBar
+@onready var _stamina_bar: WaveBar = %StaminaBar
 @onready var _stamina_label: Label = %StaminaLabel
+@onready var _abilities: HBoxContainer = %Abilities
+@onready var _crosshair: Crosshair = %Crosshair
+@onready var _vignette: ColorRect = %Vignette
+@onready var _objective: Control = %Objective
+@onready var _objective_label: Label = %ObjectiveLabel
+@onready var _marker: ObjectiveMarker = %Marker
+@onready var _prompt: Control = %Prompt
+@onready var _prompt_key: Label = %PromptKey
+@onready var _prompt_label: Label = %PromptLabel
+@onready var _boss: Control = %Boss
+@onready var _boss_name: Label = %BossName
+@onready var _boss_bar: WaveBar = %BossBar
 @onready var _debug_label: Label = %DebugLabel
 
-var _fill: StyleBoxFlat
+var player: Player
+
 var _profile: CharacterProfile
+var _slots: Dictionary[StringName, AbilitySlot] = {}
+var _hurt: float = 0.0
+var _boss_health: HealthComponent
 
 
 func _ready() -> void:
-	_fill = _stamina_bar.get_theme_stylebox(&"fill").duplicate() as StyleBoxFlat
-	_stamina_bar.add_theme_stylebox_override(&"fill", _fill)
+	_objective.modulate.a = 0.0
+	_prompt.visible = false
+	_boss.visible = false
+	Game.objective_changed.connect(_show_objective)
+	Game.ability_unlocked.connect(func(_id: StringName) -> void: _refresh_abilities())
+	Game.prompt_changed.connect(_show_prompt)
+	Game.boss_started.connect(_show_boss)
+	Game.boss_ended.connect(_hide_boss)
+
+
+func attach(to: Player) -> void:
+	player = to
 	player.stamina.changed.connect(_on_stamina_changed)
+	player.health.changed.connect(_on_health_changed)
+	player.hurt.connect(_on_hurt)
+	player.hit_landed.connect(_on_hit_landed)
 	player.character_changed.connect(_show_character)
+	player.abilities.ability_denied.connect(_on_denied)
 	_on_stamina_changed(player.stamina.current, player.stamina.tuning.maximum)
+	_on_health_changed(player.health.current, player.health.maximum)
 	_show_character(player.character)
+	_refresh_abilities()
+	if Game.objective != "":
+		_show_objective(Game.objective)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -36,13 +60,41 @@ func _unhandled_input(event: InputEvent) -> void:
 		_debug_label.visible = not _debug_label.visible
 
 
-func _process(_delta: float) -> void:
-	if not _debug_label.visible:
+func _process(delta: float) -> void:
+	if not is_instance_valid(player):
 		return
-	var depth := "no water" if player.water_depth == -INF else "%.1f m" % player.water_depth
-	_debug_label.text = "%s\nSpeed  %.1f m/s\nFeet below surface  %s\n%d fps" % [
-		STATE_LABELS[player.get_state_id()], player.velocity.length(), depth, Engine.get_frames_per_second(),
-	]
+	_crosshair.aiming = player.abilities.is_aiming
+	_crosshair.available = Game.is_unlocked(AbilityController.HYDRO_SHOT) and not player.health.is_dead
+	_hurt = move_toward(_hurt, 0.0, delta * 1.4)
+	var danger := clampf(1.0 - player.health.fraction() / 0.35, 0.0, 1.0)
+	var paint := _vignette.material as ShaderMaterial
+	paint.set_shader_parameter(&"strength", _hurt)
+	paint.set_shader_parameter(&"low_health", danger)
+	_update_marker()
+	if _debug_label.visible:
+		_debug_label.text = "%s\n%.1f m/s\n%.1f m deep\n%d fps" % [
+			MovementState.Id.keys()[player.get_state_id()].capitalize(), player.velocity.length(),
+			player.water_depth, Engine.get_frames_per_second(),
+		]
+
+
+func _update_marker() -> void:
+	var target: Variant = Game.objective_target
+	_marker.active = target is Vector3 or (target is Node3D and is_instance_valid(target))
+	if _marker.active:
+		_marker.point = target if target is Vector3 else (target as Node3D).global_position
+
+
+func _refresh_abilities() -> void:
+	if not is_instance_valid(player):
+		return
+	for ability in player.abilities.get_abilities():
+		var id := ability.definition.id
+		if Game.is_unlocked(id) and not _slots.has(id):
+			var slot := AbilitySlot.new()
+			_abilities.add_child(slot)
+			slot.setup(ability)
+			_slots[id] = slot
 
 
 func _show_character(profile: CharacterProfile) -> void:
@@ -59,8 +111,81 @@ func _update_name() -> void:
 
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
-	_stamina_bar.max_value = maximum
-	_stamina_bar.value = current
+	_stamina_bar.value = current / maximum
 	var exhausted := player.stamina.is_exhausted
-	_fill.bg_color = exhausted_color if exhausted else normal_color
-	_stamina_label.text = "Stamina: recovering" if exhausted else "Stamina"
+	_stamina_label.visible = exhausted
+	if exhausted:
+		_stamina_bar.set_colors(Color(0.45, 0.2, 0.05), Color(1.0, 0.62, 0.28))
+	else:
+		_stamina_bar.set_colors(_stamina_bar.deep, _stamina_bar.bright)
+
+
+func _on_health_changed(current: float, maximum: float) -> void:
+	_health_bar.value = current / maximum
+
+
+func _on_hurt(hit: HitInfo) -> void:
+	_hurt = clampf(0.35 + hit.damage / 40.0, 0.0, 1.0)
+	_health_bar.pulse()
+	var camera := get_viewport().get_camera_3d()
+	var local := camera.global_basis.inverse() * -hit.impulse if camera else Vector3.ZERO
+	var side := Vector2(local.x, -local.y + local.z)
+	(_vignette.material as ShaderMaterial).set_shader_parameter(&"direction", side.normalized())
+
+
+func _on_hit_landed(hit: HitInfo) -> void:
+	_crosshair.confirm_hit(hit.damage >= 28.0)
+
+
+func _on_denied(id: StringName, reason: StringName) -> void:
+	Audio.play(&"ability_denied")
+	if reason == &"stamina":
+		_stamina_bar.pulse()
+	if _slots.has(id):
+		_slots[id].flash()
+
+
+func _show_objective(text: String) -> void:
+	var tween := create_tween()
+	if _objective.modulate.a > 0.0:
+		tween.tween_property(_objective, "modulate:a", 0.0, 0.25)
+	if text == "":
+		return
+	tween.tween_callback(func() -> void: _objective_label.text = text)
+	tween.tween_callback(Audio.play.bind(&"ui_objective"))
+	tween.tween_property(_objective, "modulate:a", 1.0, 0.5)
+
+
+func _show_prompt(action: StringName, text: String) -> void:
+	_prompt.visible = action != &""
+	if _prompt.visible:
+		_prompt_key.text = InputPrompt.label(action)
+		_prompt_label.text = text
+
+
+func _show_boss(profile_id: StringName, health: HealthComponent) -> void:
+	_forget_boss()
+	_boss_health = health
+	_boss_name.text = Game.display_name(profile_id)
+	_boss_bar.value = health.fraction()
+	health.changed.connect(_on_boss_changed)
+	_boss.modulate.a = 0.0
+	_boss.visible = true
+	create_tween().tween_property(_boss, "modulate:a", 1.0, 1.2)
+
+
+func _on_boss_changed(current: float, maximum: float) -> void:
+	_boss_bar.value = current / maximum
+	_boss_bar.pulse()
+
+
+func _forget_boss() -> void:
+	if is_instance_valid(_boss_health) and _boss_health.changed.is_connected(_on_boss_changed):
+		_boss_health.changed.disconnect(_on_boss_changed)
+
+
+func _hide_boss() -> void:
+	_forget_boss()
+	var tween := create_tween()
+	tween.tween_property(_boss, "modulate:a", 0.0, 1.2)
+	tween.tween_callback(_boss.hide)

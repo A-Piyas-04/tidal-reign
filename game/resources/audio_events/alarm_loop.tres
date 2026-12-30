@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/alarm_loop_1.ogg" id="s1"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1")])
+bus = &"World"
+volume_db = -5.0
+pitch_variation = 0.0
+looping = true
+positional = true
+unit_size = 14.0
+maximum_distance = 130.0
+maximum_voices = 2
+cooldown = 0.0
+priority = 3

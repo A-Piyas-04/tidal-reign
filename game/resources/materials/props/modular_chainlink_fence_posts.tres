@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_chainlink_fence/modular_chainlink_fence_posts_diff.jpg" id="1_piy3f"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_chainlink_fence/modular_chainlink_fence_posts_nor.jpg" id="2_sm50n"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_chainlink_fence/modular_chainlink_fence_posts_arm.jpg" id="3_8s360"]
+
+[resource]
+albedo_texture = ExtResource("1_piy3f")
+orm_texture = ExtResource("3_8s360")
+normal_enabled = true
+normal_texture = ExtResource("2_sm50n")
+texture_filter = 5

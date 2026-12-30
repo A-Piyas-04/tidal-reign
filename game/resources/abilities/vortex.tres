@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/ability_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/vortex.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"vortex"
+display_name = "Vortex"
+description = "Open a whirlpool that drags enemies together, then bursts."
+icon = ExtResource("2")
+input_action = &"ability_vortex"
+cooldown = 9.0
+stamina_cost = 35.0
+startup = 0.28
+recovery = 0.3
+movement_factor = 0.3
+range = 22.0
+radius = 6.0
+damage = 52.0
+force = 5.5
+stagger = 0.35
+duration = 3.4

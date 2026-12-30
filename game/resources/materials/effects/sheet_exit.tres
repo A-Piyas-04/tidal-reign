@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/water_sheet.gdshader" id="1_sg8nm"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/flow.png" id="2_ur2kv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_sg8nm")
+shader_parameter/water_tint = null
+shader_parameter/deep_tint = null
+shader_parameter/power_color = null
+shader_parameter/power = null
+shader_parameter/churn = 0.5
+shader_parameter/bend = null
+shader_parameter/flow_texture = ExtResource("2_ur2kv")
+shader_parameter/radius_start = 0.35
+shader_parameter/radius_end = 0.6
+shader_parameter/height = 1.3
+shader_parameter/flare = 0.5
+shader_parameter/twist = null
+shader_parameter/flow_speed = null
+shader_parameter/flow_tiling = null
+shader_parameter/opacity = null

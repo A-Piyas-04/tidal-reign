@@ -1,0 +1,264 @@
+"""Step 3: paint skin and suit textures for a hero.
+
+    python textures.py <work_dir> <out_dir> hero_female|hero_male|shared
+"""
+import sys, os, glob, pickle, re
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+from scipy.spatial import cKDTree
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import meshlib as ml
+from raster import rasterise, dilate, attr, noise, normal_map
+from rig import Body, smooth, unit
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MPFB = os.path.join(HERE, "../../blender/portable/extensions")
+USER = os.path.join(MPFB, ".user/user_default/mpfb/data")
+
+
+def groups():
+    src = open(os.path.join(MPFB, "user_default/mpfb/entities/socketobject/_extra_vertex_groups.py")).read()
+    g = {}; exec(src, {"__name__": "x"}, g)
+    out = {}
+    for k, v in g["vertex_group_information"]["basemesh"].items():
+        idx = []
+        for x in v:
+            idx += list(range(x[0], x[1] + 1)) if isinstance(x, (list, tuple)) else [x]
+        out[k] = np.array(idx, int)
+    return out
+
+
+def save(path, a, mode=None):
+    a = np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8)
+    Image.fromarray(a, mode).save(path, optimize=False)
+    print("wrote", os.path.basename(path), a.shape)
+
+
+def lerp(a, b, k):
+    return a + (np.asarray(b, float) - a) * (k[..., None] if np.ndim(k) and np.ndim(a) > np.ndim(k) else k)
+
+
+def blur(a, s):
+    return ndimage.gaussian_filter(a, (s, s, 0) if a.ndim == 3 else s)
+
+
+def skin_source(name):
+    from specs import HEROES
+    f = glob.glob(f"{USER}/skins/{HEROES[name]['skin']}/*.png")[0]
+    return np.asarray(Image.open(f).convert("RGB")).astype(np.float32) / 255
+
+
+def tone(img, name):
+    """Fair, even skin: pull the hue together and lift blotches."""
+    lum = img @ [0.3, 0.59, 0.11]
+    low = blur(img, 40)
+    target = np.array([0.90, 0.715, 0.61]) if name == "hero_female" else np.array([0.85, 0.675, 0.575])
+    base = 0.62 * target + 0.38 * low
+    detail = img - blur(img, 9)
+    mid = blur(img, 9) - low
+    return np.clip(base + mid * 0.45 + detail * 0.7, 0, 1)
+
+
+def hero(work, out, name):
+    female = name == "hero_female"
+    b = Body(work, name); d = pickle.load(open(f"{work}/{name}_build.pkl", "rb"))
+    G = groups(); src = skin_source(name)
+    from forms import seat_brows
+    seat_brows(b)
+    t, u = ml.quads_to_tris(b.f, b.uv); n = ml.normals(b.v, t)
+    lo, sz = d["head_box"]
+    from specs import HEROES
+    for p in ("eyebrows", "eyelashes"):
+        a = HEROES[name][p]; im = Image.open(f"{USER}/{p}/{a}/{a}.png").convert("RGBA").resize((512, 512), Image.LANCZOS)
+        if p == "eyelashes":  # thinner clumps
+            px = np.asarray(im).astype(np.float32); px[..., 3] = 255 * (px[..., 3] / 255) ** (1.3 if female else 2.0); im = Image.fromarray(px.astype(np.uint8), "RGBA")
+        im.save(f"{out}/{name}_{p}.png")
+    # ---- head -------------------------------------------------------------
+    S = 2048
+    sel = ((u[:, :, 0] > 0.638) & (u[:, :, 1] > 0.145)).all(1)
+    ht, hu = t[sel], (u[sel] - lo) / sz
+    tri, bary = rasterise(hu, S); mask = tri >= 0
+    P = attr(tri, bary, ht, b.v); N = attr(tri, bary, ht, n)
+    crop = Image.fromarray((tone(src, name) * 255).astype(np.uint8)).transform(
+        (S, S), Image.EXTENT, (lo[0] * 2048, (1 - lo[1] - sz) * 2048, (lo[0] + sz) * 2048, (1 - lo[1]) * 2048), Image.BICUBIC)
+    img = np.asarray(crop).astype(np.float32) / 255
+    vg = lambda key: np.bincount(G[key], minlength=len(b.v))[:len(b.v)].clip(0, 1).astype(float)
+    lips = attr(tri, bary, ht, vg("lips")); lips = blur(smooth(0.25, 0.75, lips).astype(np.float32), 3)
+    m = P[mask]
+    dist = lambda pts: _dist(mask, m, pts)
+    fine = noise(S, 256, 3, 3); mid = noise(S, 24, 4, 4)
+    eyes = b.parts["eyes"]["v"]; lashes = b.parts["eyelashes"]["v"]; brows = b.parts["eyebrows"]["v"]
+    # colour zones
+    face = smooth(-0.02, -0.07, P[..., 1])
+    eyec = [eyes[eyes[:, 0] * s > 0].mean(0) for s in (1, -1)]
+    ez = eyec[0][2]; ex = abs(eyec[0][0]); fy = eyes[:, 1].min()
+    gauss = lambda c, r: np.exp(-(((P - c) / r) ** 2).sum(-1)) * mask
+    blush = gauss([ex * 1.45, fy + 0.02, ez - 0.036], [.020, .05, .015]) + gauss([-ex * 1.45, fy + 0.02, ez - 0.036], [.020, .05, .015])
+    nose = gauss([0, fy - 0.028, ez - 0.040], [.013, .022, .012])
+    ears_v = np.where(vg("ears") > 0)[0]
+    img = lerp(img, img * [1.02, 0.80, 0.79], blush * (0.42 if female else 0.30))
+    img = lerp(img, img * [1.02, 0.86, 0.84], nose * 0.5)
+    if not female:  # beard shadow
+        jaw = smooth(ez - 0.058, ez - 0.080, P[..., 2]) * smooth(0.0, -0.05, P[..., 1]) * smooth(ez - 0.150, ez - 0.125, P[..., 2]) * (1 - lips)
+        img = lerp(img, img * [0.90, 0.905, 0.93], jaw * (0.65 + 0.35 * fine))
+        img = lerp(img, img * [1.0, 0.93, 0.90], face * 0.35)
+    # lips
+    lipcol = np.array([0.70, 0.335, 0.335]) if female else np.array([0.76, 0.50, 0.455])
+    lum = (img @ [0.3, 0.59, 0.11]); lumn = (lum / np.maximum(blur(lum, 25), 1e-3))[..., None]
+    img = lerp(img, lipcol * np.clip(lumn, 0.55, 1.25), lips * (0.86 if female else 0.55))
+    # eye make-up: liner on the lash line, shadow above
+    up = lashes[lashes[:, 2] > np.interp(np.abs(lashes[:, 0]), [ex - .015, ex + .015], [ez, ez])]
+    ld = dist(lashes); above = smooth(ez - 0.004, ez + 0.004, P[..., 2])
+    root = dist(_lash_roots(lashes, eyes))
+    outer = smooth(ex - 0.008, ex + 0.018, np.abs(P[..., 0]))
+    if female:
+        img = lerp(img, [0.42, 0.20, 0.17], np.exp(-(root / 0.0085) ** 2) * (0.15 + 0.36 * above) * (0.6 + 0.4 * outer))
+        img = lerp(img, [0.075, 0.035, 0.035], np.exp(-(root / 0.0022) ** 2) * (0.35 + 0.6 * above))
+    else:
+        img = lerp(img, [0.40, 0.23, 0.20], np.exp(-(root / 0.0065) ** 2) * (0.18 + 0.22 * above))
+        img = lerp(img, [0.10, 0.055, 0.05], np.exp(-(root / 0.0018) ** 2) * (0.25 + 0.45 * above))
+    # brow underlay so the hair cards sit on tinted skin
+    bf, _ = ml.quads_to_tris(b.parts["eyebrows"]["f"], b.parts["eyebrows"]["uv"])
+    bd = dist(_opaque(b.parts["eyebrows"], f"{out}/{name}_eyebrows.png")); img = lerp(img, [0.12, 0.085, 0.09], np.exp(-(bd / 0.0011) ** 2) * (0.50 if female else 0.55))
+    # scalp and hairline
+    from hair import hairline
+    hl = hairline(P.reshape(-1, 3), b, female).reshape(S, S)
+    hl = smooth(-0.006, 0.010, hl + (fine - 0.5) * 0.010 + (mid - 0.5) * 0.006) * mask
+    img = lerp(img, [0.030, 0.032, 0.055], blur(hl.astype(np.float32), 1.2) * 0.94)
+    img = lerp(img, img * [0.86, 0.80, 0.80], smooth(-0.03, 0.0, hairline(P.reshape(-1, 3), b, female).reshape(S, S)) * (1 - hl) * 0.35)
+    save(f"{out}/{name}_head_albedo.png", dilate(np.clip(img, 0, 1), mask))
+    # surface detail
+    raw = np.asarray(crop).astype(np.float32).mean(2) / 255
+    h = (raw - blur(raw, 6)) * 10 + (fine - 0.5) * 0.55 + (noise(S, 512, 9, 1) - 0.5) * 0.45
+    lipline = np.sin(P[..., 0] * 5200 + noise(S, 64, 8, 2) * 5) * lips * 0.5
+    h = h * (1 - 0.8 * lips) * (1 - hl) + lipline * 0.9
+    save(f"{out}/{name}_head_normal.png", dilate(normal_map(h, 0.55), mask))
+    rough = 0.50 - 0.07 * gauss([0, fy - 0.01, ez], [.03, .05, .06]) + (fine - 0.5) * 0.16 + (mid - 0.5) * 0.08
+    rough = lerp(rough, 0.30 if female else 0.42, lips); rough = lerp(rough, 0.75, hl)
+    thin = np.clip(nose * 0.7 + lips * 0.6, 0, 1)
+    er = np.zeros(len(b.v)); er[ears_v] = 1; thin = np.maximum(thin, attr(tri, bary, ht, er))
+    save(f"{out}/{name}_head_surface.png", dilate(np.stack([rough, thin, 1 - 0.0 * rough], -1), mask))
+    # ---- body skin --------------------------------------------------------
+    body = tone(src, name)
+    tri, bary = rasterise(u, 2048); mask = tri >= 0; P = attr(tri, bary, t, b.v)
+    low = blur(body, 30)
+    from build_hero import Hero
+    # covered areas carry a flat tone, no anatomy detail
+    fake = Hero.__new__(Hero); fake.b, fake.female, fake.k = b, female, b.v[:, 2].max() / (1.776 if female else 1.85)
+    cov = attr(tri, bary, t, smooth(0.012, 0.025, fake.field(b.v)) * (b.weight("head") < 0.3))
+    flat = np.array([0.80, 0.63, 0.55])
+    body = lerp(body, flat, cov)
+    er = attr(tri, bary, t, er); body = lerp(body, body * [1.02, 0.86, 0.84], er * 0.5)
+    nails = attr(tri, bary, t, vg("fingernails")); body = lerp(body, [0.90, 0.70, 0.66], nails * 0.6)
+    save(f"{out}/{name}_body_albedo.png", dilate(np.clip(body, 0, 1), mask, 8))
+    # ---- suit -------------------------------------------------------------
+    S = 2048
+    suit = [s for s in d["surfaces"] if s["material"] == "suit"][0]
+    tri, bary = rasterise(suit["uv"][suit["f"]], S); mask = tri >= 0
+    P = attr(tri, bary, suit["f"], suit["v"]); m = P[mask]
+    seam = np.full((S, S), 1.0, np.float32); best = np.full(len(m), 1.0)
+    for c, w in d["lines"]:
+        dd, _ = cKDTree(_dense(c, 0.001)).query(m, distance_upper_bound=0.03)
+        best = np.minimum(best, np.where(np.isfinite(dd), dd / max(w, 0.3), 1))
+    seam[mask] = best
+    trims = np.concatenate([_scatter(s["v"], s["f"], 160000) for s in d["surfaces"] if s["material"] in ("silver", "glow", "glow_swirl")])
+    td = np.full((S, S), 1.0, np.float32); td[mask] = np.minimum(cKDTree(trims).query(m)[0], 1)
+    # a raised, softly rounded welt with a stitched groove each side
+    ridge = np.exp(-(seam / 0.0016) ** 2); groove = np.exp(-((seam - 0.0034) / 0.0010) ** 2)
+    px = 0.001  # about one texel in metres
+    h = ridge * 1.5 - groove * 0.7
+    muscle = (noise(S, 12, 21, 3) - 0.5) * 2.0
+    h = blur(h + muscle, 0.7)
+    save(f"{out}/{name}_suit_normal.png", dilate(normal_map(h, 1.0), mask))
+    ao = 1 - 0.55 * np.exp(-(td / 0.007)) - 0.35 * groove
+    # panel shading: darker towards seams' far side gives the tailored two-tone look
+    panel = smooth(0.0, 0.030, seam) * 0.5 + 0.5 * noise(S, 10, 5, 3)
+    save(f"{out}/{name}_suit_mask.png", dilate(np.stack([np.clip(ao, 0, 1), ridge, np.clip(panel, 0, 1)], -1), mask))
+
+
+def _dist(mask, m, pts):
+    out = np.full(mask.shape, 1.0, np.float32); out[mask] = cKDTree(pts).query(m)[0]
+    return out
+
+
+def _dense(p, step=0.0012):
+    if len(p) < 200:
+        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; s = np.linspace(0, L[-1], max(2, int(L[-1] / step)))
+        if step <= 0.001 or len(p) < 100:
+            return np.stack([np.interp(s, L, p[:, k]) for k in range(3)], 1)
+    return p
+
+
+def _scatter(v, t, n, seed=0):
+    """Even random points on a mesh."""
+    r = np.random.default_rng(seed); a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]
+    area = np.linalg.norm(np.cross(b - a, c - a), axis=1); i = r.choice(len(t), n, p=area / area.sum())
+    x, y = r.random((2, n)); f = x + y > 1; x[f], y[f] = 1 - x[f], 1 - y[f]
+    return a[i] + (b[i] - a[i]) * x[:, None] + (c[i] - a[i]) * y[:, None]
+
+
+def _opaque(p, image):
+    """Points on a card mesh where its texture is solid."""
+    a = np.asarray(Image.open(image).convert("RGBA"))[:, :, 3]; r = np.random.default_rng(3); n = 60000
+    t, u = ml.quads_to_tris(p["f"], p["uv"]); i = r.integers(0, len(t), n); x, y = r.random((2, n)); f = x + y > 1; x[f], y[f] = 1 - x[f], 1 - y[f]
+    w = np.stack([1 - x - y, x, y], 1); uv = np.einsum("ij,ijk->ik", w, u[i]); q = np.einsum("ij,ijk->ik", w, p["v"][t[i]])
+    px = np.clip((uv[:, 0] * a.shape[1]).astype(int), 0, a.shape[1] - 1); py = np.clip(((1 - uv[:, 1]) * a.shape[0]).astype(int), 0, a.shape[0] - 1)
+    return q[a[py, px] > 110]
+
+
+def _lash_roots(lashes, eyes):
+    """Lash vertices nearest the eyeball: the lid edge."""
+    c = [eyes[eyes[:, 0] * s > 0].mean(0) for s in (1, -1)]; r = []
+    for s, e in zip((1, -1), c):
+        l = lashes[lashes[:, 0] * s > 0]; k = np.linalg.norm(l - e, axis=1)
+        r.append(l[k < np.percentile(k, 50)])
+    return np.concatenate(r)
+
+
+def shared(work, out):
+    # woven scale cloth: staggered chevrons, tileable
+    S = 512; y, x = np.mgrid[0:S, 0:S] / S; n = 16
+    a = (x * n + 0.5 * (np.floor(y * n * 2) % 2)) % 1; r = (y * n * 2) % 1
+    chev = np.abs(a - 0.5) * 2
+    k = (r + chev * 0.55) % 1
+    h = np.sin(np.pi * np.clip(k, 0, 1)) ** 0.6 * (1 - 0.25 * chev)
+    thread = 0.5 + 0.5 * np.sin((x * n * 8 + y * n * 6) * 2 * np.pi)
+    h = blur((h * 3.2 + thread * 0.22).astype(np.float32), 0.8)
+    nm = normal_map(h, 1.0); hh = (h - h.min()) / (h.max() - h.min())
+    save(f"{out}/weave_normal.png", nm); save(f"{out}/weave_height.png", hh)
+    # leather: cells
+    rng = np.random.default_rng(2); p = rng.random((900, 2)); q = np.concatenate([p + [i, j] for i in (-1, 0, 1) for j in (-1, 0, 1)])
+    d, _ = cKDTree(q).query(np.stack([x, y], -1).reshape(-1, 2), k=2); c = np.clip((d[:, 1] - d[:, 0]).reshape(S, S) * 45, 0, 1)
+    save(f"{out}/leather_normal.png", normal_map(blur((c * 1.6 + noise(S, 64, 5, 2) * 0.8).astype(np.float32), 0.8), 1.0))
+    save(f"{out}/leather_height.png", np.clip(0.55 + 0.45 * c, 0, 1))
+    # brushed metal: long streaks along u
+    rng = np.random.default_rng(7); base = rng.random((S, S))
+    streak = np.zeros((S, S))
+    for w, amp in ((90, 1.0), (30, 0.5), (200, 1.0)):
+        streak += amp * ndimage.uniform_filter1d(ndimage.gaussian_filter1d(base, 0.6 if w < 100 else 1.6, axis=0, mode="wrap"), w, axis=1, mode="wrap") * w ** 0.5
+        base = np.roll(base, 77, 0)
+    streak = (streak - streak.mean()) / streak.std()
+    streak = np.clip(0.5 + streak * 0.17, 0, 1); ding = noise(S, 8, 31, 4)
+    save(f"{out}/brushed.png", np.stack([streak, ding, streak * 0], -1))
+    save(f"{out}/brushed_normal.png", normal_map(streak * 1.5, 1.0))
+    # flowing water light for the inlays
+    w1, w2, w3 = noise(S, 5, 11, 5), noise(S, 7, 12, 5), noise(S, 11, 13, 4)
+    fil = lambda q: np.exp(-(np.abs(q - 0.5) / 0.035) ** 1.0)
+    save(f"{out}/water_light.png", np.stack([np.clip(fil(w1) + 0.7 * fil(w2), 0, 1), w3, w2], -1))
+    # irises: clear blue with a dark rim
+    e = np.asarray(Image.open(f"{USER}/eyes/materials/lightblue_eye.png").convert("RGB")).astype(np.float32) / 255
+    sat = e.max(-1) - e.min(-1); iris = smooth(0.10, 0.22, blur(((e[..., 2] - e[..., 0]) > 0.06).astype(np.float32), 2))
+    lum = e @ [0.3, 0.59, 0.11]
+    blue = np.stack([lum ** 1.6 * 0.30, lum ** 1.25 * 0.52, lum ** 0.95 * 0.86], -1)
+    sclera = lerp(np.repeat(blur(e, 3).mean(-1)[..., None], 3, -1) * [1.12, 1.07, 1.05], e, np.full(lum.shape, 0.35))
+    save(f"{out}/eye_albedo.png", np.clip(lerp(sclera, blue, iris), 0, 1))
+    from hair import atlas
+    atlas(out)
+
+
+if __name__ == "__main__":
+    work, out = sys.argv[1:3]
+    os.makedirs(out, exist_ok=True)
+    for a in sys.argv[3:]:
+        shared(work, out) if a == "shared" else hero(work, out, a)

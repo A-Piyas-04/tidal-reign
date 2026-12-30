@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/rock.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_boulder_dry/rock_boulder_dry_diff.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_boulder_dry/rock_boulder_dry_nor.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/mossy_rock/mossy_rock_diff.jpg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/water/foam.png" id="5"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/rock_albedo = ExtResource("2")
+shader_parameter/rock_normal = ExtResource("3")
+shader_parameter/rock_scale = 0.38
+shader_parameter/rock_tint = Color(0.62, 0.66, 0.68, 1)
+shader_parameter/rock_saturation = 0.5
+shader_parameter/normal_strength = 0.9
+shader_parameter/top_albedo = ExtResource("4")
+shader_parameter/top_scale = 0.5
+shader_parameter/top_tint = Color(0.55, 0.68, 0.55, 1)
+shader_parameter/top_start = 0.7
+shader_parameter/top_amount = 0.75
+shader_parameter/growth_amount = 0.3
+shader_parameter/growth_color_a = Color(0.2, 0.34, 0.27, 1)
+shader_parameter/growth_color_b = Color(0.34, 0.36, 0.26, 1)
+shader_parameter/noise_texture = ExtResource("5")

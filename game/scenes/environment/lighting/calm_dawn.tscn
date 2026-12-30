@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/level_lighting.gd" id="1"]
+[ext_resource type="Environment" path="res://resources/environments/calm_dawn.tres" id="2"]
+
+
+[node name="CalmDawn" type="Node3D"]
+script = ExtResource("1")
+sun_heading = 170.0
+sun_elevation = 14.0
+picture_sun = 0.6
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_color = Color(1.0, 0.72, 0.56, 1)
+light_energy = 1.8
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 160.0

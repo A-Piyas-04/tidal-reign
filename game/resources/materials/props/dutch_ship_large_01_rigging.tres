@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_rigging_diff.jpg" id="1_yfdqb"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_rigging_nor.jpg" id="2_bkaqu"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_rigging_arm.jpg" id="3_2jtnp"]
+
+[resource]
+albedo_texture = ExtResource("1_yfdqb")
+orm_texture = ExtResource("3_2jtnp")
+normal_enabled = true
+normal_texture = ExtResource("2_bkaqu")
+texture_filter = 5

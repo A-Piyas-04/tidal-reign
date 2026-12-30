@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff.jpg" id="1_ei53o"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor.jpg" id="2_6uk6v"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm.jpg" id="3_typur"]
+
+[resource]
+albedo_texture = ExtResource("1_ei53o")
+orm_texture = ExtResource("3_typur")
+normal_enabled = true
+normal_texture = ExtResource("2_6uk6v")
+texture_filter = 5

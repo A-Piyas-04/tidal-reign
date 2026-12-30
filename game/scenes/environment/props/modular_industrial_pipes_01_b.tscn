@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/modular_industrial_pipes_01_b.res" id="1_5htve"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mit8c"]
+size = Vector3(0.20710391, 1.9546397, 0.206321)
+
+[node name="ModularIndustrialPipes01B" type="StaticBody3D" unique_id=212635908]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=47115880]
+mesh = ExtResource("1_5htve")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1575978010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.97731984, 0)
+shape = SubResource("BoxShape3D_mit8c")

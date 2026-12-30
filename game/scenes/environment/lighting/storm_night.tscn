@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/level_lighting.gd" id="1"]
+[ext_resource type="Environment" path="res://resources/environments/storm_night.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/environment/storm_weather.gd" id="3"]
+
+[node name="StormNight" type="Node3D"]
+script = ExtResource("1")
+sun_heading = 160.0
+sun_elevation = 38.0
+picture_sun = 0.4678
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_color = Color(0.62, 0.78, 1.0, 1)
+light_energy = 0.5
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 90.0
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="FlashLight" type="DirectionalLight3D" parent="Weather"]
+visible = false
+light_color = Color(0.75, 0.85, 1, 1)
+light_specular = 0.4
+sky_mode = 1

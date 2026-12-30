@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/doorway_4x4.res" id="1_kqwlv"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wyinb"]
+points = PackedVector3Array(-2, 0, -0.25, -2, 0, 0.25, -2, 4, -0.25, -1.0999999, 0, -0.25, -1.0999999, 0, 0.25, -2, 4, 0.25, -1.0999999, 4, -0.25, -1.0999999, 4, 0.25)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yejw2"]
+points = PackedVector3Array(1.0999999, 0, -0.25, 1.0999999, 0, 0.25, 1.0999999, 4, -0.25, 2, 0, -0.25, 2, 0, 0.25, 1.0999999, 4, 0.25, 2, 4, -0.25, 2, 4, 0.25)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ec067"]
+points = PackedVector3Array(1.1, 4, 0.25, 1.1, 4, -0.25, -1.1, 4, 0.25, 1.1, 2.9, 0.25, 1.1, 2.9, -0.25, -1.1, 4, -0.25, -1.1, 2.9, 0.25, -1.1, 2.9, -0.25)
+
+[node name="Doorway4x4" type="StaticBody3D" unique_id=422005968]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=80163943]
+mesh = ExtResource("1_kqwlv")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=776681056]
+shape = SubResource("ConvexPolygonShape3D_wyinb")
+
+[node name="Collision2" type="CollisionShape3D" parent="." unique_id=1341035850]
+shape = SubResource("ConvexPolygonShape3D_yejw2")
+
+[node name="Collision3" type="CollisionShape3D" parent="." unique_id=1121216880]
+shape = SubResource("ConvexPolygonShape3D_ec067")

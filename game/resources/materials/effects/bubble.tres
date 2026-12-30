@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/soft_sprite.gdshader" id="1_16qhk"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/bubble.png" id="2_4lmf8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_16qhk")
+shader_parameter/sheet = null
+shader_parameter/facing_mode = null
+shader_parameter/play_sheet = null
+shader_parameter/albedo_texture = ExtResource("2_4lmf8")
+shader_parameter/soft_distance = 0.05
+shader_parameter/self_light = 0.35

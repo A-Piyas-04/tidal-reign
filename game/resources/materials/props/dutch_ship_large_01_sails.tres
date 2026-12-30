@@ -1,0 +1,16 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_sails_diff.jpg" id="1_hgq0w"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_sails_nor.jpg" id="2_cltwb"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_sails_arm.jpg" id="3_lf8uu"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.4
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_hgq0w")
+orm_texture = ExtResource("3_lf8uu")
+normal_enabled = true
+normal_texture = ExtResource("2_cltwb")
+texture_filter = 5

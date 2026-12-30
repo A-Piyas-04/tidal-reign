@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/caged_hanging_light/caged_hanging_light_diff.jpg" id="1_mohqk"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/caged_hanging_light/caged_hanging_light_emissive.jpg" id="2_2yi6y"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/caged_hanging_light/caged_hanging_light_nor.jpg" id="3_078oq"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/caged_hanging_light/caged_hanging_light_arm.jpg" id="4_um0g2"]
+
+[resource]
+albedo_texture = ExtResource("1_mohqk")
+orm_texture = ExtResource("4_um0g2")
+emission_enabled = true
+emission_texture = ExtResource("2_2yi6y")
+normal_enabled = true
+normal_texture = ExtResource("3_078oq")
+texture_filter = 5

@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/one_shot_effect.gd" id="1_aolxq"]
+[ext_resource type="Material" path="res://resources/materials/effects/shock.tres" id="2_ig3vi"]
+[ext_resource type="Script" path="res://scripts/effects/effect_shape.gd" id="3_bokco"]
+[ext_resource type="Material" path="res://resources/materials/effects/sheet_power.tres" id="4_h8ijr"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/effect_tube.res" id="5_1fdu8"]
+[ext_resource type="Material" path="res://resources/materials/effects/power_ring.tres" id="6_8g0ni"]
+[ext_resource type="Material" path="res://resources/materials/effects/bubble.tres" id="7_bso2g"]
+[ext_resource type="Material" path="res://resources/materials/effects/glow_streak.tres" id="8_wwgj1"]
+[ext_resource type="Material" path="res://resources/materials/effects/mist.tres" id="9_s1lqk"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_53xti"]
+size = Vector2(2.8, 2.8)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wo0ob"]
+size = Vector2(2.2, 2.2)
+
+[sub_resource type="Gradient" id="Gradient_xaquo"]
+offsets = PackedFloat32Array(0, 0.05, 0.6, 1)
+colors = PackedColorArray(0.88, 0.98, 1, 0, 0.88, 0.98, 1, 0.8, 0.88, 0.98, 1, 0.8, 0.88, 0.98, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_igkem"]
+gradient = SubResource("Gradient_xaquo")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8kw8m"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.25
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 24.0
+initial_velocity_min = 2.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, 0, 0)
+damping_min = 6.0
+damping_max = 7.8
+scale_min = 0.02
+scale_max = 0.08
+color_ramp = SubResource("GradientTexture1D_igkem")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_c8nql"]
+
+[sub_resource type="Gradient" id="Gradient_pbef5"]
+offsets = PackedFloat32Array(0, 0.001, 0.3, 1)
+colors = PackedColorArray(0.25, 0.85, 1, 1, 0.25, 0.85, 1, 1, 0.25, 0.85, 1, 1, 0.25, 0.85, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_l88mm"]
+gradient = SubResource("Gradient_pbef5")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wirai"]
+lifetime_randomness = 0.35
+emission_shape = 1
+emission_sphere_radius = 0.3
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 18.0
+initial_velocity_min = 5.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, 0, 0)
+damping_min = 10.0
+damping_max = 13.0
+color_ramp = SubResource("GradientTexture1D_l88mm")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_lidu1"]
+size = Vector2(0.03, 0.8)
+
+[sub_resource type="Gradient" id="Gradient_snadx"]
+offsets = PackedFloat32Array(0, 0.08, 0.3, 1)
+colors = PackedColorArray(0.9, 0.96, 1, 0, 0.9, 0.96, 1, 0.28, 0.9, 0.96, 1, 0.28, 0.9, 0.96, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_034ui"]
+gradient = SubResource("Gradient_snadx")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_ffl4c"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_0lxei"]
+curve = SubResource("Curve_ffl4c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tu4w5"]
+lifetime_randomness = 0.35
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+damping_min = 2.0
+damping_max = 2.6
+scale_min = 0.6
+scale_curve = SubResource("CurveTexture_0lxei")
+color_ramp = SubResource("GradientTexture1D_034ui")
+anim_offset_max = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_m8emx"]
+
+[node name="DashBurst" type="Node3D" unique_id=1692432486]
+script = ExtResource("1_aolxq")
+duration = 1.2
+
+[node name="Shock" type="MeshInstance3D" parent="." unique_id=891331942]
+visible = false
+material_override = ExtResource("2_ig3vi")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_53xti")
+script = ExtResource("3_bokco")
+life = 0.3
+
+[node name="Jet" type="MeshInstance3D" parent="." unique_id=782510736]
+visible = false
+material_override = ExtResource("4_h8ijr")
+cast_shadow = 0
+custom_aabb = AABB(-4, -1, -4, 8, 6, 8)
+instance_shader_parameters/seed = 0.0
+mesh = ExtResource("5_1fdu8")
+script = ExtResource("3_bokco")
+life = 0.4
+
+[node name="Pressure" type="MeshInstance3D" parent="." unique_id=1519186702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = ExtResource("6_8g0ni")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_wo0ob")
+script = ExtResource("3_bokco")
+life = 0.35
+
+[node name="Bubbles" type="GPUParticles3D" parent="." unique_id=1201494192]
+material_override = ExtResource("7_bso2g")
+cast_shadow = 0
+emitting = false
+amount = 60
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_8kw8m")
+draw_pass_1 = SubResource("QuadMesh_c8nql")
+
+[node name="Streaks" type="GPUParticles3D" parent="." unique_id=1766829602]
+material_override = ExtResource("8_wwgj1")
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 0.25
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_wirai")
+draw_pass_1 = SubResource("QuadMesh_lidu1")
+
+[node name="Mist" type="GPUParticles3D" parent="." unique_id=793361168]
+material_override = ExtResource("9_s1lqk")
+cast_shadow = 0
+emitting = false
+amount = 6
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.95
+randomness = 0.3
+fixed_fps = 60
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+process_material = SubResource("ParticleProcessMaterial_tu4w5")
+draw_pass_1 = SubResource("QuadMesh_m8emx")

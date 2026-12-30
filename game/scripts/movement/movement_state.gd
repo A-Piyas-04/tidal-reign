@@ -2,7 +2,7 @@ class_name MovementState
 extends RefCounted
 ## One way of moving. A state decides when it ends and how velocity changes.
 
-enum Id { GROUND, AIR, SURFACE, UNDERWATER }
+enum Id { GROUND, AIR, SURFACE, UNDERWATER, SURF, DASH, DISABLED }
 
 var id: Id
 var player: Player
@@ -26,6 +26,10 @@ func next_state() -> Id:
 
 func physics_update(_delta: float) -> void:
 	pass
+
+
+func _wants_surf() -> bool:
+	return player.input.sprint_held and player.input.move != Vector2.ZERO and player.can_sprint()
 
 
 func _planar_velocity() -> Vector3:

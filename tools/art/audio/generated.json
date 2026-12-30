@@ -1,0 +1,1009 @@
+{
+ "footstep_sand": {
+  "prompt": "Slow separate footsteps on damp beach sand, soft gritty crunch, close-mic, dry, no background",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "roX3GZjQX0lJXPbfcRbN",
+   "8ACHRI5RUoTOq0uflRHx",
+   "tUKTMc0WfK9azesfo09p",
+   "M6fNlg8G7CVwt7xrAhj0"
+  ]
+ },
+ "boss_roar": {
+  "prompt": "Colossal sea leviathan roar, immense low guttural bellow with whale-like harmonics, long decay",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "UVZpYQboGLjhhW6xYNVp",
+   "4W7vtR7fAbzFoqgavw3p",
+   "r6al0BPswiwD4R9aU8iU",
+   "7vYpuC8kgNsDWdl26JWz"
+  ]
+ },
+ "surf_loop": {
+  "prompt": "Fast rushing water spray and foam at high speed, steady rushing hiss of a wake, close",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "y1zTY0ia6q7ewlACee52",
+   "x7asC4tII4Kwlo01ntlB",
+   "xKA3FUuuqNHeWOt1fbPA",
+   "CUMDICaNyOJrZk20cxjx"
+  ]
+ },
+ "footstep_rock": {
+  "prompt": "Slow separate footsteps on solid rock, light rubber soles, short gritty scuffs, close-mic, dry, no background",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "xU2tzqm0avr0b1AezheI",
+   "9KbsUoUfvxIO2aTvyOMH",
+   "drmzIXXnmP7RTr44Wzho",
+   "bwqR0bw9UzgyJwjM9eca"
+  ]
+ },
+ "footstep_metal": {
+  "prompt": "Slow separate footsteps on a metal grating walkway, light boots, hollow metallic ring, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "GHzCvCJms9BYEyskPe2j",
+   "luMG6QmDxrZCZAMFGkFD",
+   "XhCBqJY3WT1EsyxUr3Dk",
+   "X3UelbPevlOmiQCbUsbr"
+  ]
+ },
+ "footstep_wood": {
+  "prompt": "Slow separate footsteps on old wooden dock planks, hollow wood knock, slight creak, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "DBSK8V4PeWLKY5BfDv4n",
+   "mQGlb6j5OBesS4rvpfIM",
+   "DGJRqEY1Wi7t4YINBBA5",
+   "uDQ67cuVSN8W3sR75bPj"
+  ]
+ },
+ "footstep_wade": {
+  "prompt": "Slow separate steps wading through shin-deep water, soft slosh and trickle on each step, close-mic",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "KiwwI0XyE1yhrYfeUzan",
+   "IWADYXi7g45FY7iVXYiT",
+   "qIDyFvT0cVvSfYQxNvBR",
+   "1NI7MT4Oik4dKNnqZzbS"
+  ]
+ },
+ "jump": {
+  "prompt": "Athletic jump takeoff, quick foot push and wet fabric flutter, short, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "SJhCeu7tBkKee2YDVbO2",
+   "kxS55kcXh7v9Et6UQxa2",
+   "yTUxuVkEHn9o7PQYNIxA",
+   "VuHKUCq3cWusFXnbAdgp"
+  ]
+ },
+ "land_soft": {
+  "prompt": "Person landing softly on both feet on gritty ground, short dull thud, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "nV1kXjPn1S7NX1P1Vny1",
+   "OP0QLiEwlf43c5Uz0ZNY",
+   "jA0Ms3hq7dtN7aCkXXas",
+   "1BLqqDAS5iEnxsHQham6"
+  ]
+ },
+ "land_hard": {
+  "prompt": "Heavy body landing hard from a height, deep thud with scattered grit and gear rattle, close-mic",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "nGf30j7WybIP4DcKZHNQ",
+   "4I4Gfmz453HXc93MkMXx",
+   "PUlwMISWxSKBgOuLenky",
+   "ItShqNkhrSLIzlN4Sbe4"
+  ]
+ },
+ "water_enter_light": {
+  "prompt": "Small light splash, a person slipping into calm water, gentle plop and ripples, close",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "OxflQ1oxhDwegSDvJ1Fq",
+   "rDn9QfgZ38fKKuuk1FbG",
+   "gIS6gb3Vk7It0y0UTFmq",
+   "xXWwlzelrhl6hkGcAnVi"
+  ]
+ },
+ "water_enter_heavy": {
+  "prompt": "Huge high-speed plunge into deep water, explosive heavy splash, deep boom and falling spray",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "2P3NTjCFwcVdvvQicl6f",
+   "HHGE3UkMErlliHP4tTeH",
+   "viGUS8U4LjyWMnmbYafr",
+   "Lzqq8va43GegVqFnbdc2"
+  ]
+ },
+ "water_exit": {
+  "prompt": "Person bursting up out of water, quick surge then water streaming off and dripping, close",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "ODTH66M86ptPbb7ATEWa",
+   "ua9F9qkNu8r6kBx3zW12",
+   "QzPXFgG0UhobMHdYTKVN",
+   "AkNGkNBFMbJKXH6cBrLI"
+  ]
+ },
+ "surf_start": {
+  "prompt": "Sudden powerful surge of water accelerating away, tearing rush of spray building fast",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "ib26wLgux0HpKYfvLEkg",
+   "es8foPLXRvDsHISb2QSg",
+   "jDXiWqU0L02FzxJOcxbp",
+   "pcIBgmSDsyxefntVmcwy"
+  ]
+ },
+ "swim_stroke": {
+  "prompt": "Single underwater swim stroke, muffled soft whoosh of displaced water with a few small bubbles, heard underwater",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "lep60u6a31EdapRUthKD",
+   "RtNnrKXNQzZEwfSrmujc",
+   "RqXgNnirakYUt2OhwqpN",
+   "8ureIVMSzRS4trPmd86I"
+  ]
+ },
+ "swim_fast_loop": {
+  "prompt": "Moving fast underwater, muffled rushing water flow past the ears with trailing bubbles, steady, heard underwater",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "qJ0da9GtZe00XUHlpGqP",
+   "BwY6GDQpJZ2mg79QGHUY",
+   "b33x26vWU0cFQJk6p2Ox",
+   "gIztWFloTRiJCpZK3Zcn"
+  ]
+ },
+ "dash": {
+  "prompt": "Underwater burst of speed, punchy deep whoomp then a rush of bubbles, heard underwater",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "ZVOFf3oLJ8r0KhmqfXDE",
+   "SNtaBksU56goSoQYajFS",
+   "rkLyurD7F8WLsG2owEXj",
+   "ZurpSOfvD0tVNfzBF1qn"
+  ]
+ },
+ "launch": {
+  "prompt": "Geyser blast shooting straight up from the sea, deep pressurised boom, roaring water column, spray raining down",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Tj0jV3ckDIDFck2YNwft",
+   "IOZFfUxHTzBq1qzC8mE6",
+   "jHL5x8luUxIrNMRtunz0",
+   "kfHGnXMLtgZghkw9izgX"
+  ]
+ },
+ "grunt_female": {
+  "prompt": "Short pained grunt of a young woman taking a hit, restrained, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "zY63FCIVGNeJmdrZncSK",
+   "2GITlNWilc7HmKtpgMfu",
+   "F9Q7OFrv8OzKhMiAMKKj",
+   "Do3Um0jpIsV6aavZ836o"
+  ]
+ },
+ "grunt_male": {
+  "prompt": "Short pained grunt of a young man taking a hit, restrained, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "WQcPzytYhO0lMPl4S1qv",
+   "N0touaLRnotf5TUYy3Kv",
+   "4jXaKJos0p1J4dKJNWxP",
+   "C65072kLMzYDJ1V0wtvt"
+  ]
+ },
+ "cry_female": {
+  "prompt": "Young woman cries out in pain from a heavy blow, winded gasp, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Q9N45OQstBmDhEhIdrqi",
+   "XaWcYDMwJYG8DGIW7igT",
+   "k5OE4nMIlNx5ci2aMZXG",
+   "3HPhPEWNWVEe3ZuzJSs2"
+  ]
+ },
+ "cry_male": {
+  "prompt": "Young man cries out in pain from a heavy blow, winded gasp, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "qMGJ1Y5OBFtxViNPEFrR",
+   "9W6BLtf5ABscGtJhOrd1",
+   "fB5ug77toGi7f8KufLRz",
+   "itgNpJwaXumtVtoSJgSq"
+  ]
+ },
+ "death_female": {
+  "prompt": "Last fading breath of an exhausted young woman, weak groan and long exhale, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Ss7R0nXamGZQizdOwzK9",
+   "076Jav4aFiQmFhIUJeRu",
+   "kbhrQmBkoy83gcjnnIzI",
+   "1W2Qli4AvYAtvdHl9Clm"
+  ]
+ },
+ "death_male": {
+  "prompt": "Last fading breath of an exhausted young man, weak groan and long exhale, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "BDyolF4dwm5IbRGrqtv8",
+   "ReWczzHhwZRyparPJpSw",
+   "4pOPrVIJlwZ4I7WbDPZ6",
+   "ietsNjS9yNmDjsvC2tmo"
+  ]
+ },
+ "body_punch": {
+  "prompt": "Blunt punch into a body wearing wet fabric, solid low thump, close-mic, dry",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "pbCE55bVDZ0VHEbisbZ1",
+   "Km5VYgZMsIRqWECgX6RF",
+   "cEMAwY7FttJQpC3jIrXu",
+   "YUlVLGeykTPTU3aUSHOh"
+  ]
+ },
+ "heal_shimmer": {
+  "prompt": "Gentle healing water shimmer, soft swirl of tiny droplets and airy glassy sparkle rising",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "tunFmin2ZCnRb93JwR4V",
+   "SrxR5fktA3sEjO4dp46c",
+   "536wwVZ62IZIr2dGvRE3",
+   "OmVjcRqE4zy85JRuP9Xl"
+  ]
+ },
+ "droplet": {
+  "prompt": "Single water droplet falling into a deep still pool, clear round plink, close-mic",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "odT4TFi8DRmaVtHXyQIB",
+   "7ILt4yGvW4h97lAYGgVa",
+   "1PK0whah2UIOX0UXEF4Y",
+   "AqcphyIWaJ4xlKuYu2PA"
+  ]
+ },
+ "hydro_shot_fire": {
+  "prompt": "Pressurised water bolt fired, sharp punchy burst with a wet snap and short hissing jet tail",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "vIYV3SBdzftWqIRZQTlz",
+   "uTGKzeXE9C291OHrHDFd",
+   "RAO1MTOlRebwaAnNabLB",
+   "SDRaEW0oh45DX2ug5BzV"
+  ]
+ },
+ "hydro_shot_impact": {
+  "prompt": "Dense ball of water slamming into a body, heavy wet smack and short spatter",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "N2RAC4Tb7i9Q6dyih2sG",
+   "LzHKBIoRO3dX008vXynA",
+   "rW9q82d5xpgnAFqY4L5Z",
+   "dUzzvbqDjOiGwDbto9q1"
+  ]
+ },
+ "hydro_shot_impact_armor": {
+  "prompt": "High pressure water blast hitting a thick steel plate, loud metallic clang with wet spray",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "2M4SZHhKfolj09d1sTj6",
+   "mcPQejqsrpxgBU1ijjA7",
+   "BUtDWMaRmgDv3DIrc74H",
+   "JdZesllcAS1N2jlckC5v"
+  ]
+ },
+ "blade_swing": {
+  "prompt": "Fast slicing whoosh of a thin blade of water through air, liquid edge, short",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "kZjkxJrHftNtw8GeG6Fd",
+   "oO17hs2OHbt6nytKyjUW",
+   "bJQfKhZhk91whvrmYH4a",
+   "1ThiGH6CYss8cU7Kppn4"
+  ]
+ },
+ "blade_hit_flesh": {
+  "prompt": "Sword slash cutting into soft wet flesh, meaty slice, short, close-mic",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "hufcRyEnq0UpuFBbzeks",
+   "hoMsElx5gDCe8cDzytkq",
+   "KorB3KueGr3YYOTm1c4L",
+   "R0n3jIJObt3PLuqVA9xO"
+  ]
+ },
+ "blade_hit_armor": {
+  "prompt": "Blade scraping hard across body armour, bright metallic screech and clank, short, close-mic",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "IlopTplPBQcxijT5T3zX",
+   "CLZbpZqFmDobCIkE8Zkz",
+   "G19g0AJlmoKZkcBf4f6K",
+   "CJmVqWGmywBsZBwEDUDx"
+  ]
+ },
+ "shield_up": {
+  "prompt": "Water sweeping up into a taut resonant dome, swirling rush ending in a deep glassy hum",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "jlNaX8ZyfAiystAI4WKZ",
+   "fKqOUluXE0MLXZmYpAeR",
+   "dGE23v0Loq86JwYfpmje",
+   "OoyhBWk57fdXvKmfHtfU"
+  ]
+ },
+ "shield_loop": {
+  "prompt": "Steady deep resonant hum inside a curtain of flowing water, soft liquid shimmer, constant",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "7YVNInKQfQRS2BDgyeXu",
+   "VAiX2RvfaOfjtqxNQl3g",
+   "vFPTl1nkzinwOp07IMUE",
+   "wRmrZBl9mOnydY1eFW8U"
+  ]
+ },
+ "shield_block": {
+  "prompt": "Impact absorbed by a thick wall of water, deep dull wobbling thud with resonant liquid ripple",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "CVzGV8K122hZqR3iw4TR",
+   "P9HfhpjD7Q2Izd6PfB5u",
+   "A1BFUvIWC23cu9Iegfmm",
+   "aMt3I6UeUPDlb5AYLJOC"
+  ]
+ },
+ "shield_break": {
+  "prompt": "Glassy water barrier shattering, violent crack then a heavy sheet of water collapsing onto the ground",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "2frAorbyU2ema3HPP14q",
+   "aBT7ukwiJMAvkSpfvXFS",
+   "UY0qpuSYdOdbQa463peX",
+   "UKOOXTFimN3pK1FVnt6j"
+  ]
+ },
+ "shield_down": {
+  "prompt": "Curtain of water gently falling and splattering onto the ground, then stopping",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "ENGtN3rdDHsg0EKgDbP6",
+   "znSrVYDGvjx2YtdXdVAE",
+   "ndXNMuknIp7fXVPypNBo",
+   "tlu81Z5dx1ef2TTCwxcd"
+  ]
+ },
+ "vortex_cast": {
+  "prompt": "Whirlpool forming suddenly, deep sucking inrush of water spinning faster with a low growl",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "9APsHh0RPt53oYvYNb9p",
+   "n4MdJrZeXkr2Po7dBGwW",
+   "b2DJ0U3Md3ipj7g4dryw",
+   "JEZP2hJSyC3uK4umTRxs"
+  ]
+ },
+ "vortex_loop": {
+  "prompt": "Powerful spinning whirlpool, circular churning roar of water with deep low rumble, constant",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "kD0AUeSgUcHGgMDqK7cg",
+   "cOdokOMDmxkQpWv76hKK",
+   "31JFREg13NS5WWZIH1RS",
+   "hmE2W7HNkRfvgryspZPu"
+  ]
+ },
+ "vortex_end": {
+  "prompt": "Whirlpool collapsing, implosive deep whoomp then water crashing outward and settling",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Poc8uyEYO68Uz861what",
+   "bsJBQRKp1ceRqrpuHuGK",
+   "MZRn1Rg90sU5rcd2ACRn",
+   "uv58v4Ph968qtpnbajSn"
+  ]
+ },
+ "grasp_cast": {
+  "prompt": "Whip of water lashing out and wrapping tight around something, liquid crack then squelching grip",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Wwiq9vhWMs0855dpWnpv",
+   "NeMivJ301FiK8Spc4hpV",
+   "ZowtU8QeRayym9ac6ALa",
+   "g0GGHzNE7gTTuKV0qd2z"
+  ]
+ },
+ "grasp_loop": {
+  "prompt": "Taut rope of water under strain, tense gurgling squeeze with low throbbing pressure, constant",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "e6Rwpl7B2fO62XaVFCt6",
+   "7p7j5hKjtgKGVHS29JUX",
+   "GBGd463MRIkXVhWpNreb",
+   "ykN8Q1MgFq2nEmokAzjq"
+  ]
+ },
+ "grasp_throw": {
+  "prompt": "Heavy object hurled by a surge of water, big low whoosh with a bursting splash at the start",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "BcvmTfE53wEgxdEZfyJf",
+   "pnbfdjqyEvNOfFRbRMlB",
+   "zRx2RofoLusLsxGgUxMl",
+   "VleZ08bYLaBFtvdbxHK3"
+  ]
+ },
+ "unlock_swell": {
+  "prompt": "Ancient sea magic awakening, deep underwater swell rising into shimmering glassy resonance and airy choir tone",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "qUIIbiijFAPiM0PGa0Ue",
+   "0Vur3W5zErRqSVuVwlgS",
+   "7mH2ikK0Wjj7evN0q5Mz",
+   "BiZfQm1YrYnHopSA2jPG"
+  ]
+ },
+ "razorfin_idle": {
+  "prompt": "Small aggressive sea predator idling, low throaty clicks and wet rattling hiss, close",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "3g9iEL71dDFTzfolrHOI",
+   "Cgl4C0vFwfts3z5T9Tia",
+   "uCyVxu03DObM4cZ64egL",
+   "6Yqu5R5biSPk9kKqanEA"
+  ]
+ },
+ "razorfin_charge": {
+  "prompt": "Sea predator charging, rising raspy screech with fast rushing water",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "kMbQGbUnrFH9mk41z5WK",
+   "T3keteEunyYhlWC0fsSN",
+   "aUVcPiMyn8H9MllZETlr",
+   "nUGdPra7vrJrJOdMntGi"
+  ]
+ },
+ "razorfin_bite": {
+  "prompt": "Toothy fish jaws snapping shut, sharp bony clack with a wet crunch, short",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "uGn5enBGEffXgMBrEQNh",
+   "PAZ30DWPTcoWjME1xTLc",
+   "DGkPMfyidLs885bdWU9C",
+   "6xdjum1jZzxgR4t0UXM9"
+  ]
+ },
+ "razorfin_hurt": {
+  "prompt": "Small sea monster yelp of pain, short raspy squeal, wet",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "W6CFVAV9xca6skHcQ9rK",
+   "nKTR7F9JcvgTLlz7sFLl",
+   "rPC6ZPd4U5t7eDjSw3S5",
+   "oF7suCBd9VcXnYGpMdoT"
+  ]
+ },
+ "razorfin_death": {
+  "prompt": "Small sea monster dying, falling raspy shriek fading into bubbling gurgle",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "vFj7ksLsaT3Ns7cWI7xp",
+   "woIIUjiZBErJREuIieKZ",
+   "v0htqZZm3l066lWDAVva",
+   "AAAwcUpHZ5Irt2EQQqpo"
+  ]
+ },
+ "rifle_fire": {
+  "prompt": "Single assault rifle gunshot, hard crack with punchy low end and short outdoor tail",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Ga1p8ZsNg044rfxiS0ir",
+   "0RgEoaw1OdJX0xjJXiM0",
+   "TqkMOm0i9hHdw9ePB0ex",
+   "9x1ptWQimMAmkCuq5wNJ"
+  ]
+ },
+ "bullet_impact": {
+  "prompt": "Bullet striking concrete, sharp crack with stone chips and brief ricochet, short",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "N9uGySkBQQK45d5fkhCC",
+   "1EWvBgCM2u9QZ46050AT",
+   "KhacDlqr7gu3mo6xDFpk",
+   "3GhYX1g6F6SZL64bXE7I"
+  ]
+ },
+ "bullet_whiz": {
+  "prompt": "Bullet whizzing past the ear, supersonic snap and zipping air, very short",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "8web94JpIlRoB3FPbEHH",
+   "Dq0cU054w0GdnHxJ5jjC",
+   "4Q2XRDpRgpSh360iEjBr",
+   "66nQcDitDxL4TKIhx1bZ"
+  ]
+ },
+ "operative_alert": {
+  "prompt": "Gruff male soldier shouts a short surprised warning, \"Hey!\", slightly muffled by a helmet",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "dIfBDXiaSi3uJ6QMfFWJ",
+   "AOyHa33J4rQwpdkl9gXJ",
+   "mK1niKVABzF9vaML2P5H",
+   "YWwvdSVBY9hbyViEkUog"
+  ]
+ },
+ "operative_hurt": {
+  "prompt": "Gruff male soldier short grunt of pain from an impact, slightly muffled by a helmet",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Smqg2komJInJUeexTLnd",
+   "M9uq9wRFhwIDn65qqlSl",
+   "tNH1RweDcfUZbL0zdgW9",
+   "Ev7LHt6HuTuO8zQWJQHL"
+  ]
+ },
+ "operative_death": {
+  "prompt": "Gruff male soldier defeated, choked groan then an armoured body collapsing with gear clatter",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "WvBRljzOq1XzeRugHJne",
+   "gVHSZQaIuFoVsWnbl6dP",
+   "VhEY7AdYIOPxItVcqZvx",
+   "KfM71FG6rivYiyiKLUdl"
+  ]
+ },
+ "drone_hum_loop": {
+  "prompt": "Hovering security drone, low electric rotor hum with faint servo whine, constant, close",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "08WnCcX9epaLffg02Z8h",
+   "jLnaHn7fry2pBs8zH8k0",
+   "rhbSWEOETJUuWOoElasR",
+   "jBw93Mhk4Tap720C06AI"
+  ]
+ },
+ "drone_alert": {
+  "prompt": "Security robot spotting a target, quick rising servo chirp and mechanical click, threatening",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "2CiBca5SiIJLn4Qtai6c",
+   "b3Ah4YnOggGAemh0NlIa",
+   "YidQhekzKIo5aMSw4nz3",
+   "H6YXNZFDLbI93PcerN8z"
+  ]
+ },
+ "drone_charge": {
+  "prompt": "Electric weapon charging up, rising crackling capacitor whine",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "KfX0WQoINB4aizYiBUy1",
+   "QKXZQLw3qpjU2ZgJtFze",
+   "yIrQsv55FBKFbnxxt3Sz",
+   "1a6NWeN9wM40AOMcEiE8"
+  ]
+ },
+ "drone_fire": {
+  "prompt": "Electric arc bolt discharged, sharp crackling zap with punchy snap",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "UzZptjbJnPDMMdWjZEc6",
+   "KHdM5k428OWYoB56iAqD",
+   "SRdV4jyHdn7InGBGw8mi",
+   "CpR5oqMesA8VEakdQnyn"
+  ]
+ },
+ "drone_hurt": {
+  "prompt": "Metal robot casing struck, hollow dent with electrical sparks fizzing",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "HeF7rwgr1pRSSTxXQY3t",
+   "kqHFTSHgwQiotQnS8Ewu",
+   "0h0WkVcKKRYwySzoXQ8z",
+   "HTt641P1q243wVtpgTK3"
+  ]
+ },
+ "drone_explode": {
+  "prompt": "Small machine exploding, compact blast with metal shrapnel clattering and electric fizz",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "qyZhrsSxnED645cl8CVC",
+   "Kw2ejvtmT1DEmRO3lov9",
+   "o8fm34RcS4ZMN4lBz9hJ",
+   "Zgw9yfLD42Pejg5yxCJ4"
+  ]
+ },
+ "boss_lunge_warn": {
+  "prompt": "Gigantic sea monster drawing back to strike, deep rising growl and huge inhaling rush of water",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "dXcw0nMqR2eCNwXLWLmm",
+   "s30pFv5NNzFY5Dw7gO6y",
+   "YtNCuheSQM3b3oPT2GEt",
+   "h4y2nok9bH8uKzVKeWL3"
+  ]
+ },
+ "boss_lunge": {
+  "prompt": "Enormous creature hurtling past underwater, massive low rush and pressure wave with a snarl",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "mKxs0MYvkYAR67eteMx9",
+   "CtpHlvuGY8XzxaItwaXA",
+   "mGGAib8VFbrzflZAsPTj",
+   "2DB5BsSpy3khIQkk7dR1"
+  ]
+ },
+ "boss_bite": {
+  "prompt": "Gigantic jaws slamming shut, deep bone-crunching boom with grinding teeth",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "gMhWiuUiKHFqQ8Eww7KE",
+   "i4N93tM2iwOTTXjQWVk6",
+   "MD3l9bCvSMS3lYsiouYD",
+   "rrR8RCwepoJdQ8Yxyebs"
+  ]
+ },
+ "boss_tail_warn": {
+  "prompt": "Huge muscular body coiling, stretching leathery creak with a low whale groan rising",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "MKc5gJnxY2TuV6mlUTJr",
+   "mRmbmm1flUEhTQ71t3Z2",
+   "bnkGf7ieYUA6fDSziBfe",
+   "X6AITM1Zt0Rg9m1UoI16"
+  ]
+ },
+ "boss_tail": {
+  "prompt": "Gigantic tail sweeping through water, immense slow whoosh ending in a crushing impact on stone",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "bqkA5b7ObZ589aFkrei5",
+   "wSELUJqFYMMLcrOphclf",
+   "xot6zaXRDeYiMFZhRM5Q",
+   "h14ZeEVdehvkeVjxP3nH"
+  ]
+ },
+ "boss_orb_fire": {
+  "prompt": "Whale-like sonic pulse launched, resonant booming chirp dropping in pitch with watery echo",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "D5M5ll3zJbPVYHA1Eqhh",
+   "8ts2BvbLWHqWDM2m5Rar",
+   "PPLvSlamlCyJWrfhdxAE",
+   "ev1Pt2SzCFGozNmW3xrM"
+  ]
+ },
+ "boss_orb_burst": {
+  "prompt": "Underwater sonic burst, muffled concussive boom with ringing pressure wave and bubbles",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "vihDtQKrGc5DCDSJmYdH",
+   "iiARo8Pw8YabHc3ZvIlw",
+   "sOZvPd4OSFHQeJkWqShT",
+   "DaDFDaokkjzaX5km1fIP"
+  ]
+ },
+ "boss_beam_warn": {
+  "prompt": "Giant creature gathering a screaming resonance, dissonant whale cry and metal howl rising to breaking point",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "XTWTYmY3nxDbzIziDosF",
+   "vrHFMn2c1chdPDyTJsOZ",
+   "D7XZmlSp5qETOHM46O7g",
+   "qbMM6jKvJp4plOnNFwFh"
+  ]
+ },
+ "boss_beam_loop": {
+  "prompt": "Continuous devastating sonic beam underwater, roaring harsh resonant drone with grinding low vibration, constant",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "bqAn7GWmatpuDuORnuJE",
+   "2v9qKS6A2sLFbSBsfqSw",
+   "0a16bOILUogSFQ7pOvUE",
+   "ap7EDPxmgTOLKteO07sh"
+  ]
+ },
+ "boss_stunned": {
+  "prompt": "Gigantic whale-like creature dazed, weak wavering low moan drifting downward",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "PODyA8Cn9Q0sLnwk9A8s",
+   "XuSlzn9v4PSEoWP8mBCY",
+   "cb0FMrkBQC9LAF7eqO2t",
+   "10Ciy1aDOosWqpfUyDVU"
+  ]
+ },
+ "boss_hurt": {
+  "prompt": "Gigantic sea creature cry of pain, short deep bellow with raw high overtone",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "LBCPpcaoblfImC5KWZCP",
+   "pPKUpGHhA2fRtW6iTt08",
+   "8RZcwkPaOumhyiyM3wk1",
+   "XXVxiR5dDELLZmDr7WOU"
+  ]
+ },
+ "boss_pylon_break": {
+  "prompt": "Huge steel machine pylon snapping apart, violent metal tear, electrical discharge and heavy debris",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "xPHoHDybRPbI758uREKo",
+   "wxaEyn6RjCziRr03zAif",
+   "tT0KsGXgmvL4ix9nf7OU",
+   "wWFOYINaomPCU0J0jabZ"
+  ]
+ },
+ "boss_phase": {
+  "prompt": "Enraged leviathan scream, enormous layered roar rising in fury, shaking the deep, long tail",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "3bnFcCfYNi5HdzJHREXH",
+   "BExT47Jr3dIdAB9KgVHm",
+   "hEMs36hArjWt2jgDXKrb",
+   "GurIyIFYQjbSp9xZ5APV"
+  ]
+ },
+ "boss_freed": {
+  "prompt": "Peaceful giant whale song, long gentle melodic calls, relieved and free, vast deep ocean echo",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "R54vxNczs1Vw79SiWHfu",
+   "iyaavjuwUazyf9G7h1vx",
+   "4uLXP9fFEDkYc8RWRGuv",
+   "2aMBj6yzugSBYHMdPuzl"
+  ]
+ },
+ "beacon_loop": {
+  "prompt": "Industrial sea beacon, slow heavy pulsing electromagnetic throb with resonant metal hum, constant",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "73m35xN0nLjdKOjW3ETO",
+   "PTr4E0VPyJtOciqO9wiQ",
+   "33KhTkccjiDJuQvm425n",
+   "x6xUblqGEvyJxO0M4qLn"
+  ]
+ },
+ "beacon_shutdown": {
+  "prompt": "Large industrial generator powering down, falling hum winding to a stop with a final heavy clunk",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "ho1AkkQAjdpVL5CY479Z",
+   "gy0IrgexdII8Aw6ynuUz",
+   "FCBRdi18mpppOlJTMaN1",
+   "MGEJMt75KId1J5rgvZWN"
+  ]
+ },
+ "door_open": {
+  "prompt": "Heavy steel bulkhead door unlocking and sliding open, hydraulic hiss and grinding rail",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "TcY1INHqtHtOt7BLIwSx",
+   "WmOK9A2rQPA793P61mI9",
+   "RssZopBaZKYhhbIqN2cC",
+   "oDCz82QaTOHxSyKWvYDi"
+  ]
+ },
+ "door_close": {
+  "prompt": "Heavy steel bulkhead door sliding shut, grinding rail then a deep booming slam and lock clank",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "1mNmpjCacHMXdJ1shuhI",
+   "h8yx7yi1TrWD0QjWidwX",
+   "cLJ1xwrdGQ4JGS94KW0v",
+   "0phVHZxkxr7m6EV8qKJy"
+  ]
+ },
+ "valve_turn": {
+  "prompt": "Large rusty valve wheel being turned, squealing metal creaks and a pipe pressure release",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "OUq7r5yCCeQFA7xmqUCM",
+   "APbjQ2jD4ZwoHxaynumY",
+   "Of9b0fXS5Jku1ywzXuHA",
+   "f61MAnmtxzieWb0YtIEU"
+  ]
+ },
+ "lever_pull": {
+  "prompt": "Heavy industrial breaker lever pulled, solid mechanical clunk with an electric thump",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "jxSS5GUzWR4kRG27UN67",
+   "9GUPZHEkQ3w2Tqnvl93T",
+   "d203wsxQlTboi6LEb9cw",
+   "Tt5nvl4VFGrDX8tUONfZ"
+  ]
+ },
+ "explosion": {
+  "prompt": "Large explosion, deep powerful blast with rolling low rumble and falling debris",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "0OfneQcHvMokcu4cMmVh",
+   "yGUT9xIMhEnCyVy81PWA",
+   "ozlFJt4FVRkY4O4k1Zq1",
+   "QKODG24fIMQtjKM4AbIo"
+  ]
+ },
+ "metal_groan": {
+  "prompt": "Ship hull groaning under pressure, long deep metal moan with stressed creaks, echoing",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "jWRDXgYnmghudVM8X6hb",
+   "4UBblPFDCQVg9J5TGGvh",
+   "pBqUxDjG3jBJbe654bnd",
+   "hy1ocsv3vQXaLwc2Yvzd"
+  ]
+ },
+ "alarm_loop": {
+  "prompt": "Naval facility alarm horn, low rough klaxon blaring slowly in a large metal hall, repeating",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Nk5DlI2l5cHsp2c0tsFf",
+   "asOE40HylAxrXe1Lr1ng",
+   "hgy7N0g4pzhO0LDHlvZi",
+   "eJwIuqBVQMqv5HzhlnII"
+  ]
+ },
+ "crystal_shatter": {
+  "prompt": "Large crystal shattering, bright ringing crack and cascading glassy shards",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "Zl93SyXeXWAVZtrTx6Ex",
+   "Z70nl6oCOxYp7MjMKvrl",
+   "HxzBtvbkYxkWvxYGfJlW",
+   "rDOqJeeNXrsaKWsBdlTF"
+  ]
+ },
+ "console_beep": {
+  "prompt": "Old industrial control panel button press, chunky plastic click with soft relay tick and short data chirp",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "FRtFYpvuBOsDclo9JbeD",
+   "UTkX2LHkKVNDYBQR9sd7",
+   "r3PwafomIbR8jrcqdZ7H",
+   "j0ShEJGNGsZi0rUSWk2F"
+  ]
+ },
+ "pump_loop": {
+  "prompt": "Giant water pump running, rhythmic deep piston thumps with gushing water in pipes, constant",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "m6SG83Q5ehimf7VwYhvu",
+   "pFOLFb8QiU60AUJbiweQ",
+   "a9IHx8a2ec8mCyk03jec",
+   "GuaEq3S6a8CrMN0MLuar"
+  ]
+ },
+ "amb_beach": {
+  "prompt": "Gentle ocean waves washing onto a sandy beach, light breeze, a few distant seagulls",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "W3Zy6KiCeCLVVLtL0znx",
+   "jK2X4ybHvx8pn2n4lcb7",
+   "d73ddM06d6eMRHOgOmGr"
+  ]
+ },
+ "amb_open_sea": {
+  "prompt": "Open sea swell far from shore, steady wind over rolling water, soft lapping crests",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "YD7q2WwYQfCmgk66jaWt",
+   "1bzmsKbx9ISMrq4f1yUX",
+   "RZkOl9kWWvj2bDa2NsBN"
+  ]
+ },
+ "amb_underwater_reef": {
+  "prompt": "Hydrophone recording of a living coral reef, muffled water, crackling shrimp, drifting bubbles, faint distant whale",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "ZrkvgFXlFNNvczkgpqL3",
+   "q4fapcNn70CiZIl4sGjw",
+   "4ZYi6nlRUrUKVzdt2WBO"
+  ]
+ },
+ "amb_cave": {
+  "prompt": "Inside a large sea cave, water lapping on rock, sparse echoing drips, hollow air",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "YcXXd6RhwNe00syfeodI",
+   "4mjniD7nHSKv1q7fWDua",
+   "ht4kt7wBvSpYTRkF7k9u"
+  ]
+ },
+ "amb_facility": {
+  "prompt": "Inside an underground industrial facility, deep ventilation hum, distant machinery and pipes, room tone",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "HowhJo46FHHrgCoXLwSk",
+   "Nt6BSnagl7x2ysNqwYuS",
+   "7i3OK6XkXF3Srt80iLNB"
+  ]
+ },
+ "amb_facility_flooded": {
+  "prompt": "Flooded metal corridor, water sloshing against steel walls, leaking pipes pouring, stressed hull creaks, echoing",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "czevJGSpTzJCqebuoerm",
+   "NP2FnAgV8UrkLG55k7Pv",
+   "fcNFKwPq7qPVWztrD1JD"
+  ]
+ },
+ "amb_storm": {
+  "prompt": "Violent storm at sea, howling wind, heavy rain on a steel deck, huge waves crashing, distant thunder",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "8Hj7rPCjcihyiAKfcMhi",
+   "mPTmTwfqDNtWuThafd3T",
+   "9iluJCQnuNq45DJJeBEy"
+  ]
+ },
+ "amb_abyss": {
+  "prompt": "Deep ocean trench, crushing low pressure rumble, slow dark currents, very distant eerie creature calls",
+  "model": "eleven_text_to_sound_v3",
+  "takes": [
+   "mE1Cc5A9W3MrOmaKzOH6",
+   "3lfRyLnaYUcfKkDCO5Pg"
+  ]
+ },
+ "voice_mentor_a": {
+  "prompt": "[tired] [softly] This channel was dead for two years. If you can hear me, you came in with the storm.\n\n[long pause]\n\n[sad] Then you are exactly who I hoped would never come. [serious] Three beacons ar",
+  "model": "eleven_v4",
+  "takes": [
+   "0Evm3xEI037grO7U8Eat",
+   "U4cbU3PzpUOr0CpIVnuq"
+  ]
+ },
+ "voice_mentor_b": {
+  "prompt": "[urgent] Rifles on the gantry! Raise the water. Let it take the hit for you.\n\n[long pause]\n\n[tired] [guilty] I designed half of these corridors. I am sorry, in advance, for what is at the end of them.",
+  "model": "eleven_v4",
+  "takes": [
+   "bpCjrYwJfZFVoNyOFX6E",
+   "PDcgDsw1dz6mEtpf4dSx"
+  ]
+ },
+ "voice_mentor_c": {
+  "prompt": "[shouting] The hull is going. Dive! Follow the light down!\n\n[long pause]\n\n[serious] The Crown is still burning on its own power. It cannot stop itself. [sad] You will have to break it piece by piece.\n",
+  "model": "eleven_v4",
+  "takes": [
+   "H9xgkAN4DS2WnaoJv6OS",
+   "HLxCfKdkHbb30NWWV9Cq"
+  ]
+ },
+ "voice_director": {
+  "prompt": "[cold] Attention, all stations. A swimmer has entered the intake. Seal the pump hall, and wake the sentinels.\n\n[long pause]\n\n[clinical] Recording nine. The specimen's song moves the tide by eleven met",
+  "model": "eleven_v4",
+  "takes": [
+   "EXJE5SRrK8Ex3qIw5W0b",
+   "UUlBlJKd7XmdsJTLLywg"
+  ]
+ },
+ "voice_operative": {
+  "prompt": "[shouting] Contact! In the water!\n\n[long pause]\n\n[shouting] There, on the left!\n\n[long pause]\n\n[shouting] It's the swimmer! Open fire!\n\n[long pause]\n\n[gruff] Lost sight.\n\n[long pause]\n\n[gruff] Where d",
+  "model": "eleven_v4",
+  "takes": [
+   "aFBevnxoxNu4P7sbqamO",
+   "tqrW6tASnW5aVursRnNx"
+  ]
+ },
+ "voice_protagonist_female": {
+  "prompt": "[exhausted] [dry] Still breathing. The sea spat me out again.\n\n[long pause]\n\n[calm] I came because of the storm. It has a heartbeat. I can feel it from here.\n\n[long pause]\n\n[uneasy] That sound underne",
+  "model": "eleven_v4",
+  "takes": [
+   "eL9pdrdxx9gAo8l7AVTk",
+   "DYxDOmcuY9Q9k94zZpYL"
+  ]
+ },
+ "voice_protagonist_male": {
+  "prompt": "[exhausted] [dry] Still breathing. The sea spat me out again.\n\n[long pause]\n\n[calm] I came because of the storm. It has a heartbeat. I can feel it from here.\n\n[long pause]\n\n[uneasy] That sound underne",
+  "model": "eleven_v4",
+  "takes": [
+   "wozoBHLaUKU9ZxPuhve1",
+   "TWtJOjnRJmsWsxoRiGSf"
+  ]
+ }
+}

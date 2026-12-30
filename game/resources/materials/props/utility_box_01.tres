@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/utility_box_01/utility_box_01_diff.jpg" id="1_hw870"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/utility_box_01/utility_box_01_nor.jpg" id="2_cuncm"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/utility_box_01/utility_box_01_arm.jpg" id="3_kjsdo"]
+
+[resource]
+albedo_texture = ExtResource("1_hw870")
+orm_texture = ExtResource("3_kjsdo")
+normal_enabled = true
+normal_texture = ExtResource("2_cuncm")
+texture_filter = 5

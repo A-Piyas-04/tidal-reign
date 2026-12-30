@@ -20,6 +20,8 @@ func next_state() -> Id:
 		if player.is_on_floor() and player.water_depth <= tuning.swim_start_depth:
 			player.landed.emit(-player.approach_velocity.y)
 			return Id.GROUND
+		if player.water_depth >= 0.0 and _wants_surf():
+			return Id.SURF
 		if player.water_depth >= tuning.float_depth:
 			var plunging := player.velocity.y < -tuning.plunge_speed
 			var diving := player.input.descend_held and _can_dive()

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/greybox_block.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/player/third_person_camera.tscn" id="6"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_ui.tscn" id="7"]
 
 [node name="MovementTest" type="Node3D" node_paths=PackedStringArray("player", "spawn_point")]
 script = ExtResource("1")
@@ -191,5 +191,5 @@ position = Vector3(0, 2.1, 30)
 [node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("6")]
 target = NodePath("../Player")
 
-[node name="Hud" parent="." node_paths=PackedStringArray("player") instance=ExtResource("7")]
+[node name="GameUi" parent="." node_paths=PackedStringArray("player") instance=ExtResource("7")]
 player = NodePath("../Player")

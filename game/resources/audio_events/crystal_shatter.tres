@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/crystal_shatter_1.wav" id="s1"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/crystal_shatter_2.wav" id="s2"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/crystal_shatter_3.wav" id="s3"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3")])
+bus = &"World"
+volume_db = -1.3
+pitch_variation = 0.02
+looping = false
+positional = true
+unit_size = 14.0
+maximum_distance = 120.0
+maximum_voices = 2
+cooldown = 0.08
+priority = 6

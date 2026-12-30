@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_01/island_tree_01_branches_diff.jpg" id="1_iufrq"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_01/island_tree_01_branches_nor.jpg" id="2_fb7as"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/island_tree_01/island_tree_01_branches_arm.jpg" id="3_1rirx"]
+
+[resource]
+albedo_texture = ExtResource("1_iufrq")
+orm_texture = ExtResource("3_1rirx")
+normal_enabled = true
+normal_texture = ExtResource("2_fb7as")
+texture_filter = 5

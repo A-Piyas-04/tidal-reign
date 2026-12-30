@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss/sovereign.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/boss/sovereign_hurtbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/sovereign_visual.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/enemies/boss/loose_cable.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/enemies/boss/resonance_beam.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="6"]
+
+[sub_resource type="SphereShape3D" id="crown"]
+radius = 2.0
+
+[sub_resource type="SphereShape3D" id="head"]
+radius = 2.6
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 2.6
+height = 11.0
+
+[sub_resource type="CapsuleShape3D" id="tail"]
+radius = 1.0
+height = 9.0
+
+[sub_resource type="StandardMaterial3D" id="warn"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.4, 0.3, 0.5)
+emission_enabled = false
+emission = Color(1, 0.4, 0.3, 1)
+emission_energy_multiplier = 0
+
+[sub_resource type="StandardMaterial3D" id="beam"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.7, 0.55, 1, 0.8)
+emission_enabled = true
+emission = Color(0.7, 0.55, 1, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="StandardMaterial3D" id="spark"]
+
+
+shading_mode = 1
+albedo_color = Color(1, 0.8, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.4, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxMesh" id="line"]
+material = SubResource("warn")
+size = Vector3(0.08, 0.08, 1)
+
+[sub_resource type="BoxMesh" id="ray"]
+material = SubResource("beam")
+size = Vector3(1.6, 1.6, 1)
+
+[sub_resource type="SphereMesh" id="glow"]
+material = SubResource("spark")
+radius = 0.35
+height = 0.7
+
+[node name="Sovereign" type="Node3D" node_paths=PackedStringArray("visual", "health", "beam", "cable", "crown")]
+script = ExtResource("1")
+visual = NodePath("Visual")
+health = NodePath("Health")
+beam = NodePath("Beam")
+cable = NodePath("Cable")
+crown = NodePath("Crown")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("6")
+maximum = 1900.0
+
+[node name="Visual" parent="." instance=ExtResource("3")]
+
+[node name="Crown" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("sovereign")]
+position = Vector3(0, 3.6, -5.2)
+
+script = ExtResource("2")
+sovereign = NodePath("..")
+multiplier = 1.4
+is_crown = true
+
+[node name="Collision" type="CollisionShape3D" parent="Crown"]
+shape = SubResource("crown")
+
+[node name="Head" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("sovereign")]
+position = Vector3(0, 0.2, -6.4)
+
+script = ExtResource("2")
+sovereign = NodePath("..")
+multiplier = 0.8
+is_crown = false
+
+[node name="Collision" type="CollisionShape3D" parent="Head"]
+shape = SubResource("head")
+
+[node name="Body" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("sovereign")]
+position = Vector3(0, 0, 0)
+rotation = Vector3(1.5708, 0, 0)
+script = ExtResource("2")
+sovereign = NodePath("..")
+multiplier = 0.6
+is_crown = false
+
+[node name="Collision" type="CollisionShape3D" parent="Body"]
+shape = SubResource("body")
+
+[node name="Tail" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("sovereign")]
+position = Vector3(0, 0, 9)
+rotation = Vector3(1.5708, 0, 0)
+script = ExtResource("2")
+sovereign = NodePath("..")
+multiplier = 0.5
+is_crown = false
+
+[node name="Collision" type="CollisionShape3D" parent="Tail"]
+shape = SubResource("tail")
+
+[node name="Cable" type="Node3D" parent="." node_paths=PackedStringArray("glow")]
+position = Vector3(0, 4.9, -4.6)
+script = ExtResource("4")
+glow = NodePath("Glow")
+
+[node name="Glow" type="MeshInstance3D" parent="Cable"]
+mesh = SubResource("glow")
+
+[node name="Beam" type="Node3D" parent="." node_paths=PackedStringArray("warning_line", "beam")]
+top_level = true
+script = ExtResource("5")
+warning_line = NodePath("Warning")
+beam = NodePath("Ray")
+
+[node name="Warning" type="MeshInstance3D" parent="Beam"]
+cast_shadow = 0
+mesh = SubResource("line")
+
+[node name="Ray" type="MeshInstance3D" parent="Beam"]
+cast_shadow = 0
+mesh = SubResource("ray")

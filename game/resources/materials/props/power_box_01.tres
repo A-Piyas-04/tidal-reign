@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/power_box_01/power_box_01_diff.jpg" id="1_dmwg1"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/power_box_01/power_box_01_nor.jpg" id="2_eghvv"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/power_box_01/power_box_01_arm.jpg" id="3_sg5qv"]
+
+[resource]
+albedo_texture = ExtResource("1_dmwg1")
+orm_texture = ExtResource("3_sg5qv")
+normal_enabled = true
+normal_texture = ExtResource("2_eghvv")
+texture_filter = 5

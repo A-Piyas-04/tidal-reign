@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/lambis_shell/lambis_shell_diff.jpg" id="1_16e0v"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/lambis_shell/lambis_shell_nor.jpg" id="2_n2xl0"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/lambis_shell/lambis_shell_arm.jpg" id="3_sy1fq"]
+
+[resource]
+albedo_texture = ExtResource("1_16e0v")
+orm_texture = ExtResource("3_sy1fq")
+normal_enabled = true
+normal_texture = ExtResource("2_n2xl0")
+texture_filter = 5

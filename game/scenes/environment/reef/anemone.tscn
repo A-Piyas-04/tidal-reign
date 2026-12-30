@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/reef/anemone.res" id="1_7sr31"]
+
+[node name="Anemone" type="Node3D" unique_id=591667880]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2138346586]
+mesh = ExtResource("1_7sr31")

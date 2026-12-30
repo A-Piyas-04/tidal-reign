@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/recorder.res" id="1_xs61c"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8f54i"]
+points = PackedVector3Array(0.15, 0.21999998, 0.1, 0.15, 0.21999998, -0.1, -0.15, 0.21999998, 0.1, 0.15, 0, 0.1, 0.15, 0, -0.1, -0.15, 0.21999998, -0.1, -0.15, 0, 0.1, -0.15, 0, -0.1)
+
+[node name="Recorder" type="StaticBody3D" unique_id=171972393]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=154852958]
+mesh = ExtResource("1_xs61c")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1165096945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.16)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 0.4
+light_specular = 0.25
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 1.6
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1353641629]
+shape = SubResource("ConvexPolygonShape3D_8f54i")

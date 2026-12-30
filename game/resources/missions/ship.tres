@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="MissionPlan" format=3]
+
+[ext_resource type="Script" path="res://scripts/missions/mission_plan.gd" id="plan"]
+[ext_resource type="Script" path="res://scripts/missions/mission_step.gd" id="step"]
+
+[sub_resource type="Resource" id="chase"]
+script = ExtResource("step")
+id = &"chase"
+kind = 3
+objective = "Surf after the control ship"
+targets = Array[NodePath]([NodePath("Sea/ChaseRun")])
+checkpoint = &"open_sea"
+start_lines = Array[StringName]([&"ship_1", &"ship_2"])
+start_calls = Array[String](["Sea/ChaseRun:enable"])
+music = &"mus_ship"
+ambience = &"amb_storm"
+
+[sub_resource type="Resource" id="board"]
+script = ExtResource("step")
+id = &"board"
+kind = 0
+objective = "Launch onto the stern"
+targets = Array[NodePath]([NodePath("Ship/Zones/Stern")])
+hint = "Launch from a crest with {jump}"
+
+[sub_resource type="Resource" id="aft"]
+script = ExtResource("step")
+id = &"aft"
+kind = 2
+objective = "Fight across the aft deck"
+targets = Array[NodePath]([NodePath("Ship/AftDeck")])
+checkpoint = &"stern"
+start_lines = Array[StringName]([&"ship_3"])
+end_calls = Array[String](["Ship/Hull:lean_more", "Ship/Hull/MidGate:open"])
+
+[sub_resource type="Resource" id="mid"]
+script = ExtResource("step")
+id = &"mid"
+kind = 2
+objective = "Fight through the container stacks"
+targets = Array[NodePath]([NodePath("Ship/MidDeck")])
+checkpoint = &"mid_deck"
+end_calls = Array[String](["Ship/Hull:lean_more", "Ship/Hull/BridgeGate:open"])
+hint = "Water Grasp works on canisters. So does shooting them"
+
+[sub_resource type="Resource" id="mast"]
+script = ExtResource("step")
+id = &"mast"
+kind = 3
+objective = "Destroy the transmitter"
+targets = Array[NodePath]([NodePath("Ship/Hull/Transmitter")])
+checkpoint = &"bridge"
+start_lines = Array[StringName]([&"mast"])
+start_calls = Array[String](["Ship/Hull/Transmitter:enable"])
+end_lines = Array[StringName]([&"ship_break"])
+end_calls = Array[String](["Ship/Hull:sink"])
+
+[sub_resource type="Resource" id="dive"]
+script = ExtResource("step")
+id = &"dive"
+kind = 0
+objective = "Dive. Follow the light down"
+targets = Array[NodePath]([NodePath("Zones/Deep")])
+start_lines = Array[StringName]([&"sinking"])
+next_level = &"abyss"
+
+[resource]
+script = ExtResource("plan")
+steps = Array[ExtResource("step")]([SubResource("chase"), SubResource("board"), SubResource("aft"), SubResource("mid"), SubResource("mast"), SubResource("dive")])

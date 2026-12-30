@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_hull_diff.jpg" id="1_uhuax"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_hull_nor.jpg" id="2_eift1"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/dutch_ship_large_01/dutch_ship_large_01_hull_arm.jpg" id="3_ukvkw"]
+
+[resource]
+albedo_texture = ExtResource("1_uhuax")
+orm_texture = ExtResource("3_ukvkw")
+normal_enabled = true
+normal_texture = ExtResource("2_eift1")
+texture_filter = 5

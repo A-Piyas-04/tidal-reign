@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/dash_1.wav" id="s1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/dash_2.ogg" id="s2"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/dash_3.wav" id="s3"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3")])
+bus = &"Player"
+volume_db = -5.0
+pitch_variation = 0.03
+looping = false
+positional = false
+maximum_voices = 2
+cooldown = 0.1
+priority = 4

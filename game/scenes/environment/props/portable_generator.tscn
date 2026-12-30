@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/portable_generator.res" id="1_8q0tj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c0jnm"]
+size = Vector3(0.8171087, 0.57606417, 0.5642385)
+
+[node name="PortableGenerator" type="StaticBody3D" unique_id=981367154]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=16655131]
+mesh = ExtResource("1_8q0tj")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=142510922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28803208, 0)
+shape = SubResource("BoxShape3D_c0jnm")

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/props/modular_electric_cables.res" id="1_41rms"]
+
+[node name="ModularElectricCables" type="Node3D" unique_id=169283259]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=882223691]
+mesh = ExtResource("1_41rms")

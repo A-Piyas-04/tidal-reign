@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/grasp_throw_1.ogg" id="s1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/grasp_throw_2.ogg" id="s2"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/grasp_throw_3.ogg" id="s3"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3")])
+bus = &"Combat"
+volume_db = -3.0
+pitch_variation = 0.015
+looping = false
+positional = true
+unit_size = 9.0
+maximum_distance = 80.0
+maximum_voices = 2
+cooldown = 0.1
+priority = 5

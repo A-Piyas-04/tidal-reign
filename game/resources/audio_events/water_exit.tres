@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AudioEvent" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_event.gd" id="event"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/water_exit_1.ogg" id="s1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/water_exit_2.ogg" id="s2"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/water_exit_3.ogg" id="s3"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/sfx/water_exit_4.ogg" id="s4"]
+
+[resource]
+script = ExtResource("event")
+streams = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4")])
+bus = &"Player"
+volume_db = -8.0
+pitch_variation = 0.04
+looping = false
+positional = false
+maximum_voices = 2
+cooldown = 0.15
+priority = 1

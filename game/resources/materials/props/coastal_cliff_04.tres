@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/coastal_cliff_04/coastal_cliff_04_diff.jpg" id="1_i325p"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/coastal_cliff_04/coastal_cliff_04_nor.jpg" id="2_orobr"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/coastal_cliff_04/coastal_cliff_04_arm.jpg" id="3_rxxui"]
+
+[resource]
+albedo_texture = ExtResource("1_i325p")
+orm_texture = ExtResource("3_rxxui")
+normal_enabled = true
+normal_texture = ExtResource("2_orobr")
+texture_filter = 5

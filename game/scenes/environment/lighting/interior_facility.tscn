@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/level_lighting.gd" id="1"]
+[ext_resource type="Environment" path="res://resources/environments/interior_facility.tres" id="2"]
+
+
+[node name="InteriorFacility" type="Node3D"]
+script = ExtResource("1")
+sun_heading = 0.0
+sun_elevation = 60.0
+picture_sun = 0.6
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2")

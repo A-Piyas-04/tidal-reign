@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/steel_ramp_4x6.res" id="1_ceg54"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ch2rp"]
+points = PackedVector3Array(2, -0.00014004111, 3, -2, -0.00014004111, 3, 2, -0.18461537, 2.92267, 2, 2.5, -3.000188, -2, 2.5, -3.000188, -2, -0.18461537, 2.92267, 2, 2.315262, -3.076923, -2, 2.315262, -3.076923)
+
+[node name="SteelRamp4x6" type="StaticBody3D" unique_id=1578329964]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1884771877]
+mesh = ExtResource("1_ceg54")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1321612261]
+shape = SubResource("ConvexPolygonShape3D_ch2rp")

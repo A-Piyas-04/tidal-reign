@@ -1,0 +1,200 @@
+[gd_resource type="Resource" script_class="MissionPlan" format=3]
+
+[ext_resource type="Script" path="res://scripts/missions/mission_plan.gd" id="plan"]
+[ext_resource type="Script" path="res://scripts/missions/mission_step.gd" id="step"]
+
+[sub_resource type="Resource" id="wake"]
+script = ExtResource("step")
+id = &"wake"
+kind = 0
+objective = "Reach the wrecked lifeboat"
+targets = Array[NodePath]([NodePath("Zones/Lifeboat")])
+checkpoint = &"beach"
+start_lines = Array[StringName]([&"wake"])
+hint = "Move with {move_forward}, look around, and jump with {jump}"
+music = &"mus_explore"
+ambience = &"amb_beach"
+
+[sub_resource type="Resource" id="climb"]
+script = ExtResource("step")
+id = &"climb"
+kind = 0
+objective = "Climb the shore path to the headland"
+targets = Array[NodePath]([NodePath("Zones/Headland")])
+hint = "Hold {sprint} to run. Run and jump to clear wider gaps"
+
+[sub_resource type="Resource" id="radio"]
+script = ExtResource("step")
+id = &"radio"
+kind = 1
+objective = "Answer the radio"
+targets = Array[NodePath]([NodePath("Props/Radio")])
+checkpoint = &"headland"
+end_lines = Array[StringName]([&"radio_1", &"radio_2", &"radio_3"])
+
+[sub_resource type="Resource" id="radio_talk"]
+script = ExtResource("step")
+id = &"radio_talk"
+kind = 5
+objective = "Listen"
+show_marker = false
+
+[sub_resource type="Resource" id="run_out"]
+script = ExtResource("step")
+id = &"run_out"
+kind = 3
+objective = "Run out across the sea"
+targets = Array[NodePath]([NodePath("Sea/BuoyRun")])
+checkpoint = &"shore"
+start_lines = Array[StringName]([&"surf_hint"])
+start_calls = Array[String](["Sea/BuoyRun:enable"])
+hint = "Sprint into deep water with {sprint} and the sea will hold you up"
+hint_seconds = 10.0
+
+[sub_resource type="Resource" id="beacon_a"]
+script = ExtResource("step")
+id = &"beacon_a"
+kind = 1
+objective = "Shut down the first tide beacon"
+targets = Array[NodePath]([NodePath("Beacons/A")])
+end_lines = Array[StringName]([&"beacon_1"])
+
+[sub_resource type="Resource" id="beacon_b"]
+script = ExtResource("step")
+id = &"beacon_b"
+kind = 1
+objective = "Launch up to the second beacon"
+targets = Array[NodePath]([NodePath("Beacons/B")])
+checkpoint = &"stack_a"
+hint = "While surfing, press {jump} on a crest to launch"
+end_lines = Array[StringName]([&"beacon_2"])
+
+[sub_resource type="Resource" id="beacon_c"]
+script = ExtResource("step")
+id = &"beacon_c"
+kind = 1
+objective = "Dive through the arch to the third beacon"
+targets = Array[NodePath]([NodePath("Beacons/C")])
+checkpoint = &"stack_b"
+hint = "Press {descend} to dive and {jump} to swim up"
+end_lines = Array[StringName]([&"beacon_3"])
+
+[sub_resource type="Resource" id="dive"]
+script = ExtResource("step")
+id = &"dive"
+kind = 0
+objective = "Follow the song down to the reef"
+targets = Array[NodePath]([NodePath("Zones/ReefEntrance")])
+checkpoint = &"stack_c"
+music = &"mus_underwater"
+
+[sub_resource type="Resource" id="wreck"]
+script = ExtResource("step")
+id = &"wreck"
+kind = 0
+objective = "Swim through the wreck"
+targets = Array[NodePath]([NodePath("Zones/WreckExit")])
+start_lines = Array[StringName]([&"dive"])
+hint = "Dash with {dash}. A dash slips through attacks"
+
+[sub_resource type="Resource" id="shrine"]
+script = ExtResource("step")
+id = &"shrine"
+kind = 1
+objective = "Touch the resonance shrine"
+targets = Array[NodePath]([NodePath("Reef/Shrine")])
+checkpoint = &"reef"
+end_lines = Array[StringName]([&"shrine"])
+
+[sub_resource type="Resource" id="crystals"]
+script = ExtResource("step")
+id = &"crystals"
+kind = 3
+objective = "Shatter the three crystals"
+targets = Array[NodePath]([NodePath("Reef/Crystals/One"), NodePath("Reef/Crystals/Two"), NodePath("Reef/Crystals/Three")])
+start_lines = Array[StringName]([&"shot_hint"])
+unlocks = Array[StringName]([&"hydro_shot"])
+hint = "Hold {aim} to aim and press {attack} to fire"
+
+[sub_resource type="Resource" id="razorfins"]
+script = ExtResource("step")
+id = &"razorfins"
+kind = 2
+objective = "Survive the razorfins"
+targets = Array[NodePath]([NodePath("Reef/Razorfins")])
+checkpoint = &"reef_fight"
+start_lines = Array[StringName]([&"razorfins"])
+end_lines = Array[StringName]([&"razorfins_done"])
+end_calls = Array[String](["Reef/CaveGate:open"])
+hint = "Its glow means it is about to charge. Dash with {dash}"
+
+[sub_resource type="Resource" id="cave"]
+script = ExtResource("step")
+id = &"cave"
+kind = 0
+objective = "Follow the cave"
+targets = Array[NodePath]([NodePath("Zones/Lagoon")])
+music = &"mus_underwater"
+
+[sub_resource type="Resource" id="lagoon"]
+script = ExtResource("step")
+id = &"lagoon"
+kind = 0
+objective = "Get onto the pier"
+targets = Array[NodePath]([NodePath("Zones/Pier")])
+checkpoint = &"lagoon"
+start_lines = Array[StringName]([&"lagoon"])
+music = &"mus_explore"
+ambience = &"amb_beach"
+
+[sub_resource type="Resource" id="first_guards"]
+script = ExtResource("step")
+id = &"first_guards"
+kind = 2
+objective = "Take down the patrol"
+targets = Array[NodePath]([NodePath("Outpost/Patrol")])
+start_lines = Array[StringName]([&"blade_hint"])
+unlocks = Array[StringName]([&"tidal_blade"])
+hint = "Press {attack} up to three times to chain Tidal Blade"
+hint_seconds = 9.0
+
+[sub_resource type="Resource" id="yard"]
+script = ExtResource("step")
+id = &"yard"
+kind = 2
+objective = "Clear the yard"
+targets = Array[NodePath]([NodePath("Outpost/Yard")])
+checkpoint = &"pier"
+start_lines = Array[StringName]([&"rifles"])
+unlocks = Array[StringName]([&"hydro_shield"])
+hint = "Hold {shield} to block. Raise it just in time and it costs nothing"
+hint_seconds = 9.0
+end_lines = Array[StringName]([&"outpost_clear"])
+
+[sub_resource type="Resource" id="keycard"]
+script = ExtResource("step")
+id = &"keycard"
+kind = 1
+objective = "Take the keycard"
+targets = Array[NodePath]([NodePath("Outpost/Keycard")])
+checkpoint = &"yard"
+
+[sub_resource type="Resource" id="gate"]
+script = ExtResource("step")
+id = &"gate"
+kind = 1
+objective = "Open the sea gate"
+targets = Array[NodePath]([NodePath("Outpost/GateConsole")])
+end_calls = Array[String](["Outpost/SeaGate:open"])
+
+[sub_resource type="Resource" id="intake"]
+script = ExtResource("step")
+id = &"intake"
+kind = 0
+objective = "Dive into the intake tunnel"
+targets = Array[NodePath]([NodePath("Zones/Intake")])
+next_level = &"facility"
+
+[resource]
+script = ExtResource("plan")
+steps = Array[ExtResource("step")]([SubResource("wake"), SubResource("climb"), SubResource("radio"), SubResource("radio_talk"), SubResource("run_out"), SubResource("beacon_a"), SubResource("beacon_b"), SubResource("beacon_c"), SubResource("dive"), SubResource("wreck"), SubResource("shrine"), SubResource("crystals"), SubResource("razorfins"), SubResource("cave"), SubResource("lagoon"), SubResource("first_guards"), SubResource("yard"), SubResource("keycard"), SubResource("gate"), SubResource("intake")])

@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_airduct_rectangular_01/modular_airduct_rectangular_01_parts01_diff.jpg" id="1_mi3oa"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_airduct_rectangular_01/modular_airduct_rectangular_01_parts01_nor.jpg" id="2_a6als"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/modular_airduct_rectangular_01/modular_airduct_rectangular_01_parts01_arm.jpg" id="3_uqwke"]
+
+[resource]
+albedo_texture = ExtResource("1_mi3oa")
+orm_texture = ExtResource("3_uqwke")
+normal_enabled = true
+normal_texture = ExtResource("2_a6als")
+texture_filter = 5

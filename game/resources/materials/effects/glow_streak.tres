@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/glow_sprite.gdshader" id="1_m8qk8"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/streak.png" id="2_j1udk"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_m8qk8")
+shader_parameter/sheet = null
+shader_parameter/facing_mode = 0
+shader_parameter/play_sheet = null
+shader_parameter/albedo_texture = ExtResource("2_j1udk")
+shader_parameter/energy = 4.0

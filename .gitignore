@@ -37,6 +37,8 @@ export_credentials.cfg
 node_modules/
 .npm-cache/
 /tools/downloads/
+/tools/blender/
+/tools/export_templates/
 
 # --- C# (only if it is ever used) ---
 .mono/

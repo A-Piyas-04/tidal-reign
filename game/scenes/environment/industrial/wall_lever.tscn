@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/wall_lever.res" id="1_5c6og"]
+[ext_resource type="ArrayMesh" path="res://assets/environments/industrial/wall_lever_arm.res" id="2_grqo4"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4s1x4"]
+points = PackedVector3Array(-0.23, 0, -0.24, -0.23, 0, 1.4901161e-08, -0.23, 0.86, -0.24, 0.23, 0, -0.24, 0.23, 0, 1.4901161e-08, -0.23, 0.86, 1.4901161e-08, 0.23, 0.86, -0.24, 0.23, 0.86, 1.4901161e-08)
+
+[node name="WallLever" type="StaticBody3D" unique_id=1745060407]
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=43521301]
+mesh = ExtResource("1_5c6og")
+
+[node name="Arm" type="MeshInstance3D" parent="." unique_id=2050279856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.18)
+mesh = ExtResource("2_grqo4")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1318000700]
+shape = SubResource("ConvexPolygonShape3D_4s1x4")

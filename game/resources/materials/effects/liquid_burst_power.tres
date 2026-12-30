@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/effects/liquid_sprite.gdshader" id="1_c3f4w"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/splash_burst.png" id="2_q73n8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_c3f4w")
+shader_parameter/water_tint = null
+shader_parameter/deep_tint = null
+shader_parameter/power_color = null
+shader_parameter/power = 0.9
+shader_parameter/churn = 0.35
+shader_parameter/bend = null
+shader_parameter/sheet = Vector2i(8, 4)
+shader_parameter/facing_mode = 1
+shader_parameter/play_sheet = null
+shader_parameter/shape_texture = ExtResource("2_q73n8")
